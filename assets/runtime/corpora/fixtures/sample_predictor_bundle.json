@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "schema_version": "char_metrics.bundle.v1",
+    "benchmark_kind": "char_metrics_bundle",
+    "generated_at": "2026-04-07T00:00:00+00:00",
+    "dataset_id": "sample-predictor-v1",
+    "run_id": "run-sample-predictor-v1",
+    "promoted_at": "2026-04-07T00:00:00+00:00",
+    "source_run_ids": [
+      "sample-run"
+    ],
+    "measurement_environment": {
+      "platform": "test"
+    },
+    "coverage_notes": [
+      "UTF-8 sample fixture with Hangul keys",
+      "Includes first/delta/fallback and sparse pair residuals"
+    ]
+  },
+  "predictor": {
+    "schema_version": "predictor_metrics.v1",
+    "generated_at": "2026-04-07T00:00:00+00:00",
+    "source_run_ids": [
+      "sample-run"
+    ],
+    "measurement_environment": {
+      "platform": "test"
+    },
+    "styles": {
+      "맑은 고딕": {
+        "11": {
+          "100": {
+            "0": {
+              "metrics": {
+                "A": {
+                  "first_hwpunit": 100.0,
+                  "delta_hwpunit": 95.0
+                },
+                "V": {
+                  "first_hwpunit": 110.0,
+                  "delta_hwpunit": 110.0
+                },
+                "가": {
+                  "first_hwpunit": 110.0,
+                  "delta_hwpunit": 110.0
+                },
+                " ": {
+                  "first_hwpunit": 40.0,
+                  "delta_hwpunit": 40.0
+                }
+              },
+              "fallback": {
+                "hangul": {
+                  "first_hwpunit": 110.0,
+                  "delta_hwpunit": 110.0
+                },
+                "latin_upper": {
+                  "first_hwpunit": 105.0,
+                  "delta_hwpunit": 102.5
+                },
+                "space": {
+                  "first_hwpunit": 40.0,
+                  "delta_hwpunit": 40.0
+                }
+              },
+              "pair_residuals_hwpunit": {
+                "A": {
+                  "V": -22.0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw": {
+    "run_id": "run-sample-predictor-v1",
+    "benchmark_kind": "char_metrics",
+    "generated_at": "2026-04-07T00:00:00+00:00",
+    "hwpunit_per_mm": 283.46456692913387,
+    "measurement_environment": {
+      "platform": "test"
+    },
+    "total_records": 4,
+    "unstable_records": 0,
+    "failed_records": 0,
+    "metrics_hwpunit": {
+      "맑은 고딕": {
+        "11": {
+          "100": {
+            "0": {
+              "A": 100.0,
+              "V": 110.0,
+              "가": 110.0,
+              " ": 40.0
+            }
+          }
+        }
+      }
+    },
+    "metrics_mm": {
+      "맑은 고딕": {
+        "11": {
+          "100": {
+            "0": {
+              "A": 0.352778,
+              "V": 0.388056,
+              "가": 0.388056,
+              " ": 0.141111
+            }
+          }
+        }
+      }
+    }
+  }
+}

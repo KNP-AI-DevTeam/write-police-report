@@ -1,0 +1,134 @@
+{
+  "schema_version": "general_report_bullet_measurements.v1",
+  "measured_at": "2026-04-22T00:00:00+09:00",
+  "source": {
+    "method": "pyhwpx_cursor_probe",
+    "environment": "windows_oracle",
+    "notes": [
+      "Repeated five times per sample; all samples were stable.",
+      "Widths are stored in HWP internal units."
+    ]
+  },
+  "items": [
+    {
+      "font": "문체부 바탕체",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "upper_glyph",
+      "text": "◦",
+      "samples_hwpunit": [1207, 1207, 1207, 1207, 1207],
+      "width_hwpunit": 1207
+    },
+    {
+      "font": "문체부 바탕체",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "upper_bullet_text",
+      "text": "◦ ",
+      "samples_hwpunit": [1810, 1810, 1810, 1810, 1810],
+      "width_hwpunit": 1810
+    },
+    {
+      "font": "문체부 바탕체",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "upper_prefix",
+      "text": " ◦ ",
+      "samples_hwpunit": [2414, 2414, 2414, 2414, 2414],
+      "width_hwpunit": 2414
+    },
+    {
+      "font": "문체부 바탕체",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "lower_glyph",
+      "text": "-",
+      "samples_hwpunit": [1002, 1002, 1002, 1002, 1002],
+      "width_hwpunit": 1002
+    },
+    {
+      "font": "문체부 바탕체",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "lower_bullet_text",
+      "text": "- ",
+      "samples_hwpunit": [1605, 1605, 1605, 1605, 1605],
+      "width_hwpunit": 1605
+    },
+    {
+      "font": "문체부 바탕체",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "lower_prefix",
+      "text": "  - ",
+      "samples_hwpunit": [2812, 2812, 2812, 2812, 2812],
+      "width_hwpunit": 2812
+    },
+    {
+      "font": "휴먼명조",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "upper_glyph",
+      "text": "◦",
+      "samples_hwpunit": [1207, 1207, 1207, 1207, 1207],
+      "width_hwpunit": 1207
+    },
+    {
+      "font": "휴먼명조",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "upper_bullet_text",
+      "text": "◦ ",
+      "samples_hwpunit": [1810, 1810, 1810, 1810, 1810],
+      "width_hwpunit": 1810
+    },
+    {
+      "font": "휴먼명조",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "upper_prefix",
+      "text": " ◦ ",
+      "samples_hwpunit": [2414, 2414, 2414, 2414, 2414],
+      "width_hwpunit": 2414
+    },
+    {
+      "font": "휴먼명조",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "lower_glyph",
+      "text": "-",
+      "samples_hwpunit": [398, 398, 398, 398, 398],
+      "width_hwpunit": 398
+    },
+    {
+      "font": "휴먼명조",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "lower_bullet_text",
+      "text": "- ",
+      "samples_hwpunit": [1002, 1002, 1002, 1002, 1002],
+      "width_hwpunit": 1002
+    },
+    {
+      "font": "휴먼명조",
+      "size_pt": 15.0,
+      "spacing": 0,
+      "ratio": 100,
+      "label": "lower_prefix",
+      "text": "  - ",
+      "samples_hwpunit": [2209, 2209, 2209, 2209, 2209],
+      "width_hwpunit": 2209
+    }
+  ]
+}

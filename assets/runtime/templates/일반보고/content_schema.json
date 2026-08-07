@@ -1,0 +1,1509 @@
+{
+  "template_id": "general-report",
+  "template_name": "범용",
+  "source_hwpx_path": "templates/일반보고/template_raw.hwpx",
+  "description": "범용 placeholder schema",
+  "header_policy": {
+    "first_page_only": true,
+    "odd_only": false
+  },
+  "page_number_policy": null,
+  "fields": [
+    {
+      "key": "부서명",
+      "label": "부서명",
+      "description": "부서명",
+      "type": "string",
+      "required": true,
+      "writer": "ai",
+      "grounding_required": true,
+      "examples": [
+        "부서명"
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "key": "작성일자",
+      "label": "작성일자",
+      "description": "작성일자",
+      "type": "string",
+      "required": true,
+      "writer": "ai",
+      "grounding_required": true,
+      "examples": [
+        "작성일자"
+      ],
+      "occurrence_count": 1
+    },
+    {
+      "key": "보고서_제목",
+      "label": "보고서 제목",
+      "description": "일반 보고서 양식",
+      "type": "string",
+      "required": true,
+      "writer": "ai",
+      "grounding_required": true,
+      "examples": [
+        "일반 보고서 양식"
+      ],
+      "occurrence_count": 1
+    }
+  ],
+  "repeat_blocks": [
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__리스트블록__리스트항목목록",
+      "label": "리스트항목목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록__리스트블록",
+      "scope_path": "section_000/paragraph_0022/table_003/r00c00/본문__헤드라인목록__상위항목목록__리스트블록__리스트항목목록",
+      "item_schema": [
+        {
+          "key": "리스트항목",
+          "label": "리스트항목",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0022_table_003_r00c00_paragraph_0001__0001_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 1,
+      "end_paragraph_index": 1,
+      "repeat_target": "table_cell",
+      "container_type": "table_cell",
+      "table_context": {
+        "table_id": "2137468256",
+        "table_index": 3,
+        "row": 0,
+        "col": 0,
+        "row_span": 1,
+        "col_span": 1,
+        "name": "",
+        "table_width_hwpunit": 45077,
+        "table_height_hwpunit": 4602,
+        "table_border_fill_id_ref": "5",
+        "table_cell_spacing_hwpunit": 0,
+        "table_margin_hwpunit": {
+          "left": 510,
+          "right": 510,
+          "top": 141,
+          "bottom": 141
+        },
+        "cell_border_fill_id_ref": "11",
+        "cell_has_margin": false,
+        "cell_margin_hwpunit": {
+          "left": 510,
+          "right": 510,
+          "top": 141,
+          "bottom": 141
+        },
+        "cell_text_direction": "HORIZONTAL",
+        "cell_line_wrap": "BREAK",
+        "cell_vertical_align": "center",
+        "width_hwpunit": 45077,
+        "height_hwpunit": 282,
+        "treat_as_char": true,
+        "affect_lspacing": false,
+        "flow_with_text": true,
+        "allow_overlap": false,
+        "hold_anchor_and_so": false,
+        "vert_rel_to": "PARA",
+        "horz_rel_to": "PARA",
+        "vert_align": "top",
+        "horz_align": "left",
+        "effective_align": "right",
+        "vert_offset_hwpunit": 0,
+        "horz_offset_hwpunit": 0,
+        "text_wrap": "TOP_AND_BOTTOM",
+        "text_flow": "BOTH_SIDES",
+        "host_para_pr_id_ref": "32",
+        "host_para_align": "right"
+      },
+      "heading_context": null,
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0001"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0000",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0002"
+      ],
+      "heading_scope_paths": [],
+      "row_scope_paths": [],
+      "cell_scope_paths": [
+        "section_000/paragraph_0022/table_003/r00c00"
+      ],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__리스트블록__리스트항목목록",
+      "label": "리스트항목목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록__리스트블록",
+      "scope_path": "section_000/paragraph_0050/table_005/r00c00/붙임목록__헤드라인목록__상위항목목록__리스트블록__리스트항목목록",
+      "item_schema": [
+        {
+          "key": "리스트항목",
+          "label": "리스트항목",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0050_table_005_r00c00_paragraph_0001__0001_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 1,
+      "end_paragraph_index": 1,
+      "repeat_target": "table_cell",
+      "container_type": "table_cell",
+      "table_context": {
+        "table_id": "2141870021",
+        "table_index": 5,
+        "row": 0,
+        "col": 0,
+        "row_span": 1,
+        "col_span": 1,
+        "name": "",
+        "table_width_hwpunit": 45077,
+        "table_height_hwpunit": 4602,
+        "table_border_fill_id_ref": "5",
+        "table_cell_spacing_hwpunit": 0,
+        "table_margin_hwpunit": {
+          "left": 510,
+          "right": 510,
+          "top": 141,
+          "bottom": 141
+        },
+        "cell_border_fill_id_ref": "11",
+        "cell_has_margin": false,
+        "cell_margin_hwpunit": {
+          "left": 510,
+          "right": 510,
+          "top": 141,
+          "bottom": 141
+        },
+        "cell_text_direction": "HORIZONTAL",
+        "cell_line_wrap": "BREAK",
+        "cell_vertical_align": "center",
+        "width_hwpunit": 45077,
+        "height_hwpunit": 282,
+        "treat_as_char": true,
+        "affect_lspacing": false,
+        "flow_with_text": true,
+        "allow_overlap": false,
+        "hold_anchor_and_so": false,
+        "vert_rel_to": "PARA",
+        "horz_rel_to": "PARA",
+        "vert_align": "top",
+        "horz_align": "left",
+        "effective_align": "right",
+        "vert_offset_hwpunit": 0,
+        "horz_offset_hwpunit": 0,
+        "text_wrap": "TOP_AND_BOTTOM",
+        "text_flow": "BOTH_SIDES",
+        "host_para_pr_id_ref": "32",
+        "host_para_align": "right"
+      },
+      "heading_context": null,
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0001"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0000",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0002"
+      ],
+      "heading_scope_paths": [],
+      "row_scope_paths": [],
+      "cell_scope_paths": [
+        "section_000/paragraph_0050/table_005/r00c00"
+      ],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문",
+      "label": "본문",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": null,
+      "scope_path": "section_000/본문",
+      "item_schema": [],
+      "anchor_occurrence_ids": [],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 3,
+      "end_paragraph_index": 22,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": null,
+      "clone_source_paragraph_ids": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "0",
+        "0",
+        "0"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0002",
+        "section_000/paragraph_0003",
+        "section_000/paragraph_0004",
+        "section_000/paragraph_0005",
+        "section_000/paragraph_0006",
+        "section_000/paragraph_0007",
+        "section_000/paragraph_0008",
+        "section_000/paragraph_0009",
+        "section_000/paragraph_0010",
+        "section_000/paragraph_0011",
+        "section_000/paragraph_0012",
+        "section_000/paragraph_0013",
+        "section_000/paragraph_0014",
+        "section_000/paragraph_0015",
+        "section_000/paragraph_0016",
+        "section_000/paragraph_0017",
+        "section_000/paragraph_0018",
+        "section_000/paragraph_0019",
+        "section_000/paragraph_0020",
+        "section_000/paragraph_0021",
+        "section_000/paragraph_0022",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0000",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0001",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0002",
+        "section_000/paragraph_0023",
+        "section_000/paragraph_0024",
+        "section_000/paragraph_0025"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0001",
+        "section_000/paragraph_0026"
+      ],
+      "heading_scope_paths": [],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록",
+      "label": "헤드라인목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문",
+      "scope_path": "section_000/본문__헤드라인목록",
+      "item_schema": [
+        {
+          "key": "헤드라인",
+          "label": "헤드라인",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0003__0002_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 3,
+      "end_paragraph_index": 22,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": null,
+      "clone_source_paragraph_ids": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "0",
+        "0"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0003",
+        "section_000/paragraph_0004",
+        "section_000/paragraph_0005",
+        "section_000/paragraph_0006",
+        "section_000/paragraph_0007",
+        "section_000/paragraph_0008",
+        "section_000/paragraph_0009",
+        "section_000/paragraph_0010",
+        "section_000/paragraph_0011",
+        "section_000/paragraph_0012",
+        "section_000/paragraph_0013",
+        "section_000/paragraph_0014",
+        "section_000/paragraph_0015",
+        "section_000/paragraph_0016",
+        "section_000/paragraph_0017",
+        "section_000/paragraph_0018",
+        "section_000/paragraph_0019",
+        "section_000/paragraph_0020",
+        "section_000/paragraph_0021",
+        "section_000/paragraph_0022",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0000",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0001",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0002",
+        "section_000/paragraph_0023",
+        "section_000/paragraph_0024"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0002",
+        "section_000/paragraph_0025"
+      ],
+      "heading_scope_paths": [],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록",
+      "label": "상위항목목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록",
+      "item_schema": [
+        {
+          "key": "상위항목",
+          "label": "상위항목",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0005__0003_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 5,
+      "end_paragraph_index": 22,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "0"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0005",
+        "section_000/paragraph_0006",
+        "section_000/paragraph_0007",
+        "section_000/paragraph_0008",
+        "section_000/paragraph_0009",
+        "section_000/paragraph_0010",
+        "section_000/paragraph_0011",
+        "section_000/paragraph_0012",
+        "section_000/paragraph_0013",
+        "section_000/paragraph_0014",
+        "section_000/paragraph_0015",
+        "section_000/paragraph_0016",
+        "section_000/paragraph_0017",
+        "section_000/paragraph_0018",
+        "section_000/paragraph_0019",
+        "section_000/paragraph_0020",
+        "section_000/paragraph_0021",
+        "section_000/paragraph_0022",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0000",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0001",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0002",
+        "section_000/paragraph_0023"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0004",
+        "section_000/paragraph_0024"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__상위_부가설명",
+      "label": "상위_부가설명",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록__상위_부가설명",
+      "item_schema": [
+        {
+          "key": "상위_부가설명",
+          "label": "상위_부가설명",
+          "description": "윗 줄에 대한 부가 설명. 상세 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 부가 설명. 상세 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0007__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 7,
+      "end_paragraph_index": 7,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "0"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0007"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0006",
+        "section_000/paragraph_0008"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__상위_각주",
+      "label": "상위_각주",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록__상위_각주",
+      "item_schema": [
+        {
+          "key": "상위_각주",
+          "label": "상위_각주",
+          "description": "윗 줄에 대한 각주 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 각주 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0010__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 10,
+      "end_paragraph_index": 10,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0010"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0009",
+        "section_000/paragraph_0011"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__하위항목목록",
+      "label": "하위항목목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록__하위항목목록",
+      "item_schema": [
+        {
+          "key": "하위항목",
+          "label": "하위항목",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0013__0004_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 13,
+      "end_paragraph_index": 18,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2147483648",
+        "0"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0013",
+        "section_000/paragraph_0014",
+        "section_000/paragraph_0015",
+        "section_000/paragraph_0016",
+        "section_000/paragraph_0017",
+        "section_000/paragraph_0018",
+        "section_000/paragraph_0019"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0012",
+        "section_000/paragraph_0020"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__하위항목목록__하위_부가설명",
+      "label": "하위_부가설명",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록__하위항목목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록__하위항목목록__하위_부가설명",
+      "item_schema": [
+        {
+          "key": "하위_부가설명",
+          "label": "하위_부가설명",
+          "description": "윗 줄에 대한 부가 설명. 상세 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 부가 설명. 상세 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0015__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 15,
+      "end_paragraph_index": 15,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "0"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0015"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0014",
+        "section_000/paragraph_0016"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__하위항목목록__하위_각주",
+      "label": "하위_각주",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록__하위항목목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록__하위항목목록__하위_각주",
+      "item_schema": [
+        {
+          "key": "하위_각주",
+          "label": "하위_각주",
+          "description": "윗 줄에 대한 각주 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 각주 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0018__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 18,
+      "end_paragraph_index": 18,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0018"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0017",
+        "section_000/paragraph_0019"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "본문__헤드라인목록__상위항목목록__리스트블록",
+      "label": "리스트블록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "본문__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/본문__헤드라인목록__상위항목목록__리스트블록",
+      "item_schema": [],
+      "anchor_occurrence_ids": [],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 22,
+      "end_paragraph_index": 22,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "0",
+        "2147483648",
+        "2147483648",
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0022",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0000",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0001",
+        "section_000/paragraph_0022/table_003/r00c00/paragraph_0002"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0021",
+        "section_000/paragraph_0023"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록",
+      "label": "붙임목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": null,
+      "scope_path": "section_000/붙임목록",
+      "item_schema": [
+        {
+          "key": "붙임명",
+          "label": "붙임명",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0029_table_004_r00c02_paragraph_0000__0001_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 28,
+      "end_paragraph_index": 50,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "0",
+        "0",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "0",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0028",
+        "section_000/paragraph_0029",
+        "section_000/paragraph_0029/table_004/r00c00/paragraph_0000",
+        "section_000/paragraph_0029/table_004/r00c01/paragraph_0000",
+        "section_000/paragraph_0029/table_004/r00c02/paragraph_0000",
+        "section_000/paragraph_0030",
+        "section_000/paragraph_0031",
+        "section_000/paragraph_0032",
+        "section_000/paragraph_0033",
+        "section_000/paragraph_0034",
+        "section_000/paragraph_0035",
+        "section_000/paragraph_0036",
+        "section_000/paragraph_0037",
+        "section_000/paragraph_0038",
+        "section_000/paragraph_0039",
+        "section_000/paragraph_0040",
+        "section_000/paragraph_0041",
+        "section_000/paragraph_0042",
+        "section_000/paragraph_0043",
+        "section_000/paragraph_0044",
+        "section_000/paragraph_0045",
+        "section_000/paragraph_0046",
+        "section_000/paragraph_0047",
+        "section_000/paragraph_0048",
+        "section_000/paragraph_0049",
+        "section_000/paragraph_0050",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0000",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0001",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0002",
+        "section_000/paragraph_0051",
+        "section_000/paragraph_0052",
+        "section_000/paragraph_0053"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0027",
+        "section_000/paragraph_0054"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록",
+      "label": "헤드라인목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록",
+      "item_schema": [
+        {
+          "key": "헤드라인",
+          "label": "헤드라인",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0031__0002_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 31,
+      "end_paragraph_index": 50,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "□ {{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0031",
+        "section_000/paragraph_0032",
+        "section_000/paragraph_0033",
+        "section_000/paragraph_0034",
+        "section_000/paragraph_0035",
+        "section_000/paragraph_0036",
+        "section_000/paragraph_0037",
+        "section_000/paragraph_0038",
+        "section_000/paragraph_0039",
+        "section_000/paragraph_0040",
+        "section_000/paragraph_0041",
+        "section_000/paragraph_0042",
+        "section_000/paragraph_0043",
+        "section_000/paragraph_0044",
+        "section_000/paragraph_0045",
+        "section_000/paragraph_0046",
+        "section_000/paragraph_0047",
+        "section_000/paragraph_0048",
+        "section_000/paragraph_0049",
+        "section_000/paragraph_0050",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0000",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0001",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0002",
+        "section_000/paragraph_0051",
+        "section_000/paragraph_0052"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0030",
+        "section_000/paragraph_0053"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0003"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록",
+      "label": "상위항목목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록",
+      "item_schema": [
+        {
+          "key": "상위항목",
+          "label": "상위항목",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0033__0003_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 33,
+      "end_paragraph_index": 50,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0033",
+        "section_000/paragraph_0034",
+        "section_000/paragraph_0035",
+        "section_000/paragraph_0036",
+        "section_000/paragraph_0037",
+        "section_000/paragraph_0038",
+        "section_000/paragraph_0039",
+        "section_000/paragraph_0040",
+        "section_000/paragraph_0041",
+        "section_000/paragraph_0042",
+        "section_000/paragraph_0043",
+        "section_000/paragraph_0044",
+        "section_000/paragraph_0045",
+        "section_000/paragraph_0046",
+        "section_000/paragraph_0047",
+        "section_000/paragraph_0048",
+        "section_000/paragraph_0049",
+        "section_000/paragraph_0050",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0000",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0001",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0002",
+        "section_000/paragraph_0051"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0032",
+        "section_000/paragraph_0052"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__상위_부가설명",
+      "label": "상위_부가설명",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록__상위_부가설명",
+      "item_schema": [
+        {
+          "key": "상위_부가설명",
+          "label": "상위_부가설명",
+          "description": "윗 줄에 대한 부가 설명. 상세 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 부가 설명. 상세 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0035__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 35,
+      "end_paragraph_index": 35,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0035"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0034",
+        "section_000/paragraph_0036"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__상위_각주",
+      "label": "상위_각주",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록__상위_각주",
+      "item_schema": [
+        {
+          "key": "상위_각주",
+          "label": "상위_각주",
+          "description": "윗 줄에 대한 각주 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 각주 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0038__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 38,
+      "end_paragraph_index": 38,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0038"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0037",
+        "section_000/paragraph_0039"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__하위항목목록",
+      "label": "하위항목목록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록__하위항목목록",
+      "item_schema": [
+        {
+          "key": "하위항목",
+          "label": "하위항목",
+          "description": null,
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0041__0004_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 41,
+      "end_paragraph_index": 46,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0041",
+        "section_000/paragraph_0042",
+        "section_000/paragraph_0043",
+        "section_000/paragraph_0044",
+        "section_000/paragraph_0045",
+        "section_000/paragraph_0046",
+        "section_000/paragraph_0047"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0040",
+        "section_000/paragraph_0048"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__하위항목목록__하위_부가설명",
+      "label": "하위_부가설명",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록__하위항목목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록__하위항목목록__하위_부가설명",
+      "item_schema": [
+        {
+          "key": "하위_부가설명",
+          "label": "하위_부가설명",
+          "description": "윗 줄에 대한 부가 설명. 상세 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 부가 설명. 상세 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0043__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 43,
+      "end_paragraph_index": 43,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0043"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0042",
+        "section_000/paragraph_0044"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__하위항목목록__하위_각주",
+      "label": "하위_각주",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록__하위항목목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록__하위항목목록__하위_각주",
+      "item_schema": [
+        {
+          "key": "하위_각주",
+          "label": "하위_각주",
+          "description": "윗 줄에 대한 각주 내용 등",
+          "type": "string",
+          "required": true,
+          "writer": "ai",
+          "grounding_required": true,
+          "examples": [
+            "윗 줄에 대한 각주 내용 등"
+          ],
+          "occurrence_count": 1
+        }
+      ],
+      "anchor_occurrence_ids": [
+        "section_000_paragraph_0046__0006_00"
+      ],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 46,
+      "end_paragraph_index": 46,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0046"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0045",
+        "section_000/paragraph_0047"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    },
+    {
+      "block_id": "붙임목록__헤드라인목록__상위항목목록__리스트블록",
+      "label": "리스트블록",
+      "description": null,
+      "example_count": null,
+      "parent_block_id": "붙임목록__헤드라인목록__상위항목목록",
+      "scope_path": "section_000/붙임목록__헤드라인목록__상위항목목록__리스트블록",
+      "item_schema": [],
+      "anchor_occurrence_ids": [],
+      "render_policy": {
+        "empty_repeat_body": "remove_block",
+        "empty_heading": "remove_heading",
+        "multiline_mode": "preserve",
+        "repeat_mode": "clone_xml_chunk"
+      },
+      "start_section_index": 0,
+      "start_paragraph_index": 50,
+      "end_paragraph_index": 50,
+      "repeat_target": "body_paragraph",
+      "container_type": "body_paragraph",
+      "table_context": null,
+      "heading_context": "{{헤드라인}}",
+      "clone_source_paragraph_ids": [
+        "2147483648",
+        "2147483648",
+        "2147483648",
+        "2147483648"
+      ],
+      "paragraph_scope_paths": [
+        "section_000/paragraph_0050",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0000",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0001",
+        "section_000/paragraph_0050/table_005/r00c00/paragraph_0002"
+      ],
+      "marker_scope_paths": [
+        "section_000/paragraph_0049",
+        "section_000/paragraph_0051"
+      ],
+      "heading_scope_paths": [
+        "section_000/paragraph_0031"
+      ],
+      "row_scope_paths": [],
+      "cell_scope_paths": [],
+      "row_anchor_scope_paths": []
+    }
+  ],
+  "pagination_directives": []
+}

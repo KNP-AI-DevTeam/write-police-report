@@ -1,0 +1,117 @@
+{
+  "schema_version": "press-release-structure-requirements/v1",
+  "items": [
+    {
+      "category_major": "수사",
+      "section_label": "사건 개요",
+      "requirement_id": "investigation_case_charge",
+      "severity": "required",
+      "description": "혐의 또는 사건의 핵심 사실, 대상, 적용되는 행위 내용을 원문 근거에 따라 설명해야 한다."
+    },
+    {
+      "category_major": "수사",
+      "section_label": "주요 내용",
+      "requirement_id": "investigation_damage_scale",
+      "severity": "required",
+      "description": "피해 규모, 검거 인원, 압수물, 기간 등 사건 규모를 판단할 수 있는 원문 근거가 있어야 한다."
+    },
+    {
+      "category_major": "수사",
+      "section_label": "주요 내용",
+      "requirement_id": "investigation_method_progress",
+      "severity": "recommended",
+      "description": "범행 수법, 수사 착수 경위, 추적·압수·공조 등 수사 경과를 구체적으로 설명하면 좋다."
+    },
+    {
+      "category_major": "수사",
+      "section_label": "향후 조치",
+      "requirement_id": "investigation_follow_up",
+      "severity": "required",
+      "description": "추가 수사, 송치, 피해 회복, 예방 활동, 시민 당부 등 향후 조치가 드러나야 한다."
+    },
+    {
+      "category_major": "정책",
+      "section_label": "정책 개요",
+      "requirement_id": "policy_background",
+      "severity": "required",
+      "description": "정책을 추진하는 배경이나 해결하려는 문제를 원문 근거에 따라 설명해야 한다."
+    },
+    {
+      "category_major": "정책",
+      "section_label": "주요 내용",
+      "requirement_id": "policy_key_changes",
+      "severity": "required",
+      "description": "새로 시행하거나 변경되는 핵심 내용, 대상, 운영 방식이 구체적으로 드러나야 한다."
+    },
+    {
+      "category_major": "정책",
+      "section_label": "기대 효과",
+      "requirement_id": "policy_public_impact",
+      "severity": "recommended",
+      "description": "국민 또는 현장에서 체감할 수 있는 효과와 기대되는 변화가 원문 범위 안에서 정리되면 좋다."
+    },
+    {
+      "category_major": "정책",
+      "section_label": "향후 계획",
+      "requirement_id": "policy_implementation_plan",
+      "severity": "required",
+      "description": "시행 일정, 확대 계획, 점검 방식, 후속 추진 계획 중 하나 이상이 필요하다."
+    },
+    {
+      "category_major": "행사",
+      "section_label": "도입",
+      "requirement_id": "event_context",
+      "severity": "required",
+      "description": "행사·회의·협약의 개최 맥락, 일시·장소·참석 주체 중 원문에 있는 핵심 정보가 필요하다."
+    },
+    {
+      "category_major": "행사",
+      "section_label": "주요 내용",
+      "requirement_id": "event_key_topics",
+      "severity": "required",
+      "description": "행사에서 논의하거나 발표한 주요 내용, 협력 안건, 실행 과제가 드러나야 한다."
+    },
+    {
+      "category_major": "행사",
+      "section_label": "배경",
+      "requirement_id": "event_significance",
+      "severity": "recommended",
+      "description": "행사의 의미, 기관 간 협력 가치, 현장 또는 국민에게 주는 기대 효과를 정리하면 좋다."
+    },
+    {
+      "category_major": "행사",
+      "section_label": "향후 계획",
+      "requirement_id": "event_follow_up",
+      "severity": "required",
+      "description": "후속 협력, 정례화, 공동 대응, 추가 논의 등 다음 단계가 필요하다."
+    },
+    {
+      "category_major": "홍보",
+      "section_label": "성과 개요",
+      "requirement_id": "promotion_overview",
+      "severity": "required",
+      "description": "홍보 대상이 되는 서비스, 캠페인, 성과 또는 활동의 핵심 개요가 필요하다."
+    },
+    {
+      "category_major": "홍보",
+      "section_label": "주요 성과",
+      "requirement_id": "promotion_highlights",
+      "severity": "required",
+      "description": "주요 성과, 운영 내용, 참여 규모, 제공 기능 등 독자가 확인할 핵심 내용이 있어야 한다."
+    },
+    {
+      "category_major": "홍보",
+      "section_label": "공공 가치",
+      "requirement_id": "promotion_public_value",
+      "severity": "recommended",
+      "description": "국민 편익, 안전 효과, 인식 개선 등 공공적 가치가 원문 범위 안에서 설명되면 좋다."
+    },
+    {
+      "category_major": "홍보",
+      "section_label": "향후 계획",
+      "requirement_id": "promotion_next_steps",
+      "severity": "required",
+      "description": "후속 홍보, 이용 안내, 확대 운영, 지속 추진 계획 중 하나 이상이 필요하다."
+    }
+  ]
+}

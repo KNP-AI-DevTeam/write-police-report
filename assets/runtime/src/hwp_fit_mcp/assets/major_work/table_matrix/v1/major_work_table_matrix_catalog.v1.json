@@ -1,0 +1,88 @@
+{
+  "schema_version": "major-work-table-matrix-catalog/v1",
+  "generated_at": "2026-04-30T04:48:09.813514+00:00",
+  "item_count": 3,
+  "rawdata_dir": "rawdata/주요업무",
+  "preservation_policy": {
+    "table_xml": "raw_hp_tbl_subtree",
+    "style_assets": "referenced_header_paraPr_charPr_borderFill_and_styles",
+    "source_table_context": "ancestor_table_path_and_containing_cell_geometry",
+    "requires_id_remap_on_assembly": true
+  },
+  "items": [
+    {
+      "asset_id": "workstream_status_2col",
+      "table_type": "workstream_status_2col_matrix",
+      "description": "세부 과제 또는 트랙별 추진상황을 좌측 명칭, 우측 본문으로 정리하는 2열 표",
+      "source_work_title": "현장체감형 내부 AI 서비스 PoC 개발(계속)",
+      "source_path": "rawdata/주요업무/260413 미래치안정책국 주요 추진 업무(0413-0417)-1.hwpx",
+      "source_nesting_depth": 1,
+      "nested_table_count": 0,
+      "has_container_table": false,
+      "row_count": 3,
+      "col_counts": [
+        2,
+        2,
+        2
+      ],
+      "style_ref_counts": {
+        "paraPrIDRef": 6,
+        "charPrIDRef": 12,
+        "borderFillIDRef": 3,
+        "styleIDRef": 1
+      },
+      "manifest_path": "workstream_status_2col/manifest.json"
+    },
+    {
+      "asset_id": "category_content_count_3col",
+      "table_type": "label_value_matrix",
+      "description": "분야, 내용, 인원처럼 범주별 항목을 3열로 정리하는 표",
+      "source_work_title": "2026년 경찰장비 서포터즈 모집",
+      "source_path": "rawdata/주요업무/260119 미래치안정책국 주요 추진 업무(0119-0123).hwpx",
+      "source_nesting_depth": 2,
+      "nested_table_count": 0,
+      "has_container_table": true,
+      "row_count": 6,
+      "col_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "style_ref_counts": {
+        "paraPrIDRef": 6,
+        "charPrIDRef": 5,
+        "borderFillIDRef": 13,
+        "styleIDRef": 1
+      },
+      "manifest_path": "category_content_count_3col/manifest.json"
+    },
+    {
+      "asset_id": "people_roster_3col",
+      "table_type": "people_roster_matrix",
+      "description": "소속, 성명, 약력처럼 인물 후보 또는 참석자를 3열로 정리하는 표",
+      "source_work_title": "현장과 소통하는, “찾아가는 AI 전문가 강연” 계획 수립",
+      "source_path": "rawdata/주요업무/260119 미래치안정책국 주요 추진 업무(0119-0123).hwpx",
+      "source_nesting_depth": 2,
+      "nested_table_count": 0,
+      "has_container_table": true,
+      "row_count": 5,
+      "col_counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "style_ref_counts": {
+        "paraPrIDRef": 10,
+        "charPrIDRef": 9,
+        "borderFillIDRef": 7,
+        "styleIDRef": 2
+      },
+      "manifest_path": "people_roster_3col/manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "경찰 일반보고 작성"
+  short_description: "Codex 답변을 경찰 일반보고 형식의 HWPX로 조립"
+  default_prompt: "$write-police-report를 사용해 다음 내용을 경찰 일반보고 형식으로 정리하고 HWPX로 만들어 주세요."

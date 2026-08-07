@@ -1,0 +1,291 @@
+<hp:tbl xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" id="2059900308" zOrder="5" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="5" colCnt="3" cellSpacing="0" borderFillIDRef="9" noAdjust="0">
+  <hp:sz width="40150" widthRelTo="ABSOLUTE" height="11701" heightRelTo="ABSOLUTE" protect="0"/>
+  <hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>
+  <hp:outMargin left="141" right="141" top="141" bottom="141"/>
+  <hp:inMargin left="0" right="0" top="141" bottom="141"/>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="25">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="57" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="55">
+            <hp:t>소속</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="200" horzpos="0" horzsize="16968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="16971" height="1565"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="26">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="58" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="55">
+            <hp:t>성명</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="300" horzpos="0" horzsize="4236" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="4236" height="1565"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="27">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="58" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="55">
+            <hp:t>약력</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="300" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="18943" height="1565"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="28">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="63" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>KAIST 전기 및 전자공학부 석좌교수</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="400" horzpos="0" horzsize="16968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="16971" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="64" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>김대식</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="500" horzpos="0" horzsize="4236" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="4236" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="29">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="57">
+            <hp:t>미국 보스턴대 생체의학이미지센터 부교수</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻미국 미네소타대 의과대학 조교수</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="1252" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="18943" height="2534"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="28">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="63" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>국방과학연구소 국방AI기술연구원장</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="400" horzpos="0" horzsize="16968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="16971" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="64" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>곽기호</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="500" horzpos="0" horzsize="4236" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="4236" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="29">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻한국군사과학기술학회 수석 부회장</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻국가AI전략위 국방ㆍ안보 분과위원</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="1252" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="18943" height="2534"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="28">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="63" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>더존비즈온 플랫폼사업 부문 대표</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="400" horzpos="0" horzsize="16968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="3"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="16971" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="64" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>송호철</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="500" horzpos="0" horzsize="4236" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="3"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="4236" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="29">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻공공데이터전략위원회 민간위원</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻국가AI전략위 산업 AXㆍ생태계 분과</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="1252" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="3"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="18943" height="2534"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="28">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="63" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>KAIST 과학기술정책대학원 부교수</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="400" horzpos="0" horzsize="16968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="4"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="16971" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="64" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>최문정</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="500" horzpos="0" horzsize="4236" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="4"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="4236" height="2316"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="29">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻OECD 디지털사회 이니셔티브 의장</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="111" styleIDRef="70" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="56">
+            <hp:t>󰋻국가AI전략위 공공 AX 분과</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="1252" vertsize="1000" textheight="1000" baseline="850" spacing="252" horzpos="0" horzsize="18940" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="4"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="18943" height="2534"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+</hp:tbl>

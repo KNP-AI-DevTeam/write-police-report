@@ -1,0 +1,30 @@
+{
+  "template_id": "기본표",
+  "template_name": "기본표",
+  "source_hwpx_path": "templates/일반보고/표/기본표/template_raw.hwpx",
+  "description": "기본표 placeholder schema",
+  "header_policy": null,
+  "page_number_policy": null,
+  "fields": [
+    {
+      "key": "표_헤더셀",
+      "label": "표_헤더셀",
+      "description": null,
+      "type": "string",
+      "required": true,
+      "examples": [],
+      "occurrence_count": 1
+    },
+    {
+      "key": "표_본문셀",
+      "label": "표_본문셀",
+      "description": null,
+      "type": "string",
+      "required": true,
+      "examples": [],
+      "occurrence_count": 1
+    }
+  ],
+  "repeat_blocks": [],
+  "pagination_directives": []
+}

@@ -1,0 +1,306 @@
+<hp:tbl xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" id="2059923644" zOrder="25" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="6" colCnt="3" cellSpacing="0" borderFillIDRef="9" noAdjust="0">
+  <hp:sz width="39981" widthRelTo="ABSOLUTE" height="7092" heightRelTo="ABSOLUTE" protect="0"/>
+  <hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>
+  <hp:outMargin left="0" right="0" top="0" bottom="0"/>
+  <hp:inMargin left="510" right="510" top="141" bottom="141"/>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="35">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="122">
+            <hp:t>분 야</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="7188" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="8210" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="36">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="122">
+            <hp:t>내 용</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="22760" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="23783" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="37">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="122">
+            <hp:t>인원</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="6968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="7988" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="38">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>장비 AX</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="7188" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="8210" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="39">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="8" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>▸AI·IT 접목한 아이디어 및 국내·외 신기술 탐색</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="22760" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="23783" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="40">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>000명</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="6968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="7988" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="41">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>기동장비</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="7188" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="8210" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="8" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>▸차량(E-순찰차 포함), 오토바이 및 특수장치 개선·실증</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="22760" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="23783" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="42">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>000명</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="6968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="7988" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="41">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>무기·장구</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="7188" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="3"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="8210" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="8" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>▸권총, 전자충격기, 진압·보호장구 개선·실증</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="22760" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="3"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="23783" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="42">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>000명</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="6968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="3"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="7988" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="41">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>드론</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="7188" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="4"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="8210" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="9">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="8" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>▸소형화, 개선 및 운용 활성화 방안</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="22760" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="4"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="23783" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="42">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>000명</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="6968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="4"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="7988" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="43">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>복제·제화</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="7188" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="5"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="8210" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="44">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="8" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>▸복제·제화 개선·실증</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="22760" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="5"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="23783" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="45">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="99" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="123">
+            <hp:t>000명</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="900" textheight="900" baseline="765" spacing="0" horzpos="0" horzsize="6968" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="2" rowAddr="5"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="7988" height="1082"/>
+      <hp:cellMargin left="510" right="510" top="141" bottom="141"/>
+    </hp:tc>
+  </hp:tr>
+</hp:tbl>

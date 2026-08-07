@@ -1,0 +1,172 @@
+<hp:tbl xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" id="2132576580" zOrder="40" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="3" colCnt="2" cellSpacing="0" borderFillIDRef="9" noAdjust="1">
+  <hp:sz width="41681" widthRelTo="ABSOLUTE" height="15243" heightRelTo="ABSOLUTE" protect="0"/>
+  <hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>
+  <hp:outMargin left="141" right="141" top="141" bottom="141"/>
+  <hp:inMargin left="510" right="510" top="340" bottom="340"/>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="72">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="202" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="264">
+            <hp:t>치안 지식 AI</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="300" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="5276" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="202" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="265">
+            <hp:t>검색시스템</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="2200" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="5276" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="5558" height="5081"/>
+      <hp:cellMargin left="141" right="141" top="283" bottom="283"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="25">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="203" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="52">
+            <hp:t>▵</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="86">
+            <hp:t>질의·검색·가드레일·답변 생성 과정 모니터링이 가능한 관리자 대시보드 개발 完</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="300" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="35840" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="204" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="52">
+            <hp:t>▵</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="91">
+            <hp:t>기존 PDF 외 한글 문서까지 문서 지원 범위를 확장하기 위한 처리 방향 설정 및 개발</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="2200" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="35840" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="0"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="36123" height="5081"/>
+      <hp:cellMargin left="141" right="141" top="283" bottom="283"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="72">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="205" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="264">
+            <hp:t>국회</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="269">
+            <hp:t> </hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="264">
+            <hp:t>대응</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="270">
+            <hp:t> </hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="264">
+            <hp:t>AI</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="265">
+            <hp:t> 어시스턴트</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="300" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="5276" flags="393216"/>
+            <hp:lineseg textpos="9" vertpos="1900" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="5276" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="5558" height="5081"/>
+      <hp:cellMargin left="141" right="141" top="283" bottom="283"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="25">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="206" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="52">
+            <hp:t>▵</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="271">
+            <hp:t>내부망 서버 內 제품 구동 환경 구축 테스트 中</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="300" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="35840" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="206" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="52">
+            <hp:t>▵오픈소스 언어모델 API 서버 구축 完, 모델 간 성능 비교 테스트</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="2200" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="35840" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="1"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="36123" height="5081"/>
+      <hp:cellMargin left="141" right="141" top="283" bottom="283"/>
+    </hp:tc>
+  </hp:tr>
+  <hp:tr>
+    <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="72">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="202" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="272">
+            <hp:t>치안 이슈 대응</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="273">
+            <hp:t> 에이전트</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="300" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="5276" flags="393216"/>
+            <hp:lineseg textpos="6" vertpos="1900" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="5276" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="0" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="5558" height="5081"/>
+      <hp:cellMargin left="141" right="141" top="283" bottom="283"/>
+    </hp:tc>
+    <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="25">
+      <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+        <hp:p id="2147483648" paraPrIDRef="207" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="274">
+            <hp:t>▵AI 뉴스 모니터링 기능 구현 完, 외부 클라우드 기반 배포 안정성 테스트 中</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="700" horzpos="0" horzsize="35840" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+        <hp:p id="2147483648" paraPrIDRef="207" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+          <hp:run charPrIDRef="275">
+            <hp:t>▵</hp:t>
+          </hp:run>
+          <hp:run charPrIDRef="274">
+            <hp:t>개별 국·관 대상 보도자료 자동 작성·배포 결과 분석 및 기능 추가 예정</hp:t>
+          </hp:run>
+          <hp:linesegarray>
+            <hp:lineseg textpos="0" vertpos="1700" vertsize="1000" textheight="1000" baseline="850" spacing="700" horzpos="0" horzsize="35840" flags="393216"/>
+          </hp:linesegarray>
+        </hp:p>
+      </hp:subList>
+      <hp:cellAddr colAddr="1" rowAddr="2"/>
+      <hp:cellSpan colSpan="1" rowSpan="1"/>
+      <hp:cellSz width="36123" height="5081"/>
+      <hp:cellMargin left="141" right="141" top="283" bottom="283"/>
+    </hp:tc>
+  </hp:tr>
+</hp:tbl>

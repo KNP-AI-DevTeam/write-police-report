@@ -1,0 +1,11 @@
+{
+  "template_id": "기본표",
+  "template_name": "기본표",
+  "schema_version": "hwpx_template_catalog.v5",
+  "source_filename": "template_raw.hwpx",
+  "source_hwpx_path": "templates/일반보고/표/기본표/template_raw.hwpx",
+  "generated_at": "2026-04-28T05:42:29.602786Z",
+  "field_count": 2,
+  "occurrence_count": 2,
+  "default_table_style_source": null
+}

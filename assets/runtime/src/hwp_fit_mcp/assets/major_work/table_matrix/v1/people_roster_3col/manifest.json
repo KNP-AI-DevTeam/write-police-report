@@ -1,0 +1,1761 @@
+{
+  "schema_version": "major-work-table-matrix-asset/v1",
+  "asset_id": "people_roster_3col",
+  "table_type": "people_roster_matrix",
+  "description": "소속, 성명, 약력처럼 인물 후보 또는 참석자를 3열로 정리하는 표",
+  "source": {
+    "path": "rawdata/주요업무/260119 미래치안정책국 주요 추진 업무(0119-0123).hwpx",
+    "section_name": "Contents/section0.xml",
+    "table_index": 5,
+    "work_title": "현장과 소통하는, “찾아가는 AI 전문가 강연” 계획 수립"
+  },
+  "geometry": {
+    "row_count": 5,
+    "col_counts": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "rows": [
+      {
+        "row_index": 0,
+        "cell_count": 3,
+        "cells": [
+          {
+            "row_index": 0,
+            "col_index": 0,
+            "addr": {
+              "colAddr": "0",
+              "rowAddr": "0"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "16971",
+              "height": "1565"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "57"
+            ],
+            "charPrIDRefs": [
+              "55"
+            ],
+            "text_preview": "소속"
+          },
+          {
+            "row_index": 0,
+            "col_index": 1,
+            "addr": {
+              "colAddr": "1",
+              "rowAddr": "0"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "4236",
+              "height": "1565"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "58"
+            ],
+            "charPrIDRefs": [
+              "55"
+            ],
+            "text_preview": "성명"
+          },
+          {
+            "row_index": 0,
+            "col_index": 2,
+            "addr": {
+              "colAddr": "2",
+              "rowAddr": "0"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "18943",
+              "height": "1565"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "58"
+            ],
+            "charPrIDRefs": [
+              "55"
+            ],
+            "text_preview": "약력"
+          }
+        ]
+      },
+      {
+        "row_index": 1,
+        "cell_count": 3,
+        "cells": [
+          {
+            "row_index": 1,
+            "col_index": 0,
+            "addr": {
+              "colAddr": "0",
+              "rowAddr": "1"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "16971",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "63"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "KAIST 전기 및 전자공학부 석좌교수"
+          },
+          {
+            "row_index": 1,
+            "col_index": 1,
+            "addr": {
+              "colAddr": "1",
+              "rowAddr": "1"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "4236",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "64"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "김대식"
+          },
+          {
+            "row_index": 1,
+            "col_index": 2,
+            "addr": {
+              "colAddr": "2",
+              "rowAddr": "1"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "18943",
+              "height": "2534"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "111"
+            ],
+            "charPrIDRefs": [
+              "56",
+              "57"
+            ],
+            "text_preview": "󰋻 미국 보스턴대 생체의학이미지센터 부교수 󰋻미국 미네소타대 의과대학 조교수"
+          }
+        ]
+      },
+      {
+        "row_index": 2,
+        "cell_count": 3,
+        "cells": [
+          {
+            "row_index": 2,
+            "col_index": 0,
+            "addr": {
+              "colAddr": "0",
+              "rowAddr": "2"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "16971",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "63"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "국방과학연구소 국방AI기술연구원장"
+          },
+          {
+            "row_index": 2,
+            "col_index": 1,
+            "addr": {
+              "colAddr": "1",
+              "rowAddr": "2"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "4236",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "64"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "곽기호"
+          },
+          {
+            "row_index": 2,
+            "col_index": 2,
+            "addr": {
+              "colAddr": "2",
+              "rowAddr": "2"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "18943",
+              "height": "2534"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "111"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "󰋻한국군사과학기술학회 수석 부회장 󰋻국가AI전략위 국방ㆍ안보 분과위원"
+          }
+        ]
+      },
+      {
+        "row_index": 3,
+        "cell_count": 3,
+        "cells": [
+          {
+            "row_index": 3,
+            "col_index": 0,
+            "addr": {
+              "colAddr": "0",
+              "rowAddr": "3"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "16971",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "63"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "더존비즈온 플랫폼사업 부문 대표"
+          },
+          {
+            "row_index": 3,
+            "col_index": 1,
+            "addr": {
+              "colAddr": "1",
+              "rowAddr": "3"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "4236",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "64"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "송호철"
+          },
+          {
+            "row_index": 3,
+            "col_index": 2,
+            "addr": {
+              "colAddr": "2",
+              "rowAddr": "3"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "18943",
+              "height": "2534"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "111"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "󰋻공공데이터전략위원회 민간위원 󰋻국가AI전략위 산업 AXㆍ생태계 분과"
+          }
+        ]
+      },
+      {
+        "row_index": 4,
+        "cell_count": 3,
+        "cells": [
+          {
+            "row_index": 4,
+            "col_index": 0,
+            "addr": {
+              "colAddr": "0",
+              "rowAddr": "4"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "16971",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "63"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "KAIST 과학기술정책대학원 부교수"
+          },
+          {
+            "row_index": 4,
+            "col_index": 1,
+            "addr": {
+              "colAddr": "1",
+              "rowAddr": "4"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "4236",
+              "height": "2316"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "64"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "최문정"
+          },
+          {
+            "row_index": 4,
+            "col_index": 2,
+            "addr": {
+              "colAddr": "2",
+              "rowAddr": "4"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "18943",
+              "height": "2534"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "111"
+            ],
+            "charPrIDRefs": [
+              "56"
+            ],
+            "text_preview": "󰋻OECD 디지털사회 이니셔티브 의장 󰋻국가AI전략위 공공 AX 분과"
+          }
+        ]
+      }
+    ],
+    "table_attr": {
+      "id": "2059900308",
+      "zOrder": "5",
+      "numberingType": "TABLE",
+      "textWrap": "TOP_AND_BOTTOM",
+      "textFlow": "BOTH_SIDES",
+      "lock": "0",
+      "dropcapstyle": "None",
+      "pageBreak": "CELL",
+      "repeatHeader": "1",
+      "rowCnt": "5",
+      "colCnt": "3",
+      "cellSpacing": "0",
+      "borderFillIDRef": "9",
+      "noAdjust": "0"
+    }
+  },
+  "container_geometry": {
+    "row_count": 1,
+    "col_counts": [
+      1
+    ],
+    "rows": [
+      {
+        "row_index": 0,
+        "cell_count": 1,
+        "cells": [
+          {
+            "row_index": 0,
+            "col_index": 0,
+            "addr": {
+              "colAddr": "0",
+              "rowAddr": "0"
+            },
+            "span": {
+              "colSpan": "1",
+              "rowSpan": "1"
+            },
+            "size_hwpunit": {
+              "width": "41681",
+              "height": "22823"
+            },
+            "margin_hwpunit": {
+              "left": "510",
+              "right": "510",
+              "top": "141",
+              "bottom": "141"
+            },
+            "paraPrIDRefs": [
+              "57",
+              "58",
+              "59",
+              "63",
+              "64",
+              "68",
+              "69",
+              "105",
+              "107",
+              "111"
+            ],
+            "charPrIDRefs": [
+              "30",
+              "45",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56",
+              "57",
+              "131"
+            ],
+            "text_preview": "• 추진배경 : 본청 중심 전달형 AI 교육의 한계를 보완하고, 현장의 관점에서 찾아가는 AI 강연을 추진해 현장경찰관의 AI 역량 강화 • 내용(안) : ▵서울ㆍ대전ㆍ대구ㆍ부산ㆍ광주 등 권역별로 개최하고, ▵강연 후 시도청 및 현장 경찰과의 소통의 시간 마련(AI 활용법 컨설팅ㆍ현장의"
+          }
+        ]
+      }
+    ],
+    "table_attr": {
+      "id": "2059900307",
+      "zOrder": "4",
+      "numberingType": "TABLE",
+      "textWrap": "TOP_AND_BOTTOM",
+      "textFlow": "BOTH_SIDES",
+      "lock": "0",
+      "dropcapstyle": "None",
+      "pageBreak": "CELL",
+      "repeatHeader": "1",
+      "rowCnt": "1",
+      "colCnt": "1",
+      "cellSpacing": "0",
+      "borderFillIDRef": "9",
+      "noAdjust": "0"
+    }
+  },
+  "source_nesting_depth": 2,
+  "nested_table_count": 0,
+  "source_table_context": {
+    "ancestor_tables": [
+      {
+        "ancestor_level_from_outer": 1,
+        "ancestor_table_attr": {
+          "id": "1081389825",
+          "zOrder": "0",
+          "numberingType": "TABLE",
+          "textWrap": "TOP_AND_BOTTOM",
+          "textFlow": "BOTH_SIDES",
+          "lock": "0",
+          "dropcapstyle": "None",
+          "pageBreak": "CELL",
+          "repeatHeader": "1",
+          "rowCnt": "8",
+          "colCnt": "2",
+          "cellSpacing": "0",
+          "borderFillIDRef": "9",
+          "noAdjust": "0"
+        },
+        "ancestor_geometry": {
+          "row_count": 8,
+          "col_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "rows": [
+            {
+              "row_index": 0,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 0,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "0"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "2330"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "7"
+                  ],
+                  "charPrIDRefs": [
+                    "8"
+                  ],
+                  "text_preview": "과"
+                },
+                {
+                  "row_index": 0,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "0"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "2330"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "7"
+                  ],
+                  "charPrIDRefs": [
+                    "8"
+                  ],
+                  "text_preview": "추진 사항"
+                }
+              ]
+            },
+            {
+              "row_index": 1,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 1,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "1"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "217435"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "7"
+                  ],
+                  "charPrIDRefs": [
+                    "8"
+                  ],
+                  "text_preview": "미래치안 정책"
+                },
+                {
+                  "row_index": 1,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "1"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "217435"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "3",
+                    "55",
+                    "56",
+                    "57",
+                    "58",
+                    "59",
+                    "60",
+                    "61",
+                    "63",
+                    "64",
+                    "65",
+                    "66",
+                    "67",
+                    "68",
+                    "69",
+                    "70",
+                    "103",
+                    "104",
+                    "105",
+                    "106",
+                    "107",
+                    "108",
+                    "109",
+                    "110",
+                    "111",
+                    "112",
+                    "113",
+                    "114",
+                    "115",
+                    "116",
+                    "117",
+                    "118",
+                    "119",
+                    "120",
+                    "121",
+                    "122",
+                    "123",
+                    "124",
+                    "125",
+                    "126",
+                    "127",
+                    "128",
+                    "129",
+                    "130",
+                    "131",
+                    "132",
+                    "133",
+                    "134",
+                    "135",
+                    "137",
+                    "138",
+                    "139",
+                    "140",
+                    "141",
+                    "142",
+                    "145",
+                    "146",
+                    "147",
+                    "148",
+                    "149",
+                    "150",
+                    "151",
+                    "152",
+                    "153"
+                  ],
+                  "charPrIDRefs": [
+                    "30",
+                    "43",
+                    "44",
+                    "45",
+                    "46",
+                    "47",
+                    "48",
+                    "49",
+                    "50",
+                    "51",
+                    "52",
+                    "53",
+                    "54",
+                    "55",
+                    "56",
+                    "57",
+                    "58",
+                    "59",
+                    "60",
+                    "61",
+                    "62",
+                    "63",
+                    "64",
+                    "66",
+                    "74",
+                    "82",
+                    "89",
+                    "90",
+                    "103",
+                    "112",
+                    "128",
+                    "130",
+                    "131",
+                    "132",
+                    "133",
+                    "134",
+                    "135",
+                    "136",
+                    "137",
+                    "138",
+                    "139",
+                    "140",
+                    "141",
+                    "142",
+                    "143",
+                    "144",
+                    "145",
+                    "146",
+                    "147",
+                    "148",
+                    "149",
+                    "150",
+                    "151",
+                    "154",
+                    "155",
+                    "156",
+                    "157",
+                    "158",
+                    "159",
+                    "160",
+                    "161",
+                    "162",
+                    "163",
+                    "164",
+                    "165",
+                    "166",
+                    "167",
+                    "168",
+                    "169",
+                    "184"
+                  ],
+                  "text_preview": "<미래치안기획 · AI정책계> ▸ 현장 소통을 위한, 미래국 주요정책 홍보 ‘별도창구’ 개설 • 구성(안) : 폴넷 자료마당 內 게시판 구성 + 메인화면 하단 배너 배치 ※ 접속 방법 : 폴넷 ⇨ 메인화면 하단 ⇨ “AI, 현장과 통(通)하다” 클릭 • 콘텐츠 관리 : 접수된 아이디어･"
+                }
+              ]
+            },
+            {
+              "row_index": 2,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 2,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "2"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "91325"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "4"
+                  ],
+                  "charPrIDRefs": [
+                    "8",
+                    "10"
+                  ],
+                  "text_preview": "정보화 기반"
+                },
+                {
+                  "row_index": 2,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "2"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "91325"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "143",
+                    "144",
+                    "154",
+                    "155",
+                    "156",
+                    "157",
+                    "158",
+                    "159",
+                    "160",
+                    "161",
+                    "162",
+                    "163",
+                    "164",
+                    "165",
+                    "166",
+                    "167",
+                    "168",
+                    "169",
+                    "170",
+                    "171"
+                  ],
+                  "charPrIDRefs": [
+                    "43",
+                    "47",
+                    "51",
+                    "68",
+                    "77",
+                    "83",
+                    "86",
+                    "105",
+                    "110",
+                    "152",
+                    "153",
+                    "170",
+                    "171",
+                    "172",
+                    "173",
+                    "174",
+                    "175",
+                    "176",
+                    "177",
+                    "178",
+                    "179",
+                    "180",
+                    "181",
+                    "182",
+                    "183"
+                  ],
+                  "text_preview": "<정보화관리계> 【통합자원】 ▸’26년 슈퍼컴퓨터 GPU 자원 이용 KISTI 사전협의 (1. 23.) ※ 예산증액(199→398백만원) 대비, ‘26년 도입예정 6호기 슈퍼컴퓨터 자원 이용 사전협의 <정보시스템운영계> 【시스템사업】 ▸즉결심판 전자화 운영 대비 지원 (1. 16～) ※"
+                }
+              ]
+            },
+            {
+              "row_index": 3,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 3,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "3"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "106704"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "7"
+                  ],
+                  "charPrIDRefs": [
+                    "8"
+                  ],
+                  "text_preview": "장비운영"
+                },
+                {
+                  "row_index": 3,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "3"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "106704"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "8",
+                    "88",
+                    "89",
+                    "90",
+                    "91",
+                    "92",
+                    "93",
+                    "94",
+                    "95",
+                    "96",
+                    "97",
+                    "98",
+                    "99",
+                    "100",
+                    "101",
+                    "102",
+                    "150",
+                    "172",
+                    "173",
+                    "174",
+                    "175"
+                  ],
+                  "charPrIDRefs": [
+                    "43",
+                    "44",
+                    "47",
+                    "49",
+                    "50",
+                    "114",
+                    "115",
+                    "116",
+                    "117",
+                    "118",
+                    "119",
+                    "120",
+                    "121",
+                    "122",
+                    "123",
+                    "124",
+                    "125",
+                    "126",
+                    "127",
+                    "128",
+                    "129"
+                  ],
+                  "text_preview": "< 장비정책계 > ▸ 2025 경찰복제개선 후속조치 - 개선복제 결과물(6종 17품목) 규격 관련 전문가 5·6차 자문 회의 • (일시·장소) ’26.1.20.(화) 14:00 / ‘26.1.22.(목) 14:00 / 미래국 회의실 • (참석자) 󰠆 경찰청 : 장비정책계장, 복제개선 담"
+                }
+              ]
+            },
+            {
+              "row_index": 4,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 4,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "4"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "69832"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "46"
+                  ],
+                  "charPrIDRefs": [
+                    "8",
+                    "11"
+                  ],
+                  "text_preview": "데이터 정책"
+                },
+                {
+                  "row_index": 4,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "4"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "69832"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "54",
+                    "76",
+                    "77",
+                    "78",
+                    "79",
+                    "80",
+                    "81",
+                    "82",
+                    "83",
+                    "84",
+                    "85",
+                    "86",
+                    "87",
+                    "176",
+                    "177"
+                  ],
+                  "charPrIDRefs": [
+                    "30",
+                    "43",
+                    "45",
+                    "46",
+                    "47",
+                    "52",
+                    "53",
+                    "60",
+                    "76",
+                    "77",
+                    "78",
+                    "82",
+                    "83",
+                    "84",
+                    "86",
+                    "87",
+                    "88",
+                    "89",
+                    "90",
+                    "91",
+                    "92",
+                    "93",
+                    "94",
+                    "95",
+                    "96",
+                    "97",
+                    "98",
+                    "99",
+                    "100",
+                    "101",
+                    "102",
+                    "103",
+                    "104",
+                    "105",
+                    "106",
+                    "107",
+                    "108",
+                    "109",
+                    "110",
+                    "111",
+                    "112",
+                    "113"
+                  ],
+                  "text_preview": "▸ 「 경 찰 법무·지식정보 지능형 검색모델 개발 2차 사업」 계획 수립 보고 ◦ ( 사업 목적) 단어 검색 기반의 법무·지식(법령, 매뉴얼 등)을 AI 기반으로 개발(′25년 1차)하고 이를 바탕으로 검색 기능의 확대와 검색 모델의 품질 강화(′26년 2차) ◦ ( 기간 · 예산) 6"
+                }
+              ]
+            },
+            {
+              "row_index": 5,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 5,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "5"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "86225"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "43"
+                  ],
+                  "charPrIDRefs": [
+                    "12"
+                  ],
+                  "text_preview": "과 학 기 술 개 발 진 흥"
+                },
+                {
+                  "row_index": 5,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "5"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "86225"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "172",
+                    "178",
+                    "179",
+                    "180",
+                    "187",
+                    "188",
+                    "189",
+                    "190",
+                    "191",
+                    "192",
+                    "193",
+                    "194",
+                    "195",
+                    "196",
+                    "197",
+                    "198",
+                    "199",
+                    "200",
+                    "201",
+                    "202",
+                    "203",
+                    "204",
+                    "205",
+                    "206",
+                    "207",
+                    "208",
+                    "209",
+                    "210",
+                    "211",
+                    "212",
+                    "213"
+                  ],
+                  "charPrIDRefs": [
+                    "30",
+                    "43",
+                    "44",
+                    "46",
+                    "47",
+                    "48",
+                    "51",
+                    "66",
+                    "79",
+                    "86",
+                    "98",
+                    "99",
+                    "105",
+                    "106",
+                    "107",
+                    "110",
+                    "119",
+                    "185",
+                    "186",
+                    "187",
+                    "188",
+                    "189",
+                    "190",
+                    "191",
+                    "192",
+                    "193",
+                    "194",
+                    "195",
+                    "196",
+                    "197",
+                    "198",
+                    "199",
+                    "200",
+                    "201",
+                    "202",
+                    "203",
+                    "204"
+                  ],
+                  "text_preview": "<현장기술개발계> ▸ 【불법드론 지능형 대응기술개발】 최종 사업 성과발표회 ◦ 일시·장소 : ’26. 1. 22.(목) 14:00~16:00 / 한국원자력연구원 (대전) ◦ 참석자 : 과학기술개발진흥과 (계장, 담당) , 경호처·우주항공청·한국공항공사 등 소속 관계자 ◦ 주요내용 : 불"
+                }
+              ]
+            },
+            {
+              "row_index": 6,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 6,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "6"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "54835"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "50"
+                  ],
+                  "charPrIDRefs": [
+                    "8"
+                  ],
+                  "text_preview": "치안산업"
+                },
+                {
+                  "row_index": 6,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "6"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "54835"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "71",
+                    "72",
+                    "73",
+                    "74",
+                    "75",
+                    "181",
+                    "182",
+                    "183",
+                    "184",
+                    "185",
+                    "186"
+                  ],
+                  "charPrIDRefs": [
+                    "30",
+                    "43",
+                    "44",
+                    "48",
+                    "53",
+                    "66",
+                    "67",
+                    "68",
+                    "69",
+                    "70",
+                    "71",
+                    "72",
+                    "73",
+                    "74",
+                    "75",
+                    "79",
+                    "80",
+                    "81",
+                    "82",
+                    "84",
+                    "85"
+                  ],
+                  "text_preview": "▸기품원 방문, 저위험권총 납품 前 검사협의 (1. 19.) • 일시 장소 : 1. 19.(월) / 국방기술품질원(강원 인제) • 주요 내용 : 생산품 검사 항목에 대한 구체적 방법 협의 및 납기에 따른 검사 일정 조정 ※ 지난 1. 5.(월) 기품원에 검사 요청하였으나, 기품원에서는 "
+                }
+              ]
+            },
+            {
+              "row_index": 7,
+              "cell_count": 2,
+              "cells": [
+                {
+                  "row_index": 7,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "7"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "4250",
+                    "height": "15583"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "51"
+                  ],
+                  "charPrIDRefs": [
+                    "8"
+                  ],
+                  "text_preview": "과학치안진흥센터"
+                },
+                {
+                  "row_index": 7,
+                  "col_index": 1,
+                  "addr": {
+                    "colAddr": "1",
+                    "rowAddr": "7"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "43875",
+                    "height": "15583"
+                  },
+                  "margin_hwpunit": {
+                    "left": "0",
+                    "right": "0",
+                    "top": "0",
+                    "bottom": "0"
+                  },
+                  "paraPrIDRefs": [
+                    "136"
+                  ],
+                  "charPrIDRefs": [
+                    "44",
+                    "82"
+                  ],
+                  "text_preview": "▸‘26년도 중기재정사업계획 기재부 요구자료 대응 (1. 20.) ▸(불법마약) 연차컨설팅 (1. 20.) ▸(불법드론) 2025년 종료과제 성과 공유회 (1. 22.) ▸경찰청 연구개발사업 처리규칙 검토의견 회신 (~1. 23.) ▸(미래치안, 폴랩3.0) 2026년 신규과제 공고 ("
+                }
+              ]
+            }
+          ],
+          "table_attr": {
+            "id": "1081389825",
+            "zOrder": "0",
+            "numberingType": "TABLE",
+            "textWrap": "TOP_AND_BOTTOM",
+            "textFlow": "BOTH_SIDES",
+            "lock": "0",
+            "dropcapstyle": "None",
+            "pageBreak": "CELL",
+            "repeatHeader": "1",
+            "rowCnt": "8",
+            "colCnt": "2",
+            "cellSpacing": "0",
+            "borderFillIDRef": "9",
+            "noAdjust": "0"
+          }
+        },
+        "containing_cell": {
+          "addr": {
+            "colAddr": "1",
+            "rowAddr": "1"
+          },
+          "span": {
+            "colSpan": "1",
+            "rowSpan": "1"
+          },
+          "size_hwpunit": {
+            "width": "43875",
+            "height": "217435"
+          }
+        }
+      },
+      {
+        "ancestor_level_from_outer": 2,
+        "ancestor_table_attr": {
+          "id": "2059900307",
+          "zOrder": "4",
+          "numberingType": "TABLE",
+          "textWrap": "TOP_AND_BOTTOM",
+          "textFlow": "BOTH_SIDES",
+          "lock": "0",
+          "dropcapstyle": "None",
+          "pageBreak": "CELL",
+          "repeatHeader": "1",
+          "rowCnt": "1",
+          "colCnt": "1",
+          "cellSpacing": "0",
+          "borderFillIDRef": "9",
+          "noAdjust": "0"
+        },
+        "ancestor_geometry": {
+          "row_count": 1,
+          "col_counts": [
+            1
+          ],
+          "rows": [
+            {
+              "row_index": 0,
+              "cell_count": 1,
+              "cells": [
+                {
+                  "row_index": 0,
+                  "col_index": 0,
+                  "addr": {
+                    "colAddr": "0",
+                    "rowAddr": "0"
+                  },
+                  "span": {
+                    "colSpan": "1",
+                    "rowSpan": "1"
+                  },
+                  "size_hwpunit": {
+                    "width": "41681",
+                    "height": "22823"
+                  },
+                  "margin_hwpunit": {
+                    "left": "510",
+                    "right": "510",
+                    "top": "141",
+                    "bottom": "141"
+                  },
+                  "paraPrIDRefs": [
+                    "57",
+                    "58",
+                    "59",
+                    "63",
+                    "64",
+                    "68",
+                    "69",
+                    "105",
+                    "107",
+                    "111"
+                  ],
+                  "charPrIDRefs": [
+                    "30",
+                    "45",
+                    "52",
+                    "53",
+                    "54",
+                    "55",
+                    "56",
+                    "57",
+                    "131"
+                  ],
+                  "text_preview": "• 추진배경 : 본청 중심 전달형 AI 교육의 한계를 보완하고, 현장의 관점에서 찾아가는 AI 강연을 추진해 현장경찰관의 AI 역량 강화 • 내용(안) : ▵서울ㆍ대전ㆍ대구ㆍ부산ㆍ광주 등 권역별로 개최하고, ▵강연 후 시도청 및 현장 경찰과의 소통의 시간 마련(AI 활용법 컨설팅ㆍ현장의"
+                }
+              ]
+            }
+          ],
+          "table_attr": {
+            "id": "2059900307",
+            "zOrder": "4",
+            "numberingType": "TABLE",
+            "textWrap": "TOP_AND_BOTTOM",
+            "textFlow": "BOTH_SIDES",
+            "lock": "0",
+            "dropcapstyle": "None",
+            "pageBreak": "CELL",
+            "repeatHeader": "1",
+            "rowCnt": "1",
+            "colCnt": "1",
+            "cellSpacing": "0",
+            "borderFillIDRef": "9",
+            "noAdjust": "0"
+          }
+        },
+        "containing_cell": {
+          "addr": {
+            "colAddr": "0",
+            "rowAddr": "0"
+          },
+          "span": {
+            "colSpan": "1",
+            "rowSpan": "1"
+          },
+          "size_hwpunit": {
+            "width": "41681",
+            "height": "22823"
+          }
+        }
+      }
+    ],
+    "asset_table_attr": {
+      "id": "2059900308",
+      "zOrder": "5",
+      "numberingType": "TABLE",
+      "textWrap": "TOP_AND_BOTTOM",
+      "textFlow": "BOTH_SIDES",
+      "lock": "0",
+      "dropcapstyle": "None",
+      "pageBreak": "CELL",
+      "repeatHeader": "1",
+      "rowCnt": "5",
+      "colCnt": "3",
+      "cellSpacing": "0",
+      "borderFillIDRef": "9",
+      "noAdjust": "0"
+    }
+  },
+  "style_refs": {
+    "paraPrIDRef": [
+      "57",
+      "58",
+      "59",
+      "63",
+      "64",
+      "68",
+      "69",
+      "105",
+      "107",
+      "111"
+    ],
+    "charPrIDRef": [
+      "30",
+      "45",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "131"
+    ],
+    "borderFillIDRef": [
+      "9",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29"
+    ],
+    "styleIDRef": [
+      "0",
+      "70"
+    ]
+  },
+  "placeholder_schema": {
+    "header": [
+      "소속",
+      "성명",
+      "약력"
+    ],
+    "repeat": "rows",
+    "columns": [
+      {
+        "key": "affiliation",
+        "role": "소속 또는 직위"
+      },
+      {
+        "key": "name",
+        "role": "성명"
+      },
+      {
+        "key": "profile",
+        "role": "약력 또는 비고"
+      }
+    ]
+  },
+  "text_preview": [
+    [
+      "소속",
+      "성명",
+      "약력"
+    ],
+    [
+      "KAIST 전기 및 전자공학부 석좌교수",
+      "김대식",
+      "󰋻 미국 보스턴대 생체의학이미지센터 부교수 󰋻미국 미네소타대 의과대학 조교수"
+    ],
+    [
+      "국방과학연구소 국방AI기술연구원장",
+      "곽기호",
+      "󰋻한국군사과학기술학회 수석 부회장 󰋻국가AI전략위 국방ㆍ안보 분과위원"
+    ],
+    [
+      "더존비즈온 플랫폼사업 부문 대표",
+      "송호철",
+      "󰋻공공데이터전략위원회 민간위원 󰋻국가AI전략위 산업 AXㆍ생태계 분과"
+    ],
+    [
+      "KAIST 과학기술정책대학원 부교수",
+      "최문정",
+      "󰋻OECD 디지털사회 이니셔티브 의장 󰋻국가AI전략위 공공 AX 분과"
+    ]
+  ],
+  "container_text_preview": [
+    [
+      "• 추진배경 : 본청 중심 전달형 AI 교육의 한계를 보완하고, 현장의 관점에서 찾아가는 AI 강연을 추진해 현장경찰관의 AI 역량 강화 • 내용(안) : ▵서울ㆍ대전ㆍ대구ㆍ부산ㆍ광주 등 권역별로 개최하고, ▵강연 "
+    ]
+  ],
+  "files": {
+    "table_xml": "table.xml",
+    "header_assets_xml": "header_assets.xml",
+    "container_table_xml": "container_table.xml"
+  },
+  "assembly_notes": [
+    "Preserve the hp:tbl subtree as the table template body.",
+    "If container_table_xml exists, preserve that surrounding work block and replace its nested data table.",
+    "When inserted into another HWPX package, remap paraPrIDRef, charPrIDRef, borderFillIDRef, and styleIDRef values before merge.",
+    "Replace only text slots inside cloned cells; keep table, cell, paragraph, and run property nodes intact unless an explicit layout patch is applied."
+  ]
+}

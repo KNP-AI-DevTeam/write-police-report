@@ -1,0 +1,109 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hwp-pretext"
+version = "0.1.0"
+description = "MCP-based HWPX analysis and layout fitting toolkit."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "lxml>=5.0,<6.0",
+  "mcp>=1.0.0",
+  "numpy>=2.0,<3.0",
+  "openai>=2.0,<3.0",
+  "pillow>=12.2,<13.0",
+  "pypdf>=6.0,<7.0",
+  "pydantic>=2.12,<3.0",
+  "scikit-learn>=1.5,<2.0",
+  "tqdm>=4.66,<5.0",
+]
+
+[project.optional-dependencies]
+font-inspect = [
+  "brotli>=1.1",
+  "fonttools>=4.0",
+]
+api = [
+  "fastapi>=0.115,<1.0",
+  "psycopg[binary,pool]>=3.2,<4.0",
+  "uvicorn[standard]>=0.30,<1.0",
+]
+internal-experiment = [
+  "numpy>=2.0,<3.0",
+  "scikit-learn>=1.5,<2.0",
+]
+press-release-collection = [
+  "beautifulsoup4>=4.12,<5.0",
+  "requests>=2.32,<3.0",
+]
+korean-nlp = [
+  "kiwipiepy>=0.21,<1.0",
+]
+
+[project.scripts]
+hwp-fit-mcp = "hwp_fit_mcp.__main__:main"
+md-to-hwpx = "hwp_fit_mcp.cli.markdown_to_hwpx:main"
+probe-ttf-metrics = "hwp_fit_mcp.cli.probe_ttf_metrics:main"
+hwp-pretext-api = "hwp_fit_mcp.api.cli:main"
+hwp-pretext-db = "hwp_fit_mcp.cli.db:main"
+hwp-pretext-internal-smoke = "hwp_fit_mcp.cli.internal_network_smoke:main"
+hwp-pretext-routing-matrix = "hwp_fit_mcp.cli.chat_routing_matrix:main"
+hwp-pretext-structured-probe = "hwp_fit_mcp.cli.structured_output_probe:main"
+press-release-live-compare = "hwp_fit_mcp.cli.press_release_live_compare:main"
+press-release-collect-samples = "hwp_fit_mcp.cli.press_release_collect_samples:main"
+press-release-build-assets = "hwp_fit_mcp.cli.press_release_build_assets:main"
+speech-material-collect-samples = "hwp_fit_mcp.cli.speech_material_collect_samples:main"
+speech-material-collect-policy-briefing = "hwp_fit_mcp.cli.speech_material_collect_samples:main_policy_briefing"
+speech-material-build-assets = "hwp_fit_mcp.cli.speech_material_build_assets:main"
+speech-material-local-rag-smoke = "hwp_fit_mcp.cli.speech_material_local_rag_smoke:main"
+region-police-build-assets = "hwp_fit_mcp.cli.region_police_build_assets:main"
+major-work-import-rawdata = "hwp_fit_mcp.api.major_work_rawdata:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4,<9.0",
+  "ruff>=0.11,<1.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = ["--basetemp=.pytest_tmp"]
+markers = [
+  "postgres: Postgres backend integration tests gated by DATABASE_URL",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hwp_fit_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/hwp_fit_mcp/assets/default_table_style.hwpx" = "hwp_fit_mcp/assets/default_table_style.hwpx"
+"src/hwp_fit_mcp/assets/prompts/public_document_style_ko.md" = "hwp_fit_mcp/assets/prompts/public_document_style_ko.md"
+"src/hwp_fit_mcp/assets/prompts/speech_material_style_ko.md" = "hwp_fit_mcp/assets/prompts/speech_material_style_ko.md"
+"src/hwp_fit_mcp/assets/press_release/press_release_fewshot_catalog.json" = "hwp_fit_mcp/assets/press_release/press_release_fewshot_catalog.json"
+"src/hwp_fit_mcp/assets/press_release/press_release_structure_catalog.v2.json" = "hwp_fit_mcp/assets/press_release/press_release_structure_catalog.v2.json"
+"src/hwp_fit_mcp/assets/press_release/press_release_structure_requirements.v1.json" = "hwp_fit_mcp/assets/press_release/press_release_structure_requirements.v1.json"
+"src/hwp_fit_mcp/assets/press_release/press_release_publication_rules.v1.json" = "hwp_fit_mcp/assets/press_release/press_release_publication_rules.v1.json"
+"src/hwp_fit_mcp/assets/region_police/region_police_reference_catalog.v1.json" = "hwp_fit_mcp/assets/region_police/region_police_reference_catalog.v1.json"
+"db/migrations/report" = "hwp_fit_mcp/db/migrations/report"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/corpora",
+  "/docs",
+  "/db",
+  "/README.md",
+  "/pyproject.toml",
+  "/.python-version",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

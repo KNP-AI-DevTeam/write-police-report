@@ -1,0 +1,69 @@
+[global.spacing]
+enabled = true
+min_spacing = -10
+step = 1
+target_line_delta = 1
+
+[global.vertical_fit]
+enabled = false
+target_page_count = 1
+default_line_spacing_percent = 160
+min_line_spacing_percent = 150
+max_line_spacing_percent = 160
+manual_review_min_line_spacing_percent = 135
+step = 5
+
+[global.parenthetical.leading]
+enabled = true
+bold = true
+text_color = "#4962A0"
+
+[global.parenthetical.secondary]
+shrink_enabled = true
+font_delta_pt = 2.0
+
+[global.hanging_indent]
+enabled = true
+include_bullets = true
+include_footnotes = true
+
+[global.footnote]
+inline_marker_superscript = true
+
+[global.tables.markdown_block]
+column_width_policy = "measured_text_width"
+treat_as_char = true
+
+[global.tables.repeat_markdown]
+insert_before_footnotes = true
+column_width_policy = "measured_text_width"
+treat_as_char = true
+
+[global.tables.repeat_markdown.width]
+mode = "previous_bullet_indent"
+fallback = "prototype"
+page_width_basis = "page_minus_side_margins"
+
+[[template_overrides]]
+template_dir_name = "일반보고"
+
+[template_overrides.spacing]
+min_spacing = -10
+
+[template_overrides.vertical_fit]
+enabled = true
+target_page_count = 1
+default_line_spacing_percent = 160
+min_line_spacing_percent = 150
+max_line_spacing_percent = 160
+manual_review_min_line_spacing_percent = 135
+step = 5
+
+[template_overrides.tables.repeat_markdown.width]
+mode = "previous_bullet_indent"
+
+[[template_overrides]]
+template_id = "assembly-request-answer"
+
+[template_overrides.tables.repeat_markdown.width]
+mode = "previous_bullet_indent"

@@ -1,0 +1,66 @@
+{
+  "schema_version": "press-release-publication-rules/v1",
+  "source_document": "rawdata/보도자료 관련/수사사건 공보 시 핵심 유의사항.hwpx",
+  "items": [
+    {
+      "rule_id": "investigation_publication_exception",
+      "category_major": "수사",
+      "domain": "공개 가능성과 시기",
+      "severity": "high",
+      "description": "수사사건은 원칙적으로 공보 제한 대상이며, 예외 사유와 절차가 확인될 때만 공개한다.",
+      "review_guidance": "공개수배, 유사범죄 재발방지, 급박한 위험 방지, 오보 정정 등 공개 필요성이 원문이나 사용자 입력에 있는지 확인한다.",
+      "risk_indicators": ["입건", "영장신청", "수사 초기", "공개 필요성", "공익상 필요"],
+      "source_reference": "수사사건 공개금지 원칙과 예외적 공개 가능성"
+    },
+    {
+      "rule_id": "presumption_and_speculation_expression",
+      "category_major": "수사",
+      "domain": "표현 위험",
+      "severity": "high",
+      "description": "유죄 확정처럼 읽히는 단정 표현이나 확인되지 않은 추측·예단 표현을 피한다.",
+      "review_guidance": "혐의 단계, 피의자 신분, 수사 진행 중인 사안을 확정 사실처럼 쓰지 않았는지 확인한다.",
+      "risk_indicators": ["범인", "범행을 저질렀다", "확정", "드러났다", "추정된다", "보인다"],
+      "source_reference": "유죄 속단 및 예단 표현 금지"
+    },
+    {
+      "rule_id": "investigation_method_and_crime_method_exposure",
+      "category_major": "수사",
+      "domain": "수사기법·범행수법 노출",
+      "severity": "high",
+      "description": "구체적인 수사기법, 범행 과정, 도구, 장소가 불필요하게 드러나면 모방 또는 수사 회피 위험이 있다.",
+      "review_guidance": "압수·추적·잠복·디지털 포렌식 등 수사기법과 범행 실행 과정을 필요한 수준 이상으로 설명했는지 확인한다.",
+      "risk_indicators": ["잠복", "추적 방식", "압수수색 절차", "우회", "도구", "제조 방법", "자살 방법"],
+      "source_reference": "수사기법 및 범행수법 상세 공개 제한"
+    },
+    {
+      "rule_id": "case_related_identity_information",
+      "category_major": "수사",
+      "domain": "사건관계인 신원정보",
+      "severity": "high",
+      "description": "피해자, 신고자, 공익신고자, 피의자 등의 신원 또는 유추 가능한 정보를 공개하지 않는다.",
+      "review_guidance": "성명, 얼굴, 상세 주소, 전화번호, 직장·학교, 신고자 직업처럼 사건관계인을 특정할 수 있는 정보가 있는지 확인한다.",
+      "risk_indicators": ["주민등록번호", "전화번호", "휴대전화", "상세주소", "직장", "학교", "신고자", "피해자"],
+      "source_reference": "사건관계인 신원정보 보호"
+    },
+    {
+      "rule_id": "media_material_and_contact_procedure",
+      "category_major": "all",
+      "domain": "공보 절차와 매체 제공",
+      "severity": "medium",
+      "description": "사진·영상·담당자 접촉 정보 제공 전 공보 책임자 검토와 보호 조치가 필요하다.",
+      "review_guidance": "개별 언론 접촉, 모자이크 미처리 사진·영상, 출석·호송 정보, 담당자 연락처가 본문에 포함됐는지 확인한다.",
+      "risk_indicators": ["사진", "영상", "모자이크", "출석", "호송", "담당자", "연락처"],
+      "source_reference": "공보 절차와 매체 제공 시 보호 조치"
+    },
+    {
+      "rule_id": "personal_data_general_protection",
+      "category_major": "all",
+      "domain": "개인정보",
+      "severity": "high",
+      "description": "보도자료 본문에는 주민등록번호, 휴대전화번호, 상세 주소 등 개인정보가 남지 않아야 한다.",
+      "review_guidance": "원문에 개인정보가 있더라도 배포용 본문에서는 마스킹하거나 제거했는지 확인한다.",
+      "risk_indicators": ["주민등록번호", "010-", "휴대전화", "상세 주소", "계좌번호", "차량번호"],
+      "source_reference": "개인정보 및 신원 유추 정보 보호"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+assets/runtime/output/
+*.db
+*.hwpx
+!assets/runtime/templates/**/*.hwpx
+!assets/runtime/src/hwp_fit_mcp/assets/**/*.hwpx

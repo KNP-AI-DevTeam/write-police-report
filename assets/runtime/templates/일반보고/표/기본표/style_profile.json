@@ -1,0 +1,305 @@
+{
+  "template_id": "기본표",
+  "template_name": "기본표",
+  "source_hwpx_path": "templates/일반보고/표/기본표/template_raw.hwpx",
+  "fields": [
+    {
+      "key": "표_헤더셀",
+      "label": "표_헤더셀",
+      "scope_path": "section_000/paragraph_0000/table_001/r00c00/paragraph_0000",
+      "block_id": null,
+      "repeatable": false,
+      "occurrence_count": 1,
+      "char_pr_id_refs": [
+        "17"
+      ],
+      "para_pr_id_refs": [
+        "18"
+      ],
+      "style_id_refs": [
+        "0"
+      ],
+      "font_faces": [
+        "맑은 고딕",
+        "문체부 바탕체",
+        "굴림체"
+      ],
+      "font_size_pt": [
+        13.0
+      ],
+      "spacing": [
+        0
+      ],
+      "ratio": [
+        95
+      ],
+      "rel_sz": [
+        100
+      ],
+      "bold": true,
+      "italic": false,
+      "text_color": [
+        "#000000"
+      ],
+      "border_fill_id_ref": [
+        "3"
+      ],
+      "style_summary": {
+        "font_faces": [
+          "맑은 고딕",
+          "문체부 바탕체",
+          "굴림체"
+        ],
+        "font_size_pt": [
+          13.0
+        ],
+        "spacing": [
+          0
+        ],
+        "ratio": [
+          95
+        ],
+        "rel_sz": [
+          100
+        ],
+        "text_color": [
+          "#000000"
+        ],
+        "border_fill_id_ref": [
+          "3"
+        ],
+        "container_types": [
+          "table_cell"
+        ],
+        "paragraph_roles": [],
+        "bullet_texts": [],
+        "heading_contexts": []
+      },
+      "occurrences": [
+        {
+          "occurrence_id": "section_000_paragraph_0000_table_001_r00c00_paragraph_0000__0000_00",
+          "raw_token": "{{표_헤더셀}}",
+          "raw_label": "표_헤더셀",
+          "field_name": "표_헤더셀",
+          "description": null,
+          "normalized_field_key": "표_헤더셀",
+          "section_index": 0,
+          "paragraph_index": 0,
+          "paragraph_id": "0",
+          "scope_path": "section_000/paragraph_0000/table_001/r00c00/paragraph_0000",
+          "container_type": "table_cell",
+          "prefix_text": "",
+          "suffix_text": "",
+          "paragraph_role": null,
+          "bullet_kind": null,
+          "bullet_text": null,
+          "heading_context": null,
+          "repeatable": false,
+          "repeat_root_label": null,
+          "repeat_root_key": null,
+          "repeat_block_id": null,
+          "shared_key": null,
+          "clone_source_paragraph_id": "0",
+          "table_context": {
+            "table_id": "2136794036",
+            "table_index": 1,
+            "row": 0,
+            "col": 0,
+            "row_span": 1,
+            "col_span": 1,
+            "name": "",
+            "width_hwpunit": 8392,
+            "height_hwpunit": 1865,
+            "treat_as_char": true,
+            "affect_lspacing": false,
+            "flow_with_text": true,
+            "allow_overlap": false,
+            "hold_anchor_and_so": false,
+            "vert_rel_to": "PARA",
+            "horz_rel_to": "PARA",
+            "vert_align": "top",
+            "horz_align": "left",
+            "effective_align": "right",
+            "vert_offset_hwpunit": 0,
+            "horz_offset_hwpunit": 0,
+            "text_wrap": "TOP_AND_BOTTOM",
+            "text_flow": "BOTH_SIDES",
+            "host_para_pr_id_ref": "19",
+            "host_para_align": "right"
+          },
+          "char_pr_id_ref": "17",
+          "para_pr_id_ref": "18",
+          "style_id_ref": "0",
+          "resolved_style": {
+            "font_faces": [
+              "맑은 고딕",
+              "문체부 바탕체",
+              "굴림체"
+            ],
+            "font_face": "맑은 고딕",
+            "font_size_pt": 13.0,
+            "spacing": 0,
+            "ratio": 95,
+            "rel_sz": 100,
+            "bold": true,
+            "italic": false,
+            "text_color": "#000000",
+            "border_fill_id_ref": "3",
+            "char_pr_id_ref": "17",
+            "para_pr_id_ref": "18",
+            "style_id_ref": "0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "표_본문셀",
+      "label": "표_본문셀",
+      "scope_path": "section_000/paragraph_0000/table_001/r01c00/paragraph_0000",
+      "block_id": null,
+      "repeatable": false,
+      "occurrence_count": 1,
+      "char_pr_id_refs": [
+        "16"
+      ],
+      "para_pr_id_refs": [
+        "18"
+      ],
+      "style_id_refs": [
+        "0"
+      ],
+      "font_faces": [
+        "맑은 고딕",
+        "문체부 바탕체",
+        "굴림체"
+      ],
+      "font_size_pt": [
+        12.0
+      ],
+      "spacing": [
+        0
+      ],
+      "ratio": [
+        95
+      ],
+      "rel_sz": [
+        100
+      ],
+      "bold": false,
+      "italic": false,
+      "text_color": [
+        "#000000"
+      ],
+      "border_fill_id_ref": [
+        "3"
+      ],
+      "style_summary": {
+        "font_faces": [
+          "맑은 고딕",
+          "문체부 바탕체",
+          "굴림체"
+        ],
+        "font_size_pt": [
+          12.0
+        ],
+        "spacing": [
+          0
+        ],
+        "ratio": [
+          95
+        ],
+        "rel_sz": [
+          100
+        ],
+        "text_color": [
+          "#000000"
+        ],
+        "border_fill_id_ref": [
+          "3"
+        ],
+        "container_types": [
+          "table_cell"
+        ],
+        "paragraph_roles": [],
+        "bullet_texts": [],
+        "heading_contexts": []
+      },
+      "occurrences": [
+        {
+          "occurrence_id": "section_000_paragraph_0000_table_001_r01c00_paragraph_0000__0000_00",
+          "raw_token": "{{표_본문셀}}",
+          "raw_label": "표_본문셀",
+          "field_name": "표_본문셀",
+          "description": null,
+          "normalized_field_key": "표_본문셀",
+          "section_index": 0,
+          "paragraph_index": 0,
+          "paragraph_id": "0",
+          "scope_path": "section_000/paragraph_0000/table_001/r01c00/paragraph_0000",
+          "container_type": "table_cell",
+          "prefix_text": "",
+          "suffix_text": "",
+          "paragraph_role": null,
+          "bullet_kind": null,
+          "bullet_text": null,
+          "heading_context": null,
+          "repeatable": false,
+          "repeat_root_label": null,
+          "repeat_root_key": null,
+          "repeat_block_id": null,
+          "shared_key": null,
+          "clone_source_paragraph_id": "0",
+          "table_context": {
+            "table_id": "2136794036",
+            "table_index": 1,
+            "row": 1,
+            "col": 0,
+            "row_span": 1,
+            "col_span": 1,
+            "name": "",
+            "width_hwpunit": 8392,
+            "height_hwpunit": 282,
+            "treat_as_char": true,
+            "affect_lspacing": false,
+            "flow_with_text": true,
+            "allow_overlap": false,
+            "hold_anchor_and_so": false,
+            "vert_rel_to": "PARA",
+            "horz_rel_to": "PARA",
+            "vert_align": "top",
+            "horz_align": "left",
+            "effective_align": "right",
+            "vert_offset_hwpunit": 0,
+            "horz_offset_hwpunit": 0,
+            "text_wrap": "TOP_AND_BOTTOM",
+            "text_flow": "BOTH_SIDES",
+            "host_para_pr_id_ref": "19",
+            "host_para_align": "right"
+          },
+          "char_pr_id_ref": "16",
+          "para_pr_id_ref": "18",
+          "style_id_ref": "0",
+          "resolved_style": {
+            "font_faces": [
+              "맑은 고딕",
+              "문체부 바탕체",
+              "굴림체"
+            ],
+            "font_face": "맑은 고딕",
+            "font_size_pt": 12.0,
+            "spacing": 0,
+            "ratio": 95,
+            "rel_sz": 100,
+            "bold": false,
+            "italic": false,
+            "text_color": "#000000",
+            "border_fill_id_ref": "3",
+            "char_pr_id_ref": "16",
+            "para_pr_id_ref": "18",
+            "style_id_ref": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

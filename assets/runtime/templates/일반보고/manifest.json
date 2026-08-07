@@ -1,0 +1,12 @@
+{
+  "template_id": "general-report",
+  "template_name": "범용",
+  "schema_version": "hwpx_template_catalog.v5",
+  "source_filename": "template_raw.hwpx",
+  "source_hwpx_path": "templates/일반보고/template_raw.hwpx",
+  "generated_at": "2026-07-09T00:22:28.430093Z",
+  "field_count": 20,
+  "occurrence_count": 20,
+  "default_table_style_source": null,
+  "postprocess": {}
+}
