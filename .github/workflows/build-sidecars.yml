@@ -1,0 +1,89 @@
+name: Build native sidecars
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "native/**"
+      - ".github/workflows/build-sidecars.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.tag }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: macos-arm64
+            runner: macos-15
+            rust_target: aarch64-apple-darwin
+            executable: rhwp_layout_cli
+          - tag: macos-x86_64
+            runner: macos-15-intel
+            rust_target: x86_64-apple-darwin
+            executable: rhwp_layout_cli
+          - tag: linux-arm64
+            runner: ubuntu-24.04-arm
+            rust_target: aarch64-unknown-linux-gnu
+            executable: rhwp_layout_cli
+          - tag: linux-x86_64
+            runner: ubuntu-24.04
+            rust_target: x86_64-unknown-linux-gnu
+            executable: rhwp_layout_cli
+          - tag: windows-arm64
+            runner: windows-11-arm
+            rust_target: aarch64-pc-windows-msvc
+            executable: rhwp_layout_cli.exe
+          - tag: windows-x86_64
+            runner: windows-2025
+            rust_target: x86_64-pc-windows-msvc
+            executable: rhwp_layout_cli.exe
+
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/native/target
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - name: Build release executable
+        run: >-
+          cargo build --locked --release
+          --target ${{ matrix.rust_target }}
+          --manifest-path native/crates/rhwp_layout_cli/Cargo.toml
+
+      - name: Package executable
+        shell: bash
+        run: |
+          mkdir -p "dist/${{ matrix.tag }}"
+          cp "native/target/${{ matrix.rust_target }}/release/${{ matrix.executable }}" "dist/${{ matrix.tag }}/${{ matrix.executable }}"
+
+      - name: Strip Unix symbols
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            strip -x "dist/${{ matrix.tag }}/${{ matrix.executable }}"
+          else
+            strip "dist/${{ matrix.tag }}/${{ matrix.executable }}"
+          fi
+
+      - name: Verify executable
+        shell: bash
+        run: "dist/${{ matrix.tag }}/${{ matrix.executable }} --version"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sidecar-${{ matrix.tag }}
+          path: dist/${{ matrix.tag }}/${{ matrix.executable }}
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,1488 @@
+//! 한컴 수식 스크립트 재귀 하강 파서
+//!
+//! 토큰 리스트를 AST(EqNode)로 변환한다.
+
+use super::ast::*;
+use super::symbols::{
+    self, is_big_operator, is_function, is_structure_command, lookup_function, lookup_symbol,
+    DECORATIONS, FONT_STYLES,
+};
+use super::tokenizer::{tokenize, Token, TokenType};
+
+/// 수식 파서
+pub struct EqParser {
+    tokens: Vec<Token>,
+    pos: usize,
+}
+
+impl EqParser {
+    pub fn new(tokens: Vec<Token>) -> Self {
+        Self { tokens, pos: 0 }
+    }
+
+    fn current(&self) -> Option<&Token> {
+        self.tokens.get(self.pos).filter(|t| t.ty != TokenType::Eof)
+    }
+
+    fn current_type(&self) -> TokenType {
+        self.tokens
+            .get(self.pos)
+            .map(|t| t.ty)
+            .unwrap_or(TokenType::Eof)
+    }
+
+    fn current_value(&self) -> &str {
+        self.tokens
+            .get(self.pos)
+            .map(|t| t.value.as_str())
+            .unwrap_or("")
+    }
+
+    fn at_end(&self) -> bool {
+        self.pos >= self.tokens.len() || self.current_type() == TokenType::Eof
+    }
+
+    fn advance(&mut self) -> Option<&Token> {
+        if self.at_end() {
+            return None;
+        }
+        let tok = &self.tokens[self.pos];
+        self.pos += 1;
+        Some(tok)
+    }
+
+    fn expect(&mut self, ty: TokenType) -> bool {
+        if self.current_type() == ty {
+            self.pos += 1;
+            true
+        } else {
+            false
+        }
+    }
+
+    /// 명령어 대소문자 무시 비교
+    fn cmd_eq(val: &str, target: &str) -> bool {
+        val.eq_ignore_ascii_case(target)
+    }
+
+    /// 최상위 레벨에서 OVER가 있는지 확인 (괄호/LEFT-RIGHT 내부 제외)
+    fn has_toplevel_over(tokens: &[Token]) -> bool {
+        let mut brace_depth = 0i32;
+        let mut lr_depth = 0i32;
+        for t in tokens {
+            match t.ty {
+                TokenType::LBrace => brace_depth += 1,
+                TokenType::RBrace => brace_depth -= 1,
+                TokenType::Command => {
+                    if Self::cmd_eq(&t.value, "LEFT") {
+                        lr_depth += 1;
+                    } else if Self::cmd_eq(&t.value, "RIGHT") {
+                        lr_depth -= 1;
+                    } else if Self::cmd_eq(&t.value, "OVER") && brace_depth == 0 && lr_depth == 0 {
+                        return true;
+                    }
+                }
+                _ => {}
+            }
+        }
+        false
+    }
+
+    /// 수식 전체 파싱 (엔트리 포인트)
+    pub fn parse(&mut self) -> EqNode {
+        self.parse_expression()
+    }
+
+    /// 표현식 파싱 (중단 조건 없이 끝까지)
+    /// OVER/ATOP을 중위 연산자로 처리: 바로 앞/뒤 요소를 위아래로 배치
+    fn parse_expression(&mut self) -> EqNode {
+        let mut children = Vec::new();
+        while !self.at_end() {
+            // 그룹 종료 또는 RIGHT 만나면 중단
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Command
+                && Self::cmd_eq(self.current_value(), "RIGHT")
+            {
+                break;
+            }
+            // OVER/ATOP 중위 연산자: 직전/직후 요소를 위아래로 결합
+            if self.current_type() == TokenType::Command
+                && (Self::cmd_eq(self.current_value(), "OVER")
+                    || Self::cmd_eq(self.current_value(), "ATOP"))
+            {
+                let is_atop = Self::cmd_eq(self.current_value(), "ATOP");
+                self.pos += 1; // 연산자 건너뛰기
+                let top = children.pop().unwrap_or(EqNode::Empty);
+                let bottom = self.parse_element();
+                children.push(if is_atop {
+                    EqNode::Atop {
+                        top: Box::new(top),
+                        bottom: Box::new(bottom),
+                    }
+                } else {
+                    EqNode::Fraction {
+                        numer: Box::new(top),
+                        denom: Box::new(bottom),
+                    }
+                });
+                continue;
+            }
+            children.push(self.parse_element());
+        }
+        EqNode::Row(children).simplify()
+    }
+
+    /// 단일 요소 파싱
+    fn parse_element(&mut self) -> EqNode {
+        if self.at_end() {
+            return EqNode::Empty;
+        }
+
+        let ty = self.current_type();
+        let val = self.current_value().to_string();
+
+        match ty {
+            TokenType::Command => {
+                self.pos += 1;
+                self.parse_command(&val)
+            }
+            TokenType::Number => {
+                self.pos += 1;
+                self.try_parse_scripts(EqNode::Number(val))
+            }
+            TokenType::Symbol => {
+                self.pos += 1;
+                // -> 는 →로 변환
+                if val == "->" {
+                    EqNode::MathSymbol("→".to_string())
+                } else {
+                    EqNode::Symbol(val)
+                }
+            }
+            TokenType::Text => {
+                self.pos += 1;
+                self.try_parse_scripts(EqNode::Text(val))
+            }
+            TokenType::Quoted => {
+                self.pos += 1;
+                self.try_parse_scripts(EqNode::Quoted(val))
+            }
+            TokenType::Whitespace => {
+                self.pos += 1;
+                match val.as_str() {
+                    "~" => EqNode::Space(SpaceKind::Normal),
+                    "`" => EqNode::Space(SpaceKind::Thin),
+                    "#" => EqNode::Newline,
+                    "&" => EqNode::Space(SpaceKind::Tab),
+                    _ => EqNode::Empty,
+                }
+            }
+            TokenType::LBrace => {
+                let group = self.parse_group();
+                self.try_parse_scripts(group)
+            }
+            TokenType::LParen | TokenType::RParen | TokenType::LBracket | TokenType::RBracket => {
+                self.pos += 1;
+                EqNode::Symbol(val)
+            }
+            TokenType::Subscript | TokenType::Superscript => {
+                // 베이스 없는 첨자 (예: _{y} x)
+                self.try_parse_scripts(EqNode::Empty)
+            }
+            _ => {
+                self.pos += 1;
+                EqNode::Empty
+            }
+        }
+    }
+
+    /// 명령어 처리
+    fn parse_command(&mut self, cmd: &str) -> EqNode {
+        let cmd_upper = cmd.to_ascii_uppercase();
+        let cu = cmd_upper.as_str();
+
+        // OVER/ATOP은 parse_expression에서 처리됨 (단독 발생 시)
+        if cu == "OVER" {
+            return EqNode::Empty;
+        }
+
+        if cu == "ATOP" {
+            return EqNode::Empty;
+        }
+
+        // 제곱근
+        if cu == "SQRT" || cu == "ROOT" {
+            return self.parse_sqrt();
+        }
+
+        // 적분 기호 — nolimits: 큰 기호 + 일반 첨자 (BigOp이 아닌 MathSymbol로 처리)
+        if matches!(
+            cu,
+            "INT"
+                | "INTEGRAL"
+                | "SMALLINT"
+                | "DINT"
+                | "TINT"
+                | "OINT"
+                | "SMALLOINT"
+                | "ODINT"
+                | "OTINT"
+        ) {
+            let symbol = lookup_symbol(cu)
+                .or_else(|| lookup_symbol(cmd))
+                .unwrap_or("∫")
+                .to_string();
+            let node = EqNode::MathSymbol(symbol);
+            return self.try_parse_scripts(node);
+        }
+
+        // 큰 연산자 (∑, ∏ 등) — limits: 기호 위/아래 중앙
+        if is_big_operator(cu) {
+            let symbol = lookup_symbol(cu).unwrap_or("?").to_string();
+            return self.parse_big_op(symbol);
+        }
+        // 원본 대소문자로도 확인 (대소문자 구분 명령어)
+        if is_big_operator(cmd) {
+            let symbol = lookup_symbol(cmd).unwrap_or("?").to_string();
+            return self.parse_big_op(symbol);
+        }
+
+        // 극한 (대소문자 구분)
+        if cmd == "lim" || cmd == "Lim" {
+            return self.parse_limit(cmd == "Lim");
+        }
+
+        // 행렬
+        if matches!(cu, "MATRIX" | "PMATRIX" | "BMATRIX" | "DMATRIX") {
+            let style = match cu {
+                "PMATRIX" => MatrixStyle::Paren,
+                "BMATRIX" => MatrixStyle::Bracket,
+                "DMATRIX" => MatrixStyle::Vert,
+                _ => MatrixStyle::Plain,
+            };
+            return self.parse_matrix(style);
+        }
+
+        // 조건식
+        if cu == "CASES" {
+            return self.parse_cases();
+        }
+
+        // 칸 맞춤 정렬
+        if cu == "EQALIGN" {
+            return self.parse_eqalign();
+        }
+
+        // 세로 쌓기
+        if matches!(cu, "PILE" | "LPILE" | "RPILE") {
+            let align = match cu {
+                "LPILE" => PileAlign::Left,
+                "RPILE" => PileAlign::Right,
+                _ => PileAlign::Center,
+            };
+            return self.parse_pile(align);
+        }
+
+        // LEFT-RIGHT 괄호
+        if cu == "LEFT" {
+            return self.parse_left_right();
+        }
+
+        if cu == "RIGHT" {
+            return EqNode::Empty;
+        }
+
+        // REL / BUILDREL
+        if cu == "REL" || cu == "BUILDREL" {
+            let is_buildrel = cu == "BUILDREL";
+            // 화살표 기호 읽기 (다음 요소를 파싱하여 화살표로 사용)
+            let arrow_node = self.parse_element();
+            let arrow = match &arrow_node {
+                EqNode::MathSymbol(s) => s.clone(),
+                EqNode::Symbol(s) => s.clone(),
+                EqNode::Text(s) => s.clone(),
+                _ => "→".to_string(),
+            };
+            // {위 내용}
+            let over = self.parse_single_or_group();
+            // {아래 내용} (REL만)
+            let under = if !is_buildrel {
+                Some(Box::new(self.parse_single_or_group()))
+            } else {
+                None
+            };
+            return EqNode::Rel {
+                arrow,
+                over: Box::new(over),
+                under,
+            };
+        }
+
+        // LONGDIV: LONGDIV {제수}{몫}{피제수#나머지...}
+        if cu == "LONGDIV" {
+            let divisor = self.parse_single_or_group();
+            let quotient = self.parse_single_or_group();
+            let body = self.parse_single_or_group();
+            // 간이 표현: 몫 위에 줄, 제수)피제수 형태
+            return EqNode::Row(vec![
+                quotient,
+                EqNode::Symbol("÷".to_string()),
+                divisor,
+                EqNode::Symbol("=".to_string()),
+                body,
+            ]);
+        }
+
+        // LADDER / SLADDER: 사다리꼴 레이아웃 → Matrix로 fallback
+        if cu == "LADDER" || cu == "SLADDER" {
+            return self.parse_matrix(MatrixStyle::Plain);
+        }
+
+        // BENZENE: 벤젠 분자 구조 → 텍스트 placeholder
+        if cu == "BENZENE" {
+            return EqNode::MathSymbol("⌬".to_string());
+        }
+
+        // BIGG: 크기 확대 (현재 크기 변경 무시, 내부 요소만 반환)
+        if cu == "BIGG" {
+            let inner = self.parse_element();
+            return inner;
+        }
+
+        // CHOOSE / BINOM
+        if cu == "CHOOSE" {
+            // n CHOOSE r → 이전 요소와 다음 요소를 조합으로
+            let body = self.parse_single_or_group();
+            return EqNode::Paren {
+                left: "(".to_string(),
+                right: ")".to_string(),
+                body: Box::new(EqNode::Atop {
+                    top: Box::new(EqNode::Empty), // 이전 요소는 상위에서 처리
+                    bottom: Box::new(body),
+                }),
+            };
+        }
+
+        if cu == "BINOM" {
+            let top = self.parse_single_or_group();
+            let bottom = self.parse_single_or_group();
+            return EqNode::Paren {
+                left: "(".to_string(),
+                right: ")".to_string(),
+                body: Box::new(EqNode::Atop {
+                    top: Box::new(top),
+                    bottom: Box::new(bottom),
+                }),
+            };
+        }
+
+        // 색상
+        if cu == "COLOR" {
+            return self.parse_color();
+        }
+
+        // 왼쪽 첨자
+        if cu == "LSUB" || cu == "LSUP" {
+            let script = self.parse_single_or_group();
+            let body = self.parse_single_or_group();
+            if cu == "LSUB" {
+                return EqNode::Subscript {
+                    base: Box::new(body),
+                    sub: Box::new(script),
+                };
+            } else {
+                return EqNode::Superscript {
+                    base: Box::new(body),
+                    sup: Box::new(script),
+                };
+            }
+        }
+
+        // SUP/SUB 동의어
+        if cu == "SUP" {
+            let body = self.parse_single_or_group();
+            return self.try_parse_scripts(body);
+        }
+        if cu == "SUB" {
+            let body = self.parse_single_or_group();
+            return self.try_parse_scripts(body);
+        }
+
+        // 글자 장식
+        if let Some(&deco) = DECORATIONS.get(cmd) {
+            let body = self.parse_single_or_group();
+            return EqNode::Decoration {
+                kind: deco,
+                body: Box::new(body),
+            };
+        }
+
+        // 글꼴 스타일
+        if let Some(&style) = FONT_STYLES.get(cmd) {
+            // 다음 토큰이 구조 명령어(LEFT, RIGHT 등)이면 body 없이 반환
+            // rm P it LEFT(...) 에서 it이 LEFT를 body로 먹지 않도록
+            let body = if self.current_type() == TokenType::Command
+                && is_structure_command(&self.current_value().to_ascii_uppercase())
+            {
+                EqNode::Empty
+            } else {
+                self.parse_single_or_group()
+            };
+            return EqNode::FontStyle {
+                style,
+                body: Box::new(body),
+            };
+        }
+
+        // 함수 (sin, cos, log 등)
+        if is_function(cmd) {
+            let func_name = lookup_function(cmd).unwrap_or(cmd).to_string();
+            // 함수명 바로 뒤의 Thin 공백(`)은 한컴에서 무시 — 소비하고 건너뛰기
+            if self.current_type() == TokenType::Whitespace && self.current_value() == "`" {
+                self.pos += 1;
+            }
+            let node = EqNode::Function(func_name);
+            return self.try_parse_scripts(node);
+        }
+
+        // Unicode 기호 매핑
+        if let Some(symbol) = lookup_symbol(cmd) {
+            let node = EqNode::MathSymbol(symbol.to_string());
+            return self.try_parse_scripts(node);
+        }
+
+        // 알 수 없는 명령어 → 텍스트로 처리
+        let node = EqNode::Text(cmd.to_string());
+        self.try_parse_scripts(node)
+    }
+
+    /// 중괄호 그룹 파싱: {...}
+    /// 그룹 내의 OVER는 parse_expression의 중위 연산자 처리로 자동 처리된다.
+    fn parse_group(&mut self) -> EqNode {
+        if !self.expect(TokenType::LBrace) {
+            return self.parse_element();
+        }
+
+        let mut children = Vec::new();
+        while !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            // OVER/ATOP 중위 연산자: 그룹 내에서도 동일하게 처리
+            if self.current_type() == TokenType::Command
+                && (Self::cmd_eq(self.current_value(), "OVER")
+                    || Self::cmd_eq(self.current_value(), "ATOP"))
+            {
+                let is_atop = Self::cmd_eq(self.current_value(), "ATOP");
+                self.pos += 1;
+                let top = children.pop().unwrap_or(EqNode::Empty);
+                let bottom = self.parse_element();
+                children.push(if is_atop {
+                    EqNode::Atop {
+                        top: Box::new(top),
+                        bottom: Box::new(bottom),
+                    }
+                } else {
+                    EqNode::Fraction {
+                        numer: Box::new(top),
+                        denom: Box::new(bottom),
+                    }
+                });
+                continue;
+            }
+            children.push(self.parse_element());
+        }
+
+        // 닫는 괄호 건너뛰기
+        self.expect(TokenType::RBrace);
+
+        EqNode::Row(children).simplify()
+    }
+
+    /// 매칭되는 닫는 괄호 위치 찾기
+    fn find_matching_brace(&self, start: usize) -> usize {
+        let mut depth = 1i32;
+        let mut pos = start;
+        while pos < self.tokens.len() {
+            match self.tokens[pos].ty {
+                TokenType::LBrace => depth += 1,
+                TokenType::RBrace => {
+                    depth -= 1;
+                    if depth == 0 {
+                        return pos;
+                    }
+                }
+                _ => {}
+            }
+            pos += 1;
+        }
+        self.tokens.len()
+    }
+
+    /// 단일 토큰 또는 그룹 파싱 (첨자/인자용)
+    fn parse_single_or_group(&mut self) -> EqNode {
+        if self.at_end() {
+            return EqNode::Empty;
+        }
+
+        // RBrace는 그룹 종료 마커 — 소비하지 않고 빈 노드 반환
+        if self.current_type() == TokenType::RBrace {
+            return EqNode::Empty;
+        }
+
+        if self.current_type() == TokenType::LBrace {
+            return self.parse_group();
+        }
+
+        // 단일 토큰
+        let ty = self.current_type();
+        let val = self.current_value().to_string();
+        self.pos += 1;
+
+        match ty {
+            TokenType::Command => {
+                if let Some(symbol) = lookup_symbol(&val) {
+                    EqNode::MathSymbol(symbol.to_string())
+                } else if is_function(&val) {
+                    EqNode::Function(lookup_function(&val).unwrap_or(&val).to_string())
+                } else {
+                    EqNode::Text(val)
+                }
+            }
+            TokenType::Number => EqNode::Number(val),
+            TokenType::Text => EqNode::Text(val),
+            TokenType::Quoted => EqNode::Quoted(val),
+            TokenType::Symbol => EqNode::Symbol(val),
+            _ => EqNode::Text(val),
+        }
+    }
+
+    /// 첨자(subscript/superscript) 파싱 시도
+    /// 한컴 수식에서 함수/기호 뒤에 Thin 공백(`)이 오고 첨자가 따라오는 패턴이 일반적이므로,
+    /// Thin 공백 뒤에 첨자가 있으면 공백을 건너뛰고 첨자를 파싱한다.
+    fn try_parse_scripts(&mut self, base: EqNode) -> EqNode {
+        let mut result = base;
+        let mut has_sub = false;
+        let mut has_sup = false;
+        let mut sub = None;
+        let mut sup = None;
+
+        loop {
+            if self.at_end() {
+                break;
+            }
+            // Thin 공백(`) 뒤에 첨자가 바로 오는 경우 공백을 건너뛰기
+            if self.current_type() == TokenType::Whitespace && self.current_value() == "`" {
+                let next_pos = self.pos + 1;
+                if next_pos < self.tokens.len() {
+                    let next_ty = self.tokens[next_pos].ty;
+                    if next_ty == TokenType::Subscript || next_ty == TokenType::Superscript {
+                        self.pos += 1; // Thin 공백 건너뛰기
+                    }
+                }
+            }
+            let ty = self.current_type();
+            if ty == TokenType::Subscript && !has_sub {
+                self.pos += 1;
+                sub = Some(self.parse_single_or_group());
+                has_sub = true;
+            } else if ty == TokenType::Superscript && !has_sup {
+                self.pos += 1;
+                sup = Some(self.parse_single_or_group());
+                has_sup = true;
+            } else {
+                break;
+            }
+        }
+
+        if has_sub && has_sup {
+            EqNode::SubSup {
+                base: Box::new(result),
+                sub: Box::new(sub.unwrap_or(EqNode::Empty)),
+                sup: Box::new(sup.unwrap_or(EqNode::Empty)),
+            }
+        } else if has_sub {
+            EqNode::Subscript {
+                base: Box::new(result),
+                sub: Box::new(sub.unwrap_or(EqNode::Empty)),
+            }
+        } else if has_sup {
+            EqNode::Superscript {
+                base: Box::new(result),
+                sup: Box::new(sup.unwrap_or(EqNode::Empty)),
+            }
+        } else {
+            result
+        }
+    }
+
+    /// 분수 파싱: 최상위 OVER 기준으로 분자/분모 분리
+    /// LEFT-RIGHT 내부의 OVER는 무시하고 최상위 레벨의 OVER만 분수 분기점으로 사용한다.
+    fn parse_fraction(&mut self) -> EqNode {
+        // 최상위 OVER 위치를 먼저 찾는다 (brace_depth==0 && lr_depth==0)
+        let toplevel_over_pos = {
+            let mut brace_depth = 0i32;
+            let mut lr_depth = 0i32;
+            let mut found = None;
+            for i in self.pos..self.tokens.len() {
+                let t = &self.tokens[i];
+                match t.ty {
+                    TokenType::LBrace => brace_depth += 1,
+                    TokenType::RBrace => brace_depth -= 1,
+                    TokenType::Command => {
+                        if Self::cmd_eq(&t.value, "LEFT") {
+                            lr_depth += 1;
+                        } else if Self::cmd_eq(&t.value, "RIGHT") {
+                            lr_depth -= 1;
+                        } else if Self::cmd_eq(&t.value, "OVER")
+                            && brace_depth == 0
+                            && lr_depth == 0
+                        {
+                            found = Some(i);
+                            break;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            found
+        };
+
+        let over_pos = match toplevel_over_pos {
+            Some(p) => p,
+            None => return self.parse_expression(), // fallback
+        };
+
+        // OVER 앞의 모든 요소를 파싱
+        let mut before_nodes = Vec::new();
+        while self.pos < over_pos && !self.at_end() {
+            before_nodes.push(self.parse_element());
+        }
+        // OVER 건너뛰기
+        if self.current_type() == TokenType::Command && Self::cmd_eq(self.current_value(), "OVER") {
+            self.pos += 1;
+        }
+
+        // 분자: OVER 바로 앞의 마지막 요소 (그룹 또는 단일 요소)
+        let (pre_nodes, numer) = if before_nodes.len() > 1 {
+            let numer = before_nodes.pop().unwrap();
+            (before_nodes, numer)
+        } else {
+            (Vec::new(), EqNode::Row(before_nodes).simplify())
+        };
+
+        // 분모: OVER 바로 뒤의 첫 번째 요소 (그룹 또는 단일 요소)
+        let denom = if !self.at_end() {
+            self.parse_element()
+        } else {
+            EqNode::Empty
+        };
+
+        // 분수 뒤 나머지 요소
+        let mut after_nodes = Vec::new();
+        while !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Command
+                && Self::cmd_eq(self.current_value(), "RIGHT")
+            {
+                break;
+            }
+            after_nodes.push(self.parse_element());
+        }
+
+        let fraction = EqNode::Fraction {
+            numer: Box::new(numer),
+            denom: Box::new(denom),
+        };
+
+        // 앞/뒤 요소와 분수를 Row로 조립
+        if pre_nodes.is_empty() && after_nodes.is_empty() {
+            fraction
+        } else {
+            let mut all = pre_nodes;
+            all.push(fraction);
+            all.extend(after_nodes);
+            EqNode::Row(all).simplify()
+        }
+    }
+
+    /// RBrace까지 분수 파싱
+    fn parse_fraction_until_rbrace(&mut self) -> EqNode {
+        let mut numer_nodes = Vec::new();
+        while !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Command
+                && (Self::cmd_eq(self.current_value(), "OVER"))
+            {
+                self.pos += 1;
+                break;
+            }
+            numer_nodes.push(self.parse_element());
+        }
+
+        let mut denom_nodes = Vec::new();
+        while !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            denom_nodes.push(self.parse_element());
+        }
+
+        EqNode::Fraction {
+            numer: Box::new(EqNode::Row(numer_nodes).simplify()),
+            denom: Box::new(EqNode::Row(denom_nodes).simplify()),
+        }
+    }
+
+    /// 제곱근 파싱: SQRT x, SQRT(n) of x
+    fn parse_sqrt(&mut self) -> EqNode {
+        // SQRT(n) of x 패턴 확인 — 소괄호
+        if self.current_type() == TokenType::LParen {
+            self.pos += 1; // (
+            let mut index_nodes = Vec::new();
+            while !self.at_end() && self.current_type() != TokenType::RParen {
+                index_nodes.push(self.parse_element());
+            }
+            self.expect(TokenType::RParen); // )
+
+            // 'of' 키워드 건너뛰기
+            if self.current_type() == TokenType::Command
+                && self.current_value().eq_ignore_ascii_case("of")
+            {
+                self.pos += 1;
+            }
+
+            let body = self.parse_single_or_group();
+            return EqNode::Sqrt {
+                index: Some(Box::new(EqNode::Row(index_nodes).simplify())),
+                body: Box::new(body),
+            };
+        }
+
+        // SQRT {n} of {x} 패턴 확인 — 중괄호 + of
+        if self.current_type() == TokenType::LBrace {
+            // 먼저 {n} 뒤에 'of'가 있는지 미리 확인
+            let saved_pos = self.pos;
+            let brace_end = self.find_matching_brace(self.pos + 1);
+            let after_brace = brace_end + 1;
+            let has_of = after_brace < self.tokens.len()
+                && self.tokens[after_brace].ty == TokenType::Command
+                && self.tokens[after_brace].value.eq_ignore_ascii_case("of");
+
+            if has_of {
+                // {n} 파싱
+                let index = self.parse_group();
+                // 'of' 건너뛰기
+                if self.current_type() == TokenType::Command
+                    && self.current_value().eq_ignore_ascii_case("of")
+                {
+                    self.pos += 1;
+                }
+                let body = self.parse_single_or_group();
+                return EqNode::Sqrt {
+                    index: Some(Box::new(index)),
+                    body: Box::new(body),
+                };
+            }
+            // of가 없으면 되돌리고 일반 제곱근으로 처리
+            self.pos = saved_pos;
+        }
+
+        // 일반 제곱근
+        let body = self.parse_single_or_group();
+        EqNode::Sqrt {
+            index: None,
+            body: Box::new(body),
+        }
+    }
+
+    /// 큰 연산자 파싱 (적분, 합 등) — 첨자 포함
+    fn parse_big_op(&mut self, symbol: String) -> EqNode {
+        let mut sub = None;
+        let mut sup = None;
+
+        // 첨자 파싱
+        loop {
+            if self.at_end() {
+                break;
+            }
+            if self.current_type() == TokenType::Subscript && sub.is_none() {
+                self.pos += 1;
+                sub = Some(Box::new(self.parse_single_or_group()));
+            } else if self.current_type() == TokenType::Superscript && sup.is_none() {
+                self.pos += 1;
+                sup = Some(Box::new(self.parse_single_or_group()));
+            } else {
+                break;
+            }
+        }
+
+        EqNode::BigOp { symbol, sub, sup }
+    }
+
+    /// 극한 파싱
+    fn parse_limit(&mut self, is_upper: bool) -> EqNode {
+        let mut sub = None;
+
+        if self.current_type() == TokenType::Subscript {
+            self.pos += 1;
+            sub = Some(Box::new(self.parse_single_or_group()));
+        }
+
+        EqNode::Limit { is_upper, sub }
+    }
+
+    /// 행렬 파싱: MATRIX{a & b # c & d}
+    fn parse_matrix(&mut self, style: MatrixStyle) -> EqNode {
+        if !self.expect(TokenType::LBrace) {
+            return EqNode::Empty;
+        }
+
+        let end = self.find_matching_brace(self.pos);
+        let mut rows: Vec<Vec<EqNode>> = vec![vec![]];
+        let mut current_cell = Vec::new();
+
+        while self.pos < end && !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Whitespace && self.current_value() == "#" {
+                // 새 행
+                if let Some(last_row) = rows.last_mut() {
+                    last_row.push(EqNode::Row(current_cell).simplify());
+                }
+                current_cell = Vec::new();
+                rows.push(vec![]);
+                self.pos += 1;
+            } else if self.current_type() == TokenType::Whitespace && self.current_value() == "&" {
+                // 새 셀
+                if let Some(last_row) = rows.last_mut() {
+                    last_row.push(EqNode::Row(current_cell).simplify());
+                }
+                current_cell = Vec::new();
+                self.pos += 1;
+            } else {
+                current_cell.push(self.parse_element());
+            }
+        }
+
+        // 마지막 셀 추가
+        if !current_cell.is_empty() || rows.last().map_or(false, |r| !r.is_empty()) {
+            if let Some(last_row) = rows.last_mut() {
+                last_row.push(EqNode::Row(current_cell).simplify());
+            }
+        }
+
+        self.expect(TokenType::RBrace);
+
+        EqNode::Matrix { rows, style }
+    }
+
+    /// 조건식 파싱: CASES{...}
+    fn parse_cases(&mut self) -> EqNode {
+        if !self.expect(TokenType::LBrace) {
+            return EqNode::Empty;
+        }
+
+        let end = self.find_matching_brace(self.pos);
+        let mut rows = Vec::new();
+        let mut current_row = Vec::new();
+
+        while self.pos < end && !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Whitespace && self.current_value() == "#" {
+                rows.push(EqNode::Row(current_row).simplify());
+                current_row = Vec::new();
+                self.pos += 1;
+            } else if self.current_type() == TokenType::Whitespace && self.current_value() == "&" {
+                // && (연속 &): 큰 탭 공간으로 조건 부분 분리
+                let mut amp_count = 0;
+                while self.pos < end
+                    && self.current_type() == TokenType::Whitespace
+                    && self.current_value() == "&"
+                {
+                    amp_count += 1;
+                    self.pos += 1;
+                }
+                for _ in 0..amp_count {
+                    current_row.push(EqNode::Space(super::ast::SpaceKind::Tab));
+                }
+            } else {
+                current_row.push(self.parse_element());
+            }
+        }
+
+        if !current_row.is_empty() {
+            rows.push(EqNode::Row(current_row).simplify());
+        }
+
+        self.expect(TokenType::RBrace);
+
+        EqNode::Cases { rows }
+    }
+
+    /// 세로 쌓기 파싱
+    fn parse_pile(&mut self, align: PileAlign) -> EqNode {
+        if !self.expect(TokenType::LBrace) {
+            return EqNode::Empty;
+        }
+
+        let end = self.find_matching_brace(self.pos);
+        let mut rows = Vec::new();
+        let mut current_row = Vec::new();
+
+        while self.pos < end && !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Whitespace && self.current_value() == "#" {
+                rows.push(EqNode::Row(current_row).simplify());
+                current_row = Vec::new();
+                self.pos += 1;
+            } else {
+                current_row.push(self.parse_element());
+            }
+        }
+
+        if !current_row.is_empty() {
+            rows.push(EqNode::Row(current_row).simplify());
+        }
+
+        self.expect(TokenType::RBrace);
+
+        EqNode::Pile { rows, align }
+    }
+
+    /// EQALIGN 파싱: EQALIGN{row1_left & row1_right # row2_left & row2_right}
+    fn parse_eqalign(&mut self) -> EqNode {
+        if !self.expect(TokenType::LBrace) {
+            return EqNode::Empty;
+        }
+
+        let end = self.find_matching_brace(self.pos);
+        let mut rows: Vec<(EqNode, EqNode)> = Vec::new();
+        let mut current_left = Vec::new();
+        let mut current_right: Option<Vec<EqNode>> = None;
+
+        while self.pos < end && !self.at_end() {
+            if self.current_type() == TokenType::RBrace {
+                break;
+            }
+            if self.current_type() == TokenType::Whitespace && self.current_value() == "#" {
+                // 새 행: 현재 행 완료
+                let left = EqNode::Row(current_left).simplify();
+                let right = current_right
+                    .map(|r| EqNode::Row(r).simplify())
+                    .unwrap_or(EqNode::Empty);
+                rows.push((left, right));
+                current_left = Vec::new();
+                current_right = None;
+                self.pos += 1;
+            } else if self.current_type() == TokenType::Whitespace && self.current_value() == "&" {
+                // & 구분: 왼쪽→오른쪽 전환
+                // 연속 &&: 큰 탭 공간 (조건 부분 분리용)
+                let mut amp_count = 0;
+                while self.pos < end
+                    && self.current_type() == TokenType::Whitespace
+                    && self.current_value() == "&"
+                {
+                    amp_count += 1;
+                    self.pos += 1;
+                }
+                if current_right.is_none() {
+                    current_right = Some(Vec::new());
+                    // 연속 && 이면 큰 탭 공간 삽입
+                    if amp_count >= 2 {
+                        if let Some(ref mut right) = current_right {
+                            right.push(EqNode::Space(super::ast::SpaceKind::Tab));
+                        }
+                    }
+                } else if let Some(ref mut right) = current_right {
+                    // 이미 오른쪽: 추가 & → 탭 공간
+                    for _ in 0..amp_count {
+                        right.push(EqNode::Space(super::ast::SpaceKind::Tab));
+                    }
+                }
+            } else {
+                if let Some(ref mut right) = current_right {
+                    right.push(self.parse_element());
+                } else {
+                    current_left.push(self.parse_element());
+                }
+            }
+        }
+
+        // 마지막 행 추가
+        if !current_left.is_empty() || current_right.is_some() {
+            let left = EqNode::Row(current_left).simplify();
+            let right = current_right
+                .map(|r| EqNode::Row(r).simplify())
+                .unwrap_or(EqNode::Empty);
+            rows.push((left, right));
+        }
+
+        self.expect(TokenType::RBrace);
+
+        EqNode::EqAlign { rows }
+    }
+
+    /// LEFT-RIGHT 괄호 파싱
+    /// 내부의 OVER는 parse_expression의 중위 연산자 처리로 자동 처리된다.
+    fn parse_left_right(&mut self) -> EqNode {
+        // LEFT 다음 괄호 문자 읽기
+        let left = self.read_bracket_char();
+
+        // RIGHT까지의 내용을 parse_expression으로 파싱
+        // parse_expression은 RIGHT를 만나면 자동 중단하고, OVER도 중위 연산자로 처리
+        let body = self.parse_expression();
+
+        // RIGHT 건너뛰기
+        if self.current_type() == TokenType::Command && Self::cmd_eq(self.current_value(), "RIGHT")
+        {
+            self.pos += 1;
+        }
+
+        // RIGHT 다음 괄호 문자 읽기
+        let right = self.read_bracket_char();
+
+        EqNode::Paren {
+            left,
+            right,
+            body: Box::new(body),
+        }
+    }
+
+    /// 괄호 문자 읽기 (LEFT/RIGHT 뒤)
+    fn read_bracket_char(&mut self) -> String {
+        if self.at_end() {
+            return String::new();
+        }
+
+        let ty = self.current_type();
+        let val = self.current_value().to_string();
+
+        match ty {
+            TokenType::LParen
+            | TokenType::RParen
+            | TokenType::LBracket
+            | TokenType::RBracket
+            | TokenType::LBrace
+            | TokenType::RBrace => {
+                self.pos += 1;
+                val
+            }
+            TokenType::Symbol if val == "|" || val == "." => {
+                self.pos += 1;
+                if val == "." {
+                    String::new() // . = 괄호 생략
+                } else {
+                    val
+                }
+            }
+            TokenType::Command => {
+                // LBRACE, RBRACE 등 명령어
+                if let Some(sym) = lookup_symbol(&val) {
+                    self.pos += 1;
+                    sym.to_string()
+                } else {
+                    String::new()
+                }
+            }
+            _ => String::new(),
+        }
+    }
+
+    /// RIGHT 위치 찾기 (LEFT-RIGHT 쌍 고려)
+    fn find_right_pos(&self) -> usize {
+        let mut depth = 1i32;
+        let mut pos = self.pos;
+        while pos < self.tokens.len() {
+            let t = &self.tokens[pos];
+            if t.ty == TokenType::Command {
+                if Self::cmd_eq(&t.value, "LEFT") {
+                    depth += 1;
+                } else if Self::cmd_eq(&t.value, "RIGHT") {
+                    depth -= 1;
+                    if depth == 0 {
+                        return pos;
+                    }
+                }
+            }
+            pos += 1;
+        }
+        self.tokens.len()
+    }
+
+    /// 범위 내 분수 파싱
+    /// OVER 앞/뒤에 중괄호 그룹이 있으면 해당 그룹만 분자/분모로 사용하고
+    /// 나머지는 분수 바깥 요소로 처리한다.
+    fn parse_fraction_in_range(&mut self, end: usize) -> EqNode {
+        // OVER 앞의 모든 요소를 파싱
+        let mut before_nodes = Vec::new();
+        while self.pos < end && !self.at_end() {
+            if self.current_type() == TokenType::Command
+                && Self::cmd_eq(self.current_value(), "OVER")
+            {
+                self.pos += 1;
+                break;
+            }
+            before_nodes.push(self.parse_element());
+        }
+
+        // 분자: OVER 바로 앞의 마지막 요소 (또는 그룹)
+        // 나머지 앞 요소들은 분수 앞에 배치
+        let (pre_nodes, numer) = if before_nodes.len() > 1 {
+            let numer = before_nodes.pop().unwrap();
+            (before_nodes, numer)
+        } else {
+            (Vec::new(), EqNode::Row(before_nodes).simplify())
+        };
+
+        // 분모: OVER 바로 뒤의 첫 번째 요소 (또는 그룹)
+        let denom = if self.pos < end && !self.at_end() {
+            self.parse_element()
+        } else {
+            EqNode::Empty
+        };
+
+        // 분수 뒤 나머지 요소
+        let mut after_nodes = Vec::new();
+        while self.pos < end && !self.at_end() {
+            if self.current_type() == TokenType::Command
+                && Self::cmd_eq(self.current_value(), "RIGHT")
+            {
+                break;
+            }
+            after_nodes.push(self.parse_element());
+        }
+
+        let fraction = EqNode::Fraction {
+            numer: Box::new(numer),
+            denom: Box::new(denom),
+        };
+
+        // 앞/뒤 요소와 분수를 Row로 조립
+        if pre_nodes.is_empty() && after_nodes.is_empty() {
+            fraction
+        } else {
+            let mut all = pre_nodes;
+            all.push(fraction);
+            all.extend(after_nodes);
+            EqNode::Row(all).simplify()
+        }
+    }
+
+    /// COLOR{R,G,B}{body} 파싱
+    fn parse_color(&mut self) -> EqNode {
+        if !self.expect(TokenType::LBrace) {
+            return EqNode::Empty;
+        }
+
+        // R, G, B 값 읽기
+        let mut rgb = [0u8; 3];
+        for i in 0..3 {
+            if self.current_type() == TokenType::Number {
+                rgb[i] = self.current_value().parse().unwrap_or(0);
+                self.pos += 1;
+            }
+            // 콤마 건너뛰기
+            if self.current_type() == TokenType::Symbol && self.current_value() == "," {
+                self.pos += 1;
+            }
+        }
+        self.expect(TokenType::RBrace);
+
+        let body = self.parse_single_or_group();
+
+        EqNode::Color {
+            r: rgb[0],
+            g: rgb[1],
+            b: rgb[2],
+            body: Box::new(body),
+        }
+    }
+}
+
+/// 수식 스크립트를 AST로 파싱
+pub fn parse(script: &str) -> EqNode {
+    let tokens = tokenize(script);
+    let mut parser = EqParser::new(tokens);
+    parser.parse()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::symbols::{DecoKind, FontStyleKind};
+    use super::*;
+
+    #[test]
+    fn test_simple_fraction() {
+        let ast = parse("1 over 2");
+        match &ast {
+            EqNode::Fraction { numer, denom } => {
+                assert!(matches!(numer.as_ref(), EqNode::Number(n) if n == "1"));
+                assert!(matches!(denom.as_ref(), EqNode::Number(n) if n == "2"));
+            }
+            _ => panic!("Expected Fraction, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_atop() {
+        let ast = parse("a atop b");
+        match &ast {
+            EqNode::Atop { top, bottom } => {
+                assert!(matches!(top.as_ref(), EqNode::Text(t) if t == "a"));
+                assert!(matches!(bottom.as_ref(), EqNode::Text(t) if t == "b"));
+            }
+            _ => panic!("Expected Atop, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_superscript() {
+        let ast = parse("E=mc^2");
+        // E = mc^2 → Row([Text("E"), Symbol("="), Superscript(Text("mc"), Number("2"))])
+        match &ast {
+            EqNode::Row(children) => {
+                assert!(children.len() >= 3);
+                assert!(matches!(&children[2], EqNode::Superscript { .. }));
+            }
+            _ => panic!("Expected Row, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_sqrt() {
+        let ast = parse("SQRT x");
+        match &ast {
+            EqNode::Sqrt { index, body } => {
+                assert!(index.is_none());
+                assert!(matches!(body.as_ref(), EqNode::Text(t) if t == "x"));
+            }
+            _ => panic!("Expected Sqrt, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_sqrt_with_index() {
+        let ast = parse("SQRT(3) of x");
+        match &ast {
+            EqNode::Sqrt { index, body } => {
+                assert!(index.is_some());
+                assert!(matches!(body.as_ref(), EqNode::Text(t) if t == "x"));
+            }
+            _ => panic!("Expected Sqrt with index, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_greek() {
+        let ast = parse("alpha + beta");
+        match &ast {
+            EqNode::Row(children) => {
+                assert!(matches!(&children[0], EqNode::MathSymbol(s) if s == "α"));
+                assert!(matches!(&children[1], EqNode::Symbol(s) if s == "+"));
+                assert!(matches!(&children[2], EqNode::MathSymbol(s) if s == "β"));
+            }
+            _ => panic!("Expected Row, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_integral() {
+        // 적분은 nolimits: MathSymbol + SubSup (일반 첨자)
+        let ast = parse("INT_0^{inf}");
+        match &ast {
+            EqNode::SubSup { base, sub, sup } => {
+                assert!(matches!(base.as_ref(), EqNode::MathSymbol(s) if s == "∫"));
+            }
+            _ => panic!("Expected SubSup, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_sum() {
+        let ast = parse("SUM_{i=0}^n");
+        match &ast {
+            EqNode::BigOp { symbol, sub, sup } => {
+                assert_eq!(symbol, "∑");
+                assert!(sub.is_some());
+                assert!(sup.is_some());
+            }
+            _ => panic!("Expected BigOp, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_limit() {
+        let ast = parse("lim_{x->0}");
+        match &ast {
+            EqNode::Limit { is_upper, sub } => {
+                assert!(!is_upper);
+                assert!(sub.is_some());
+            }
+            _ => panic!("Expected Limit, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_matrix() {
+        let ast = parse("matrix{a & b # c & d}");
+        match &ast {
+            EqNode::Matrix { rows, style } => {
+                assert_eq!(*style, MatrixStyle::Plain);
+                assert_eq!(rows.len(), 2);
+                assert_eq!(rows[0].len(), 2);
+                assert_eq!(rows[1].len(), 2);
+            }
+            _ => panic!("Expected Matrix, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_left_right() {
+        let ast = parse("LEFT ( a over b RIGHT )");
+        match &ast {
+            EqNode::Paren { left, right, body } => {
+                assert_eq!(left, "(");
+                assert_eq!(right, ")");
+                assert!(matches!(body.as_ref(), EqNode::Fraction { .. }));
+            }
+            _ => panic!("Expected Paren, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_decoration() {
+        let ast = parse("hat x");
+        match &ast {
+            EqNode::Decoration { kind, body } => {
+                assert_eq!(*kind, DecoKind::Hat);
+                assert!(matches!(body.as_ref(), EqNode::Text(t) if t == "x"));
+            }
+            _ => panic!("Expected Decoration, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_font_style() {
+        let ast = parse("rm abc");
+        match &ast {
+            EqNode::FontStyle { style, body } => {
+                assert_eq!(*style, FontStyleKind::Roman);
+            }
+            _ => panic!("Expected FontStyle, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_cases() {
+        let ast = parse("CASES{ 1 & x>0 # -1 & x<0 }");
+        match &ast {
+            EqNode::Cases { rows } => {
+                assert_eq!(rows.len(), 2);
+            }
+            _ => panic!("Expected Cases, got {:?}", ast),
+        }
+    }
+
+    #[test]
+    fn test_sample_eq01_script() {
+        // samples/eq-01.hwp의 첫 번째 수식
+        let script =
+            "평점=입찰가격평가~배점한도 TIMES  LEFT ( {최저입찰가격} over {해당입찰가격} RIGHT )";
+        let ast = parse(script);
+        // 파싱 실패 없이 AST 생성되면 성공
+        match &ast {
+            EqNode::Row(children) => {
+                assert!(children.len() > 1);
+                // TIMES, LEFT-RIGHT 구조 확인
+                let has_paren = children.iter().any(|c| matches!(c, EqNode::Paren { .. }));
+                assert!(has_paren, "Should contain Paren node");
+            }
+            _ => {} // 단일 노드도 허용
+        }
+    }
+
+    #[test]
+    fn test_cos_fraction_with_left_right() {
+        // cos`left({pi} over {2}+theta right)=`-{1} over {5}`
+        // OVER는 바로 앞/뒤 그룹만 분수로 만든다:
+        //   LEFT-RIGHT 안: {pi} over {2} → Fraction{π,2}, +θ는 분수 밖
+        //   최상위: {1} over {5} → Fraction{1,5}, cos(...)=-는 분수 밖
+        let script = " cos ` left({ pi} over {2}+ theta  right)=`-{1} over {5}`";
+        let ast = parse(script);
+        eprintln!("AST: {:#?}", ast);
+        // 최상위는 Row: [cos, Paren{π/2+θ}, =, -, Fraction{1,5}]
+        let ast_str = format!("{:?}", ast);
+        assert!(ast_str.contains("cos"), "cos가 있어야 함");
+        assert!(ast_str.contains("Paren"), "Paren이 있어야 함");
+        // Fraction{1,5}가 독립적으로 존재해야 함
+        assert!(
+            ast_str.contains("Fraction { numer: Number(\"1\"), denom: Number(\"5\")"),
+            "Fraction{{1,5}}가 있어야 함: {}",
+            ast_str
+        );
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn test_lim_fraction() {
+    let script = " lim _{h ``rarrow`` 0} {f left(2+h  right)-f left(2  right)} over {h}`";
+    let ast = parse(script);
+    eprintln!("LIM AST: {:#?}", ast);
+    let ast_str = format!("{:?}", ast);
+    // lim_{h→0} 가 있어야 함
+    assert!(ast_str.contains("Limit"), "Limit가 있어야 함: {}", ast_str);
+    // Fraction이 있어야 함
+    assert!(
+        ast_str.contains("Fraction"),
+        "Fraction이 있어야 함: {}",
+        ast_str
+    );
+}
+
+#[cfg(test)]
+#[test]
+fn test_bar_rm_it() {
+    let script = "bar {{rm{AB}} it }< bar {{rm{AC}} it }`";
+    let ast = parse(script);
+    eprintln!("BAR AST: {:#?}", ast);
+    let ast_str = format!("{:?}", ast);
+    assert!(ast_str.contains("Decoration"), "Decoration이 있어야 함");
+    // }} 가 텍스트로 나오면 안 됨
+    assert!(
+        !ast_str.contains(r#"Text("}")"#),
+        "brace가 텍스트로 나오면 안 됨"
+    );
+}
+
+#[cfg(test)]
+#[test]
+fn test_cases_double_amp() {
+    let script = "{cases{eqalign{``x^{3}#}&&eqalign{~LEFT(x LEQ 0 RIGHT)#}#``f LEFT(x RIGHT)&&~LEFT(x>0 RIGHT)}}";
+    let ast = parse(script);
+    eprintln!("CASES AST: {:#?}", ast);
+    let s = format!("{:?}", ast);
+    assert!(s.contains("Tab"), "Tab이 있어야 함: {}", s);
+}
+
+#[cfg(test)]
+#[test]
+fn test_rm_p_left() {
+    let script = "{rm{P}} it  left(A``|` B` right)";
+    let ast = parse(script);
+    eprintln!("RM_P AST: {:#?}", ast);
+    let s = format!("{:?}", ast);
+    assert!(s.contains("Paren"), "Paren이 있어야 함: {}", s);
+}

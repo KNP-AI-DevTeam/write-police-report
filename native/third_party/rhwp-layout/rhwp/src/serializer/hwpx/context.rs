@@ -1,0 +1,322 @@
+//! 직렬화 컨텍스트 — 1-pass 스캔으로 ID 풀을 구성하고 2-pass 쓰기에서 참조 정합성을 단언.
+//!
+//! ## 배경
+//!
+//! HWPX 직렬화에서 가장 큰 함정은 **한 파일(section.xml)에서 쓴 ID가 다른 파일(header.xml)에
+//! 등록되지 않은** 상태로 출력되는 경우다. 예: `<hp:run charPrIDRef="3">` 를 썼는데
+//! header의 `<hh:charPr id="3">` 가 누락되면 한컴2020이 조용히 스타일을 엉키게 렌더링한다.
+//!
+//! `SerializeContext`는 이를 구조적으로 방지한다:
+//! 1. **1-pass**: Document IR을 훑어 모든 ID를 `registered`에 등록
+//! 2. **2-pass**: 각 writer가 ID를 사용할 때 `reference`에 기록
+//! 3. **단언**: `assert_all_refs_resolved()` 가 `referenced - registered` 가 공집합임을 확인
+//!
+//! Stage 0 에서는 뼈대 구조만 둔다. 실제 스캔 로직은 Stage 1~4에서 writer가 추가될 때 함께 확장한다.
+
+#![allow(dead_code)]
+
+use std::collections::{HashMap, HashSet};
+
+use crate::model::document::Document;
+use crate::serializer::SerializeError;
+
+/// 양방향 ID 풀 — 등록된 ID와 참조된 ID를 추적한다.
+#[derive(Debug, Default)]
+pub struct IdPool<T: Copy + Eq + std::hash::Hash> {
+    registered: HashSet<T>,
+    referenced: HashSet<T>,
+}
+
+impl<T: Copy + Eq + std::hash::Hash> IdPool<T> {
+    pub fn new() -> Self {
+        Self {
+            registered: HashSet::new(),
+            referenced: HashSet::new(),
+        }
+    }
+
+    /// header/DocInfo에서 정의되는 ID를 등록.
+    pub fn register(&mut self, id: T) {
+        self.registered.insert(id);
+    }
+
+    /// section/기타 writer가 ID를 참조할 때 호출.
+    pub fn reference(&mut self, id: T) {
+        self.referenced.insert(id);
+    }
+
+    pub fn is_registered(&self, id: &T) -> bool {
+        self.registered.contains(id)
+    }
+
+    /// `referenced - registered`: 참조됐으나 등록되지 않은 ID.
+    pub fn unresolved(&self) -> Vec<T> {
+        self.referenced
+            .difference(&self.registered)
+            .copied()
+            .collect()
+    }
+
+    pub fn registered_count(&self) -> usize {
+        self.registered.len()
+    }
+}
+
+/// HWPX manifest + ZIP entry용 BinData 엔트리.
+#[derive(Debug, Clone)]
+pub struct BinDataEntry {
+    /// content.hpf 의 `opf:item id` (예: "image1")
+    pub manifest_id: String,
+    /// ZIP 엔트리 경로 (예: "BinData/image1.png")
+    pub href: String,
+    /// MIME 타입 (예: "image/png")
+    pub media_type: String,
+    /// IR 상의 bin_data_id (storage_id) — 매핑 역추적용
+    pub bin_data_id: u16,
+}
+
+/// 1-pass 스캔으로 구축되는 직렬화 컨텍스트.
+#[derive(Debug, Default)]
+pub struct SerializeContext {
+    pub char_shape_ids: IdPool<u32>,
+    pub para_shape_ids: IdPool<u16>,
+    pub border_fill_ids: IdPool<u16>,
+    pub tab_pr_ids: IdPool<u16>,
+    pub numbering_ids: IdPool<u16>,
+    pub style_ids: IdPool<u16>,
+    /// `bin_data_id` (IR) → manifest 엔트리 매핑
+    pub bin_data_map: HashMap<u16, BinDataEntry>,
+}
+
+impl SerializeContext {
+    /// Document IR 전체를 1-pass 스캔하여 ID 풀을 채운다.
+    ///
+    /// Stage 0에서는 최소 등록(header.xml 리소스만)만 수행한다. Stage 1~4에서
+    /// 각 writer가 추가되면서 `reference()` 호출과 스캔 범위가 확장된다.
+    pub fn collect_from_document(doc: &Document) -> Self {
+        let mut ctx = Self::default();
+
+        // CharShape, ParaShape, BorderFill, TabDef, Numbering, Style, Font
+        // 목록은 배열 인덱스가 곧 HWPX `id` 속성이 된다.
+        for (idx, _) in doc.doc_info.char_shapes.iter().enumerate() {
+            ctx.char_shape_ids.register(idx as u32);
+        }
+        for (idx, _) in doc.doc_info.para_shapes.iter().enumerate() {
+            ctx.para_shape_ids.register(idx as u16);
+        }
+        for (idx, _) in doc.doc_info.border_fills.iter().enumerate() {
+            // HWPX `<hh:borderFill id="...">` values are 1-based, and section
+            // `borderFillIDRef` attributes refer to those XML ids directly.
+            ctx.border_fill_ids.register((idx + 1) as u16);
+        }
+        for (idx, _) in doc.doc_info.tab_defs.iter().enumerate() {
+            ctx.tab_pr_ids.register(idx as u16);
+        }
+        for (idx, _) in doc.doc_info.numberings.iter().enumerate() {
+            ctx.numbering_ids.register(idx as u16);
+        }
+        for (idx, _) in doc.doc_info.styles.iter().enumerate() {
+            ctx.style_ids.register(idx as u16);
+        }
+
+        // BinData: HWPX 원본 binding이 있으면 manifest id/href/media-type을 유지한다.
+        // 새로 삽입된 항목만 기존 경로와 충돌하지 않는 결정적 이름을 만든다.
+        let bindings = doc
+            .hwpx_package
+            .as_ref()
+            .map(|package| package.bin_data_bindings.as_slice())
+            .unwrap_or_default();
+        let mut used_manifest_ids: std::collections::HashSet<String> = bindings
+            .iter()
+            .map(|binding| binding.manifest_id.clone())
+            .collect();
+        let mut used_hrefs: std::collections::HashSet<String> = bindings
+            .iter()
+            .map(|binding| binding.href.clone())
+            .collect();
+        let mut generated_index = 1usize;
+        for bd in &doc.bin_data_content {
+            let ext = if bd.extension.is_empty() {
+                "bin"
+            } else {
+                bd.extension.as_str()
+            };
+            let original = bindings.iter().find(|binding| binding.storage_id == bd.id);
+            let (manifest_id, href, media_type) = if let Some(binding) = original {
+                (
+                    binding.manifest_id.clone(),
+                    binding.href.clone(),
+                    binding.media_type.clone(),
+                )
+            } else {
+                let (manifest_id, href) = loop {
+                    let candidate_id = format!("image{}", generated_index);
+                    let candidate_href = format!("BinData/{}.{}", candidate_id, ext);
+                    generated_index += 1;
+                    if !used_manifest_ids.contains(&candidate_id)
+                        && !used_hrefs.contains(&candidate_href)
+                    {
+                        break (candidate_id, candidate_href);
+                    }
+                };
+                used_manifest_ids.insert(manifest_id.clone());
+                used_hrefs.insert(href.clone());
+                (manifest_id, href, mime_from_ext(ext).to_string())
+            };
+            ctx.bin_data_map.insert(
+                bd.id,
+                BinDataEntry {
+                    manifest_id,
+                    href,
+                    media_type,
+                    bin_data_id: bd.id,
+                },
+            );
+        }
+
+        ctx
+    }
+
+    /// manifest·content.hpf 출력용 엔트리 목록 (삽입 순서 보존을 위해 `bin_data_id` 정렬).
+    pub fn bin_data_entries(&self) -> Vec<BinDataEntry> {
+        let mut v: Vec<_> = self.bin_data_map.values().cloned().collect();
+        v.sort_by_key(|e| e.bin_data_id);
+        v
+    }
+
+    /// `bin_data_id` → manifest id 조회 (Stage 4의 `<hc:img binaryItemIDRef="...">` 용).
+    pub fn resolve_bin_id(&self, bin_data_id: u16) -> Option<&str> {
+        self.bin_data_map
+            .get(&bin_data_id)
+            .map(|e| e.manifest_id.as_str())
+    }
+
+    /// 모든 참조가 해소되었는지 단언. 해소되지 않은 ID가 있으면 `SerializeError::XmlError` 반환.
+    pub fn assert_all_refs_resolved(&self) -> Result<(), SerializeError> {
+        let mut missing: Vec<String> = Vec::new();
+        let cs = self.char_shape_ids.unresolved();
+        if !cs.is_empty() {
+            missing.push(format!("charPrIDRef: {:?}", cs));
+        }
+        let ps = self.para_shape_ids.unresolved();
+        if !ps.is_empty() {
+            missing.push(format!("paraPrIDRef: {:?}", ps));
+        }
+        let bf = self.border_fill_ids.unresolved();
+        if !bf.is_empty() {
+            missing.push(format!("borderFillIDRef: {:?}", bf));
+        }
+        let tp = self.tab_pr_ids.unresolved();
+        if !tp.is_empty() {
+            missing.push(format!("tabPrIDRef: {:?}", tp));
+        }
+        let nm = self.numbering_ids.unresolved();
+        if !nm.is_empty() {
+            missing.push(format!("numberingIDRef: {:?}", nm));
+        }
+        let st = self.style_ids.unresolved();
+        if !st.is_empty() {
+            missing.push(format!("styleIDRef: {:?}", st));
+        }
+
+        if missing.is_empty() {
+            Ok(())
+        } else {
+            Err(SerializeError::XmlError(format!(
+                "미등록 ID 참조 발견: {}",
+                missing.join("; ")
+            )))
+        }
+    }
+}
+
+fn mime_from_ext(ext: &str) -> &'static str {
+    match ext.to_ascii_lowercase().as_str() {
+        "png" => "image/png",
+        "jpg" | "jpeg" => "image/jpeg",
+        "gif" => "image/gif",
+        "bmp" => "image/bmp",
+        "tif" | "tiff" => "image/tiff",
+        "svg" => "image/svg+xml",
+        _ => "application/octet-stream",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn empty_doc_has_no_registered_ids() {
+        let doc = Document::default();
+        let ctx = SerializeContext::collect_from_document(&doc);
+        assert_eq!(ctx.char_shape_ids.registered_count(), 0);
+        assert_eq!(ctx.para_shape_ids.registered_count(), 0);
+        assert!(ctx.bin_data_map.is_empty());
+    }
+
+    #[test]
+    fn empty_doc_passes_ref_resolution() {
+        let doc = Document::default();
+        let ctx = SerializeContext::collect_from_document(&doc);
+        ctx.assert_all_refs_resolved().expect("empty doc must pass");
+    }
+
+    #[test]
+    fn unresolved_char_pr_fails() {
+        let doc = Document::default();
+        let mut ctx = SerializeContext::collect_from_document(&doc);
+        ctx.char_shape_ids.reference(42); // 등록되지 않은 ID 참조
+        let err = ctx.assert_all_refs_resolved().unwrap_err();
+        let msg = format!("{}", err);
+        assert!(
+            msg.contains("charPrIDRef"),
+            "error message should name charPrIDRef: {}",
+            msg
+        );
+        assert!(
+            msg.contains("42"),
+            "error message should include id 42: {}",
+            msg
+        );
+    }
+
+    #[test]
+    fn id_pool_register_reference_roundtrip() {
+        let mut pool: IdPool<u32> = IdPool::new();
+        pool.register(1);
+        pool.register(2);
+        pool.reference(1);
+        pool.reference(3); // 미등록
+        assert!(pool.is_registered(&1));
+        assert!(!pool.is_registered(&3));
+        assert_eq!(pool.unresolved(), vec![3]);
+    }
+
+    #[test]
+    fn border_fill_ids_follow_hwpx_one_based_ids() {
+        let mut doc = Document::default();
+        doc.doc_info
+            .border_fills
+            .push(crate::model::style::BorderFill::default());
+        doc.doc_info
+            .border_fills
+            .push(crate::model::style::BorderFill::default());
+
+        let ctx = SerializeContext::collect_from_document(&doc);
+
+        assert_eq!(ctx.border_fill_ids.registered_count(), 2);
+        assert!(!ctx.border_fill_ids.is_registered(&0));
+        assert!(ctx.border_fill_ids.is_registered(&1));
+        assert!(ctx.border_fill_ids.is_registered(&2));
+        assert!(!ctx.border_fill_ids.is_registered(&3));
+    }
+
+    #[test]
+    fn mime_from_ext_covers_common_formats() {
+        assert_eq!(mime_from_ext("png"), "image/png");
+        assert_eq!(mime_from_ext("PNG"), "image/png");
+        assert_eq!(mime_from_ext("jpg"), "image/jpeg");
+        assert_eq!(mime_from_ext("unknown"), "application/octet-stream");
+    }
+}

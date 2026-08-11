@@ -1,0 +1,20 @@
+{
+  "name": "knp-ai-devteam",
+  "interface": {
+    "displayName": "KNP AI Devteam"
+  },
+  "plugins": [
+    {
+      "name": "write-police-report",
+      "source": {
+        "source": "local",
+        "path": "./plugins/write-police-report"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

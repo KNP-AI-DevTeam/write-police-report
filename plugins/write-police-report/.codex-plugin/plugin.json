@@ -1,0 +1,25 @@
+{
+  "name": "write-police-report",
+  "version": "0.2.0",
+  "description": "Codex 답변을 경찰·공공기관 일반보고 양식의 HWPX로 작성하고 조립합니다.",
+  "author": {
+    "name": "KNP AI Devteam",
+    "url": "https://github.com/KNP-AI-DevTeam"
+  },
+  "homepage": "https://github.com/KNP-AI-DevTeam/write-police-report",
+  "repository": "https://github.com/KNP-AI-DevTeam/write-police-report",
+  "keywords": ["hwpx", "police", "report", "korean-public-document"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "경찰 일반보고 작성",
+    "shortDescription": "Codex 답변을 일반보고 HWPX로 조립",
+    "longDescription": "보고서 작성 규칙과 일반보고 템플릿, HWPX 조립 코드, 운영체제별 rhwp 조판기를 묶어 완성된 문서를 생성합니다.",
+    "developerName": "KNP AI Devteam",
+    "category": "Productivity",
+    "capabilities": ["Write", "Documents"],
+    "defaultPrompt": [
+      "$write-police-report를 사용해 다음 내용을 경찰 일반보고 HWPX로 작성해 주세요.",
+      "$write-police-report로 이 분석 결과를 공공기관 보고서 양식에 맞춰 정리해 주세요."
+    ]
+  }
+}

@@ -1,0 +1,1226 @@
+//! 문단 (Paragraph, CharRun, LineSeg, RangeTag)
+
+use super::control::Control;
+
+/// 문단 (HWPTAG_PARA_HEADER + 하위 레코드)
+#[derive(Debug, Default, Clone)]
+pub struct Paragraph {
+    /// 문자 수 (제어 문자 포함)
+    pub char_count: u32,
+    /// 컨트롤 마스크
+    pub control_mask: u32,
+    /// 문단 모양 ID 참조
+    pub para_shape_id: u16,
+    /// 문단 스타일 ID 참조
+    pub style_id: u8,
+    /// 단 나누기 종류
+    pub column_type: ColumnBreakType,
+    /// 원본 break_type 바이트 (라운드트립 보존용, 0이면 column_type에서 재구성)
+    pub raw_break_type: u8,
+    /// 문단 텍스트 (UTF-16에서 변환된 문자열)
+    pub text: String,
+    /// 텍스트 문자별 UTF-16 코드 유닛 위치 (LineSeg/CharShapeRef 위치와 매핑용)
+    /// char_offsets[i] = text[i]에 해당하는 원본 UTF-16 코드 유닛 인덱스
+    pub char_offsets: Vec<u32>,
+    /// 글자 모양 변경 위치 목록
+    pub char_shapes: Vec<CharShapeRef>,
+    /// 줄 레이아웃 정보
+    pub line_segs: Vec<LineSeg>,
+    /// 현재 줄 배치가 원본 문서에 명시된 값인지 여부(출처 진단용).
+    /// 저장 시에는 출처와 무관하게 비어 있지 않은 줄 배치를 보존한다.
+    pub line_segs_from_source: bool,
+    /// HWPX 첫 문단의 secPr이 lineSeg.textpos에만 더하는 저장 위치 간격.
+    ///
+    /// secPr은 모델에서 SectionDef로 분리되므로 문자 수에는 포함하지 않는다.
+    /// 원본 lineSeg를 해석하거나 재조판 값을 HWPX로 쓸 때만 사용한다.
+    pub hwpx_section_def_text_gap: u32,
+    /// 영역 태그 정보
+    pub range_tags: Vec<RangeTag>,
+    /// 필드 텍스트 범위 (0x03~0x04 사이 텍스트 인덱스 + 컨트롤 인덱스)
+    pub field_ranges: Vec<FieldRange>,
+    /// 컨트롤 목록 (표, 그림, 각주 등)
+    pub controls: Vec<Control>,
+    /// 각 컨트롤에 대응하는 CTRL_DATA 레코드 (라운드트립 보존용)
+    /// controls[i]에 대응하는 CTRL_DATA가 있으면 ctrl_data_records[i] = Some(data)
+    pub ctrl_data_records: Vec<Option<Vec<u8>>>,
+    /// char_count의 최상위 비트 (bit 31) 보존 (라운드트립용)
+    pub char_count_msb: bool,
+    /// PARA_HEADER 레코드의 12바이트 이후 추가 바이트 (라운드트립 보존용)
+    /// numCharShapes, numRangeTags, numLineSegs, instanceId 등
+    pub raw_header_extra: Vec<u8>,
+    /// 원본에 PARA_TEXT 레코드가 존재했는지 (라운드트립 보존용)
+    pub has_para_text: bool,
+    /// TAB 확장 데이터 (라운드트립 보존용)
+    /// 각 탭 문자의 7 code unit (탭 너비, 종류 등) — text 내 '\t' 순서와 1:1 대응
+    pub tab_extended: Vec<[u16; 7]>,
+    /// 문단 번호 시작 방식 오버라이드
+    /// None = 앞 번호 목록에 이어 (기본)
+    /// Some(NumberingRestart) = 이전 번호 이어 / 새 번호 시작
+    pub numbering_restart: Option<NumberingRestart>,
+}
+
+/// 문단 번호 시작 방식
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum NumberingRestart {
+    /// 이전 번호 목록에 이어 (다른 번호 체계 후 복귀 시 이전 카운터 복원)
+    ContinuePrevious,
+    /// 새 번호 목록 시작 (지정 값부터)
+    NewStart(u32),
+}
+
+/// 문단 텍스트 내 제어 문자 종류
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum CtrlChar {
+    /// 구역 정의/단 정의
+    SectionColumnDef,
+    /// 필드 시작
+    FieldBegin,
+    /// 필드 끝
+    FieldEnd,
+    /// 탭
+    Tab,
+    /// 줄 끝 (line break)
+    LineBreak,
+    /// 그리기 개체/표
+    DrawTableObject,
+    /// 문단 끝 (para break)
+    ParaBreak,
+    /// 숨은 설명
+    HiddenComment,
+    /// 머리말/꼬리말
+    HeaderFooter,
+    /// 각주/미주
+    FootnoteEndnote,
+    /// 자동 번호
+    AutoNumber,
+    /// 페이지 컨트롤
+    PageControl,
+    /// 책갈피
+    Bookmark,
+    /// 덧말/글자겹침
+    Ruby,
+    /// 하이픈
+    Hyphen,
+    /// 묶음 빈칸
+    NonBreakingSpace,
+    /// 고정폭 빈칸
+    FixedWidthSpace,
+    /// 일반 문자
+    Char(char),
+}
+
+/// 단 나누기 종류
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub enum ColumnBreakType {
+    #[default]
+    None,
+    /// 구역 나누기
+    Section,
+    /// 다단 나누기
+    MultiColumn,
+    /// 쪽 나누기
+    Page,
+    /// 단 나누기
+    Column,
+}
+
+/// 글자 모양 참조 (문단 내 위치별 글자 모양)
+#[derive(Debug, Clone, Default)]
+pub struct CharShapeRef {
+    /// 글자 모양이 바뀌는 시작 위치
+    pub start_pos: u32,
+    /// 글자 모양 ID
+    pub char_shape_id: u32,
+}
+
+/// 줄 레이아웃 정보 (HWPTAG_PARA_LINE_SEG)
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct LineSeg {
+    /// 텍스트 시작 위치
+    pub text_start: u32,
+    /// 줄의 세로 위치
+    pub vertical_pos: i32,
+    /// 줄의 높이
+    pub line_height: i32,
+    /// 텍스트 부분의 높이
+    pub text_height: i32,
+    /// 베이스라인까지 거리
+    pub baseline_distance: i32,
+    /// 줄간격
+    pub line_spacing: i32,
+    /// 컬럼에서의 시작 위치
+    pub column_start: i32,
+    /// 세그먼트 폭
+    pub segment_width: i32,
+    /// 태그 플래그
+    pub tag: u32,
+    /// 합성 reflow에서 끌어 맞춘 후행 문장부호의 UTF-16 시작 위치.
+    ///
+    /// HWP/HWPX 원본 필드가 아닌 렌더링 진단용 transient 값이다.
+    pub squeeze_start_utf16: Option<u32>,
+    /// 합성 reflow에서 끌어 맞춘 후행 문장부호의 UTF-16 끝 위치(exclusive).
+    pub squeeze_end_utf16: Option<u32>,
+    /// 끌어 맞춤 대상 문장부호 묶음의 정상 측정 폭(HWPUNIT).
+    pub squeeze_natural_width_hwpunit: Option<i32>,
+    /// 줄 상자 안에 넣기 위해 줄 전체에 적용해야 하는 축소량(HWPUNIT, 양수).
+    pub squeeze_adjustment_hwpunit: Option<i32>,
+}
+
+impl LineSeg {
+    /// 페이지의 첫 줄인지 여부
+    pub fn is_first_line_of_page(&self) -> bool {
+        self.tag & 0x01 != 0
+    }
+
+    /// 컬럼의 첫 줄인지 여부
+    pub fn is_first_line_of_column(&self) -> bool {
+        self.tag & 0x02 != 0
+    }
+}
+
+/// 영역 태그 (HWPTAG_PARA_RANGE_TAG)
+#[derive(Debug, Clone, Default)]
+pub struct RangeTag {
+    /// 영역 시작
+    pub start: u32,
+    /// 영역 끝
+    pub end: u32,
+    /// 태그 (상위 8비트: 종류, 하위 24비트: 데이터)
+    pub tag: u32,
+}
+
+/// 필드 텍스트 범위 (0x03 FIELD_BEGIN ~ 0x04 FIELD_END 사이 텍스트)
+#[derive(Debug, Clone, Default)]
+pub struct FieldRange {
+    /// text 문자열 내 시작 인덱스 (포함)
+    pub start_char_idx: usize,
+    /// text 문자열 내 끝 인덱스 (미포함)
+    pub end_char_idx: usize,
+    /// controls[] 배열 내 인덱스 (해당 Field 컨트롤 참조)
+    pub control_idx: usize,
+}
+
+impl Paragraph {
+    /// 빈 문단을 생성한다 (문단 끝 마커만 포함).
+    ///
+    /// 표 셀 생성 등에서 최소한의 유효한 문단이 필요할 때 사용한다.
+    pub fn new_empty() -> Self {
+        Paragraph {
+            char_count: 1, // 끝 마커(0x000D) 포함
+            line_segs: vec![LineSeg {
+                text_start: 0,
+                line_height: 1000,
+                text_height: 1000,
+                baseline_distance: 850,
+                line_spacing: 600,
+                tag: 0x00060000, // HWP 기본 플래그
+                ..Default::default()
+            }],
+            ..Default::default()
+        }
+    }
+
+    /// 문자의 UTF-16 코드 유닛 수를 반환한다.
+    fn char_utf16_len(c: char) -> u32 {
+        if (c as u32) > 0xFFFF {
+            2
+        } else {
+            1
+        }
+    }
+
+    fn text_utf16_len(text: &str) -> u32 {
+        text.chars().map(Self::char_utf16_len).sum()
+    }
+
+    fn control_takes_text_slot(ctrl: &Control) -> bool {
+        match ctrl {
+            Control::Table(table) => {
+                (table.common.treat_as_char || (table.attr & 0x01) != 0)
+                    && Self::table_allows_inline_split(table)
+            }
+            Control::Picture(picture) => picture.common.treat_as_char,
+            Control::Shape(shape) => shape.common().treat_as_char,
+            Control::Equation(eq) => eq.common.treat_as_char,
+            _ => false,
+        }
+    }
+
+    fn table_allows_inline_split(table: &crate::model::table::Table) -> bool {
+        if table.locked {
+            return false;
+        }
+        !matches!(
+            table.table_role.as_deref(),
+            Some("title_table" | "template_fixed" | "header_table" | "header_meta_table")
+        )
+    }
+
+    fn control_mask_for(controls: &[Control], field_ranges: &[FieldRange], text: &str) -> u32 {
+        let mut mask: u32 = 0;
+        for ctrl in controls {
+            let bit = match ctrl {
+                Control::SectionDef(_) | Control::ColumnDef(_) => 0x0002,
+                Control::Field(_) => 0x0003,
+                Control::Table(_)
+                | Control::Shape(_)
+                | Control::Picture(_)
+                | Control::Hyperlink(_)
+                | Control::Ruby(_)
+                | Control::Equation(_)
+                | Control::Form(_)
+                | Control::Unknown(_) => 0x000B,
+                Control::HiddenComment(_) => 0x000F,
+                Control::Header(_) | Control::Footer(_) => 0x0010,
+                Control::Footnote(_) | Control::Endnote(_) => 0x0011,
+                Control::AutoNumber(_) | Control::NewNumber(_) => 0x0012,
+                Control::PageNumberPos(_) | Control::PageHide(_) => 0x0015,
+                Control::Bookmark(_) => 0x0016,
+                Control::CharOverlap(_) => 0x0017,
+            };
+            mask |= 1u32 << bit;
+        }
+        if !field_ranges.is_empty() {
+            mask |= 1u32 << 0x0004;
+        }
+        if text.contains('\t') {
+            mask |= 1u32 << 0x0009;
+        }
+        if text.contains('\n') {
+            mask |= 1u32 << 0x000A;
+        }
+        mask
+    }
+
+    fn rebuild_char_offsets_with_controls(text: &str, control_positions: &[usize]) -> Vec<u32> {
+        let text_chars: Vec<char> = text.chars().collect();
+        if text_chars.is_empty() {
+            return Vec::new();
+        }
+
+        let text_len = text_chars.len();
+        let mut controls_at = vec![0usize; text_len + 1];
+        for &pos in control_positions {
+            controls_at[pos.min(text_len)] += 1;
+        }
+
+        let mut offset = 0u32;
+        let mut offsets = Vec::with_capacity(text_len);
+        for (idx, ch) in text_chars.iter().enumerate() {
+            offset += controls_at[idx] as u32 * 8;
+            offsets.push(offset);
+            offset += Self::char_utf16_len(*ch);
+        }
+        offsets
+    }
+
+    /// char_offset 위치에 텍스트를 삽입한다.
+    ///
+    /// char_offset은 Rust 문자(char) 인덱스이다 (바이트 인덱스가 아님).
+    /// 삽입 후 char_offsets, char_shapes, line_segs, char_count가 자동 갱신된다.
+    ///
+    /// char_offset이 text.chars().count()를 초과하면 인라인 컨트롤 뒤의
+    /// 위치로 간주하여 올바른 UTF-16 위치에 삽입한다.
+    pub fn insert_text_at(&mut self, char_offset: usize, new_text: &str) {
+        if new_text.is_empty() {
+            return;
+        }
+
+        let text_chars: Vec<char> = self.text.chars().collect();
+        let text_len = text_chars.len();
+
+        // char_offset > text_len: 인라인 컨트롤 뒤의 위치
+        // navigable_text_len이 text_len보다 클 수 있음 (인라인 컨트롤 포함)
+        // 이 경우 char_offset을 text_len으로 clamp하되, UTF-16 위치는
+        // 마지막 문자 + 후행 컨트롤 갭을 포함한 값으로 계산
+        let effective_char_offset = char_offset.min(text_len);
+
+        // 바이트 삽입 위치 계산
+        let byte_offset: usize = text_chars[..effective_char_offset]
+            .iter()
+            .map(|c| c.len_utf8())
+            .sum();
+
+        // 삽입 지점의 UTF-16 위치 결정
+        let utf16_insert_pos: u32 = if char_offset > text_len && !self.char_offsets.is_empty() {
+            // 텍스트 끝 이후 (인라인 컨트롤 뒤): 마지막 문자의 UTF-16 위치 + 폭 + 후행 갭
+            let last_idx = self.char_offsets.len() - 1;
+            let last_char_end =
+                self.char_offsets[last_idx] + Self::char_utf16_len(text_chars[last_idx]);
+            // 후행 컨트롤 수 = char_offset - text_len
+            let trailing_ctrl_count = (char_offset - text_len) as u32;
+            last_char_end + trailing_ctrl_count * 8
+        } else if effective_char_offset < self.char_offsets.len() {
+            self.char_offsets[effective_char_offset]
+        } else if !self.char_offsets.is_empty() {
+            let last_idx = self.char_offsets.len() - 1;
+            self.char_offsets[last_idx] + Self::char_utf16_len(text_chars[last_idx])
+        } else {
+            // 텍스트가 비어있을 때: 기존 컨트롤 뒤에 삽입 (각 컨트롤 = 8 code units)
+            (self.controls.len() as u32) * 8
+        };
+        let char_offset = effective_char_offset;
+
+        // 새 텍스트의 UTF-16 총 길이
+        let new_chars: Vec<char> = new_text.chars().collect();
+        let utf16_delta: u32 = new_chars.iter().map(|c| Self::char_utf16_len(*c)).sum();
+
+        // 1. 텍스트 삽입
+        self.text.insert_str(byte_offset, new_text);
+
+        if self.char_shapes.is_empty() {
+            self.char_shapes.push(CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            });
+        }
+
+        // 2. char_offsets 재구축
+        // 삽입 지점 이후의 기존 오프셋을 시프트
+        for offset in self.char_offsets[char_offset..].iter_mut() {
+            *offset += utf16_delta;
+        }
+        // 새 문자들의 오프셋 삽입
+        let mut new_offsets = Vec::with_capacity(new_chars.len());
+        let mut pos = utf16_insert_pos;
+        for c in &new_chars {
+            new_offsets.push(pos);
+            pos += Self::char_utf16_len(*c);
+        }
+        // char_offset 위치에 새 오프셋 삽입
+        let mut updated_offsets = Vec::with_capacity(self.char_offsets.len() + new_offsets.len());
+        updated_offsets.extend_from_slice(&self.char_offsets[..char_offset]);
+        updated_offsets.extend_from_slice(&new_offsets);
+        updated_offsets.extend_from_slice(&self.char_offsets[char_offset..]);
+        self.char_offsets = updated_offsets;
+
+        // 3. char_shapes: 삽입 지점 이후의 start_pos를 시프트
+        // 문단 시작(pos 0)에 삽입할 때 첫 번째 스타일(start_pos=0)은 유지
+        for cs in &mut self.char_shapes {
+            if cs.start_pos > utf16_insert_pos {
+                cs.start_pos += utf16_delta;
+            } else if cs.start_pos == utf16_insert_pos && cs.start_pos > 0 {
+                cs.start_pos += utf16_delta;
+            }
+        }
+
+        // 4. line_segs: 삽입 지점 이후의 text_start를 시프트
+        for ls in &mut self.line_segs {
+            if ls.text_start > utf16_insert_pos {
+                ls.text_start += utf16_delta;
+            } else if ls.text_start == utf16_insert_pos && ls.text_start > 0 {
+                ls.text_start += utf16_delta;
+            }
+        }
+
+        // 5. range_tags: 삽입 지점 이후의 start/end를 시프트
+        for rt in &mut self.range_tags {
+            if rt.start >= utf16_insert_pos {
+                rt.start += utf16_delta;
+            }
+            if rt.end >= utf16_insert_pos {
+                rt.end += utf16_delta;
+            }
+        }
+
+        // 5-1. field_ranges: 삽입 지점 이후의 char 인덱스 시프트
+        let inserted_len = new_chars.len();
+        for fr in &mut self.field_ranges {
+            if fr.start_char_idx > char_offset {
+                fr.start_char_idx += inserted_len;
+            }
+            if fr.end_char_idx >= char_offset {
+                fr.end_char_idx += inserted_len;
+            }
+        }
+
+        // 6. char_count 갱신
+        self.char_count += new_chars.len() as u32;
+    }
+
+    /// char_offset 위치에서 count개의 문자를 삭제한다.
+    ///
+    /// char_offset은 Rust 문자(char) 인덱스이다 (바이트 인덱스가 아님).
+    /// 삭제 후 char_offsets, char_shapes, line_segs, char_count가 자동 갱신된다.
+    /// 반환값: 실제 삭제된 문자 수.
+    pub fn delete_text_at(&mut self, char_offset: usize, count: usize) -> usize {
+        if count == 0 {
+            return 0;
+        }
+
+        let text_chars: Vec<char> = self.text.chars().collect();
+        let text_len = text_chars.len();
+
+        if char_offset >= text_len {
+            return 0;
+        }
+
+        // 실제 삭제할 문자 수 (범위 클램핑)
+        let actual_count = count.min(text_len - char_offset);
+        let del_end = char_offset + actual_count;
+
+        // 바이트 범위 계산
+        let byte_start: usize = text_chars[..char_offset].iter().map(|c| c.len_utf8()).sum();
+        let byte_end: usize = text_chars[..del_end].iter().map(|c| c.len_utf8()).sum();
+
+        // 삭제 범위의 UTF-16 시작/끝 위치 결정
+        let utf16_start: u32 = if char_offset < self.char_offsets.len() {
+            self.char_offsets[char_offset]
+        } else {
+            0
+        };
+        let utf16_end: u32 = if del_end < self.char_offsets.len() {
+            self.char_offsets[del_end]
+        } else if !self.char_offsets.is_empty() {
+            let last_idx = self.char_offsets.len() - 1;
+            self.char_offsets[last_idx] + Self::char_utf16_len(text_chars[last_idx])
+        } else {
+            0
+        };
+        let utf16_delta = utf16_end - utf16_start;
+
+        // 1. 텍스트 삭제
+        self.text.drain(byte_start..byte_end);
+
+        // 2. char_offsets: 삭제 범위 제거 + 이후 엔트리 시프트
+        let mut updated_offsets =
+            Vec::with_capacity(self.char_offsets.len().saturating_sub(actual_count));
+        updated_offsets.extend_from_slice(&self.char_offsets[..char_offset]);
+        for &offset in &self.char_offsets[del_end..] {
+            updated_offsets.push(offset - utf16_delta);
+        }
+        self.char_offsets = updated_offsets;
+
+        // 3. char_shapes: 삭제 범위 이후 → utf16_delta만큼 감소
+        for cs in &mut self.char_shapes {
+            if cs.start_pos >= utf16_end {
+                cs.start_pos -= utf16_delta;
+            } else if cs.start_pos > utf16_start {
+                // 삭제 범위 내 → 삭제 시작으로 클램핑
+                cs.start_pos = utf16_start;
+            }
+        }
+
+        // 4. line_segs: 삭제 범위 이후 → utf16_delta만큼 감소
+        for ls in &mut self.line_segs {
+            if ls.text_start >= utf16_end {
+                ls.text_start -= utf16_delta;
+            } else if ls.text_start > utf16_start {
+                ls.text_start = utf16_start;
+            }
+        }
+
+        // 5. range_tags: 삭제 범위에 따라 축소/조정
+        for rt in &mut self.range_tags {
+            if rt.start >= utf16_end {
+                rt.start -= utf16_delta;
+            } else if rt.start > utf16_start {
+                rt.start = utf16_start;
+            }
+            if rt.end >= utf16_end {
+                rt.end -= utf16_delta;
+            } else if rt.end > utf16_start {
+                rt.end = utf16_start;
+            }
+        }
+
+        // 5-1. field_ranges: 삭제 범위에 따라 축소/조정
+        for fr in &mut self.field_ranges {
+            if fr.start_char_idx >= del_end {
+                fr.start_char_idx -= actual_count;
+            } else if fr.start_char_idx > char_offset {
+                fr.start_char_idx = char_offset;
+            }
+            if fr.end_char_idx >= del_end {
+                fr.end_char_idx -= actual_count;
+            } else if fr.end_char_idx > char_offset {
+                fr.end_char_idx = char_offset;
+            }
+        }
+        // start > end (역전)인 경우만 제거. start == end (빈 필드)는 유효한 상태이므로 유지.
+        // IME 조합 중 delete→insert 사이클에서 필드가 일시적으로 비워질 수 있음.
+        self.field_ranges
+            .retain(|fr| fr.start_char_idx <= fr.end_char_idx);
+
+        // 6. char_count 갱신
+        self.char_count -= actual_count as u32;
+
+        actual_count
+    }
+
+    /// char_offset 위치에서 문단을 분할한다.
+    ///
+    /// 현재 문단은 char_offset 이전까지만 유지되고,
+    /// char_offset 이후의 텍스트와 메타데이터로 새 문단을 생성하여 반환한다.
+    pub fn split_at(&mut self, char_offset: usize) -> Paragraph {
+        let text_chars: Vec<char> = self.text.chars().collect();
+        let text_len = text_chars.len();
+        let split_pos = char_offset.min(text_len);
+        let control_positions = self.control_text_positions();
+        let mut kept_control_positions: Vec<usize> = Vec::new();
+        let mut moved_control_positions: Vec<usize> = Vec::new();
+        let mut kept_index_by_old: Vec<Option<usize>> = vec![None; self.controls.len()];
+
+        let mut kept_ctrls_before_split = 0u32;
+        for (idx, ctrl) in self.controls.iter().enumerate() {
+            let pos = control_positions.get(idx).copied().unwrap_or(text_len);
+            let moves_to_new = Self::control_takes_text_slot(ctrl) && pos >= char_offset;
+            if moves_to_new {
+                moved_control_positions.push(pos.saturating_sub(split_pos));
+            } else {
+                if pos <= char_offset {
+                    kept_ctrls_before_split += 1;
+                }
+                kept_index_by_old[idx] = Some(kept_control_positions.len());
+                kept_control_positions.push(pos.min(split_pos));
+            }
+        }
+
+        // 분할 지점의 UTF-16 위치. char_offset의 원값은 인라인 컨트롤 뒤
+        // 커서(offset+1)를 구분하므로, moved controls의 8 code-unit gap은 새 문단 쪽에 남긴다.
+        let utf16_split: u32 = text_chars[..split_pos]
+            .iter()
+            .map(|&c| Self::char_utf16_len(c))
+            .sum::<u32>()
+            + kept_ctrls_before_split * 8;
+
+        // === 새 문단 구성 ===
+
+        // 1. 텍스트 분할
+        let byte_offset: usize = text_chars[..split_pos].iter().map(|c| c.len_utf8()).sum();
+        let new_text = self.text[byte_offset..].to_string();
+        self.text.truncate(byte_offset);
+
+        // 2. char_offsets는 컨트롤 이동 후 양쪽 문단의 gap을 반영해 다시 만든다.
+
+        // 3. char_shapes 분할
+        let mut new_char_shapes: Vec<CharShapeRef> = Vec::new();
+        // 분할 지점에서의 활성 스타일 찾기
+        let mut active_style_id: u32 = self
+            .char_shapes
+            .first()
+            .map(|cs| cs.char_shape_id)
+            .unwrap_or(0);
+        for cs in &self.char_shapes {
+            if cs.start_pos <= utf16_split {
+                active_style_id = cs.char_shape_id;
+            }
+        }
+
+        // 분할 지점 이후의 char_shapes를 새 문단으로 이동 (위치 조정)
+        let mut has_zero_pos = false;
+        for cs in &self.char_shapes {
+            if cs.start_pos >= utf16_split {
+                let new_pos = cs.start_pos - utf16_split;
+                if new_pos == 0 {
+                    has_zero_pos = true;
+                }
+                new_char_shapes.push(CharShapeRef {
+                    start_pos: new_pos,
+                    char_shape_id: cs.char_shape_id,
+                });
+            }
+        }
+        // 새 문단의 시작(pos 0)에 스타일이 없으면 활성 스타일 추가
+        if !has_zero_pos {
+            new_char_shapes.insert(
+                0,
+                CharShapeRef {
+                    start_pos: 0,
+                    char_shape_id: active_style_id,
+                },
+            );
+        }
+
+        // 원래 문단의 char_shapes: 분할 지점 이후 제거
+        self.char_shapes.retain(|cs| cs.start_pos < utf16_split);
+        if self.char_shapes.is_empty() {
+            self.char_shapes.push(CharShapeRef {
+                start_pos: 0,
+                char_shape_id: active_style_id,
+            });
+        }
+
+        // 4. line_segs: 원본 치수를 보존하여 리플로우 시 올바른 줄간격 유지
+        //    split_at 후 reflow_line_segs()가 첫 번째 LineSeg의 치수를 참조하므로,
+        //    원본 HWP의 줄높이/텍스트높이 등을 유지해야 한다.
+        let orig_line_seg = self.line_segs.first().cloned();
+        let (lh, th, bd, ls, sw, tag) = match orig_line_seg {
+            Some(ref o) if o.line_height > 0 => (
+                o.line_height,
+                o.text_height,
+                o.baseline_distance,
+                o.line_spacing,
+                o.segment_width,
+                o.tag,
+            ),
+            _ => (400, 400, 320, 0, 0, 0x00060000),
+        };
+        let new_line_segs = vec![LineSeg {
+            text_start: 0,
+            line_height: lh,
+            text_height: th,
+            baseline_distance: bd,
+            line_spacing: ls,
+            segment_width: sw,
+            tag,
+            ..Default::default()
+        }];
+        self.line_segs = vec![LineSeg {
+            text_start: 0,
+            line_height: lh,
+            text_height: th,
+            baseline_distance: bd,
+            line_spacing: ls,
+            segment_width: sw,
+            tag,
+            ..Default::default()
+        }];
+        self.line_segs_from_source = false;
+
+        // 5. range_tags 분할
+        let mut new_range_tags: Vec<RangeTag> = Vec::new();
+        let mut kept_range_tags: Vec<RangeTag> = Vec::new();
+        for rt in &self.range_tags {
+            if rt.start >= utf16_split {
+                // 완전히 새 문단 쪽
+                new_range_tags.push(RangeTag {
+                    start: rt.start - utf16_split,
+                    end: rt.end - utf16_split,
+                    tag: rt.tag,
+                });
+            } else if rt.end <= utf16_split {
+                // 완전히 원래 문단 쪽
+                kept_range_tags.push(rt.clone());
+            }
+            // 경계에 걸치는 태그는 양쪽에서 제거 (단순화)
+        }
+        self.range_tags = kept_range_tags;
+
+        // 5-1. field_ranges 분할. 표/그림 같은 텍스트 흐름 컨트롤 이동으로
+        // controls 인덱스가 바뀔 수 있으므로 원래 문단에 남은 필드만 다시 매핑한다.
+        self.field_ranges = self
+            .field_ranges
+            .drain(..)
+            .filter_map(|mut fr| {
+                if fr.end_char_idx > split_pos {
+                    return None;
+                }
+                let new_idx = kept_index_by_old.get(fr.control_idx).copied().flatten()?;
+                fr.control_idx = new_idx;
+                Some(fr)
+            })
+            .collect();
+
+        let old_controls = std::mem::take(&mut self.controls);
+        let old_ctrl_data_records = std::mem::take(&mut self.ctrl_data_records);
+        let mut kept_controls = Vec::with_capacity(kept_control_positions.len());
+        let mut kept_ctrl_data_records = Vec::with_capacity(kept_control_positions.len());
+        let mut moved_controls = Vec::with_capacity(moved_control_positions.len());
+        let mut moved_ctrl_data_records = Vec::with_capacity(moved_control_positions.len());
+
+        for (idx, control) in old_controls.into_iter().enumerate() {
+            let pos = control_positions.get(idx).copied().unwrap_or(text_len);
+            let record = old_ctrl_data_records.get(idx).cloned().unwrap_or(None);
+            if Self::control_takes_text_slot(&control) && pos >= char_offset {
+                moved_controls.push(control);
+                moved_ctrl_data_records.push(record);
+            } else {
+                kept_controls.push(control);
+                kept_ctrl_data_records.push(record);
+            }
+        }
+        self.controls = kept_controls;
+        self.ctrl_data_records = kept_ctrl_data_records;
+        self.char_offsets =
+            Self::rebuild_char_offsets_with_controls(&self.text, &kept_control_positions);
+        let new_char_offsets =
+            Self::rebuild_char_offsets_with_controls(&new_text, &moved_control_positions);
+
+        // 6. char_count 갱신
+        self.char_count = Self::text_utf16_len(&self.text) + self.controls.len() as u32 * 8 + 1;
+        let new_char_count = Self::text_utf16_len(&new_text) + moved_controls.len() as u32 * 8 + 1;
+
+        // 7. has_para_text: 빈 문단(텍스트 없고 컨트롤 없음)이면 PARA_TEXT 불필요
+        //    HWP 프로그램은 cc=1(빈 문단)에 PARA_TEXT가 있으면 파일 손상으로 판단
+        self.has_para_text = !self.text.is_empty() || !self.controls.is_empty();
+        let new_has_para_text = !new_text.is_empty() || !moved_controls.is_empty();
+        self.control_mask = Self::control_mask_for(&self.controls, &self.field_ranges, &self.text);
+        let new_control_mask = Self::control_mask_for(&moved_controls, &[], &new_text);
+
+        Paragraph {
+            text: new_text,
+            char_offsets: new_char_offsets,
+            char_shapes: new_char_shapes,
+            line_segs: new_line_segs,
+            line_segs_from_source: false,
+            hwpx_section_def_text_gap: 0,
+            range_tags: new_range_tags,
+            field_ranges: Vec::new(),
+            char_count: new_char_count,
+            para_shape_id: self.para_shape_id,
+            style_id: self.style_id,
+            column_type: ColumnBreakType::None,
+            raw_break_type: 0,
+            control_mask: new_control_mask,
+            controls: moved_controls,
+            ctrl_data_records: moved_ctrl_data_records,
+            char_count_msb: false,
+            raw_header_extra: self.raw_header_extra.clone(),
+            has_para_text: new_has_para_text,
+            tab_extended: Vec::new(),
+            numbering_restart: None,
+        }
+    }
+
+    /// 다른 문단의 텍스트와 메타데이터를 현재 문단 끝에 결합한다.
+    ///
+    /// 병합 후 other 문단의 내용은 현재 문단에 포함된다.
+    /// 반환값: 병합 지점의 char offset (원래 텍스트의 길이).
+    pub fn merge_from(&mut self, other: &Paragraph) -> usize {
+        let self_text_len = self.text.chars().count();
+        let other_has_content = !other.text.is_empty()
+            || !other.controls.is_empty()
+            || !other.field_ranges.is_empty()
+            || !other.range_tags.is_empty()
+            || !other.ctrl_data_records.is_empty()
+            || !other.tab_extended.is_empty();
+        if !other_has_content {
+            return self_text_len;
+        }
+
+        let self_control_len = self.controls.len();
+        // char_count는 탭, FIELD_END, 확장 컨트롤을 포함한 PARA_TEXT 구조 길이다.
+        // 파싱된 슬롯을 재추정하지 않고 이 길이와 양쪽 char_offsets를 그대로 보존한다.
+        let utf16_end = self.char_count.saturating_sub(1);
+        let other_utf16_len = other.char_count.saturating_sub(1);
+
+        // 1. 텍스트 결합
+        self.text.push_str(&other.text);
+
+        // 2. other의 원본 구조 오프셋을 현재 문단 끝으로 이동한다.
+        self.char_offsets.extend(
+            other
+                .char_offsets
+                .iter()
+                .map(|offset| offset.saturating_add(utf16_end)),
+        );
+
+        // 3. char_shapes 결합 (other의 start_pos에 utf16_end 추가)
+        for cs in &other.char_shapes {
+            let new_pos = cs.start_pos + utf16_end;
+            // 중복 위치에 같은 스타일이면 스킵
+            if self
+                .char_shapes
+                .last()
+                .map(|last| last.start_pos == new_pos && last.char_shape_id == cs.char_shape_id)
+                .unwrap_or(false)
+            {
+                continue;
+            }
+            self.char_shapes.push(CharShapeRef {
+                start_pos: new_pos,
+                char_shape_id: cs.char_shape_id,
+            });
+        }
+
+        // 4. line_segs: 원본 치수를 보존하여 리플로우 시 올바른 줄간격 유지
+        let orig_line_seg = self.line_segs.first().cloned();
+        let (lh, th, bd, ls, sw, tag) = match orig_line_seg {
+            Some(ref o) if o.line_height > 0 => (
+                o.line_height,
+                o.text_height,
+                o.baseline_distance,
+                o.line_spacing,
+                o.segment_width,
+                o.tag,
+            ),
+            _ => (400, 400, 320, 0, 0, 0x00060000),
+        };
+        self.line_segs = vec![LineSeg {
+            text_start: 0,
+            line_height: lh,
+            text_height: th,
+            baseline_distance: bd,
+            line_spacing: ls,
+            segment_width: sw,
+            tag,
+            ..Default::default()
+        }];
+        self.line_segs_from_source = false;
+
+        // 5. range_tags 결합 (other의 start/end에 utf16_end 추가)
+        for rt in &other.range_tags {
+            self.range_tags.push(RangeTag {
+                start: rt.start + utf16_end,
+                end: rt.end + utf16_end,
+                tag: rt.tag,
+            });
+        }
+
+        // 5-1. field_ranges 결합 (other의 char 인덱스에 self_text_len 추가)
+        for fr in &other.field_ranges {
+            self.field_ranges.push(FieldRange {
+                start_char_idx: fr.start_char_idx + self_text_len,
+                end_char_idx: fr.end_char_idx + self_text_len,
+                control_idx: fr.control_idx + self_control_len,
+            });
+        }
+
+        // 6. 컨트롤과 대응 CTRL_DATA를 같은 순서로 결합한다.
+        self.ctrl_data_records.resize(self_control_len, None);
+        self.controls.extend(other.controls.iter().cloned());
+        self.ctrl_data_records.extend(
+            (0..other.controls.len())
+                .map(|index| other.ctrl_data_records.get(index).cloned().unwrap_or(None)),
+        );
+        self.tab_extended.extend(other.tab_extended.iter().copied());
+
+        // 7. 직렬화에 쓰이는 문단 구조 필드를 결합 결과로 다시 계산한다.
+        self.char_count = utf16_end.saturating_add(other_utf16_len).saturating_add(1);
+        self.has_para_text = !self.text.is_empty() || !self.controls.is_empty();
+        self.control_mask = Self::control_mask_for(&self.controls, &self.field_ranges, &self.text);
+
+        self_text_len
+    }
+
+    /// 주어진 문자 오프셋(char index)에 해당하는 CharShapeRef의 char_shape_id를 반환한다.
+    ///
+    /// char_shapes가 비어있으면 None을 반환한다.
+    /// char_offset에 해당하는 UTF-16 위치를 찾아서 가장 적절한 CharShapeRef를 선택한다.
+    pub fn char_shape_id_at(&self, char_offset: usize) -> Option<u32> {
+        if self.char_shapes.is_empty() {
+            return None;
+        }
+
+        // char_offset → UTF-16 위치 변환
+        let utf16_pos = if char_offset < self.char_offsets.len() {
+            self.char_offsets[char_offset]
+        } else if !self.char_offsets.is_empty() {
+            // 문단 끝 위치
+            let last = *self.char_offsets.last().unwrap();
+            let last_char = self.text.chars().nth(self.char_offsets.len() - 1);
+            last + last_char
+                .map(|c| if (c as u32) > 0xFFFF { 2 } else { 1 })
+                .unwrap_or(1)
+        } else {
+            0
+        };
+
+        // utf16_pos 이하인 가장 큰 start_pos를 가진 CharShapeRef 찾기
+        let mut result_id = self.char_shapes[0].char_shape_id;
+        for csr in &self.char_shapes {
+            if csr.start_pos <= utf16_pos {
+                result_id = csr.char_shape_id;
+            } else {
+                break;
+            }
+        }
+        Some(result_id)
+    }
+
+    /// 인라인 컨트롤이 텍스트의 어느 character 인덱스에 위치하는지 반환한다.
+    ///
+    /// 일반 경로에서는 `char_offsets` 갭 (인라인 컨트롤당 8 UTF-16 코드 유닛) 의 길이만으로
+    /// position 을 분배한다 — 컨트롤 variant 를 보지 않으므로 각주·미주, 그림, 표, 수식,
+    /// 자동번호 등 모든 inline 컨트롤이 동일하게 character offset 을 부여받는다.
+    ///
+    /// `char_offsets` 가 비어있는 폴백 경로에서는 Shape/Table/Picture/Equation 만 폭 1을
+    /// 가산하고, 그 외 컨트롤은 모두 position 0 에 누적된다 (정밀도 손실 분기).
+    ///
+    /// # Returns
+    ///
+    /// `positions[i]` = `controls[i]` 가 삽입되어야 할 텍스트 character 인덱스.
+    /// 컨트롤이 없으면 빈 벡터.
+    pub fn control_text_positions(&self) -> Vec<usize> {
+        let offsets = &self.char_offsets;
+        let total_controls = self.controls.len();
+
+        if total_controls == 0 {
+            return vec![];
+        }
+
+        if offsets.is_empty() {
+            // char_offsets가 없는 경우: 인라인 컨트롤을 순차적으로 배치
+            // secd/cold 등 비인라인 컨트롤은 position 0, 인라인 컨트롤은 순차 증가
+            let mut pos = 0usize;
+            let mut positions = Vec::with_capacity(total_controls);
+            for ctrl in &self.controls {
+                positions.push(pos);
+                if matches!(
+                    ctrl,
+                    Control::Shape(_)
+                        | Control::Table(_)
+                        | Control::Picture(_)
+                        | Control::Equation(_)
+                ) {
+                    pos += 1;
+                }
+            }
+            return positions;
+        }
+
+        let chars: Vec<char> = self.text.chars().collect();
+        let mut positions = Vec::with_capacity(total_controls);
+
+        let mut field_ends_at = vec![0usize; chars.len() + 1];
+        for field_range in &self.field_ranges {
+            field_ends_at[field_range.end_char_idx.min(chars.len())] += 1;
+        }
+
+        // FIELD_END도 8-unit 갭을 차지하지만 controls[] 항목은 아니다.
+        let gap_before = offsets[0] as usize / 8;
+        let n_ctrls_before = gap_before.saturating_sub(field_ends_at[0]);
+        for _ in 0..n_ctrls_before {
+            if positions.len() >= total_controls {
+                break;
+            }
+            positions.push(0);
+        }
+
+        // 연속된 문자 사이의 갭
+        for i in 0..offsets.len().saturating_sub(1) {
+            if positions.len() >= total_controls {
+                break;
+            }
+            let current_off = offsets[i] as usize;
+            let next_off = offsets[i + 1] as usize;
+            let char_width = if chars.get(i).map_or(false, |&c| c as u32 > 0xFFFF) {
+                2
+            } else {
+                1
+            };
+            if next_off > current_off + char_width {
+                let gap = next_off - current_off - char_width;
+                let n_ctrls = (gap / 8).saturating_sub(field_ends_at[i + 1]);
+                for _ in 0..n_ctrls {
+                    if positions.len() >= total_controls {
+                        break;
+                    }
+                    positions.push(i + 1); // 현재 문자 다음에 삽입
+                }
+            }
+        }
+
+        // 마지막 문자 이후의 컨트롤 (드문 경우)
+        while positions.len() < total_controls {
+            positions.push(chars.len());
+        }
+
+        positions
+    }
+
+    /// `char_offsets` 중 UTF-16 위치 `utf16_pos` 이상인 첫 번째 codepoint 의
+    /// 인덱스를 반환한다. 모든 entry 가 작으면 `char_offsets.len()` (텍스트 끝).
+    ///
+    /// `char_shapes[i].start_pos` 와 `line_segs[i].text_start` 같은 UTF-16
+    /// 단위 위치 필드를 codepoint 인덱스로 정규화할 때 사용한다.
+    ///
+    /// 본 메서드는 `document_core::helpers::utf16_pos_to_char_idx` 와 동일
+    /// 알고리즘이나, 시그니처 호환성 (raw `&[u32]` vs `&self`) 때문에 본체를
+    /// 자체 보유한다 — 의존성 방향 (model ← document_core) 보존. 알고리즘이
+    /// 1줄 (`iter().position`) 이라 silent drift 위험은 무시 가능.
+    ///
+    /// # Returns
+    ///
+    /// `char_offsets` 첫 entry 가 `utf16_pos` 이상인 인덱스. 모든 entry 가
+    /// 작으면 `char_offsets.len()`.
+    pub fn utf16_pos_to_char_idx(&self, utf16_pos: u32) -> usize {
+        self.char_offsets
+            .iter()
+            .position(|&off| off >= utf16_pos)
+            .unwrap_or(self.char_offsets.len())
+    }
+
+    /// 선택된 codepoint 범위를 기존 CharShapeRef 구간 단위로 나눈다.
+    ///
+    /// 부분 서식 적용은 선택 시작점의 CharShape 하나로 전체 범위를 덮으면
+    /// 범위 안의 강조색·굵게 같은 런별 속성을 잃는다. 이 헬퍼는 적용 전 원본
+    /// 구간을 보존해, 각 구간의 기존 CharShape를 기준으로 새 CharShape를 만들 수 있게 한다.
+    pub fn char_shape_ranges_in_char_range(
+        &self,
+        start_char_offset: usize,
+        end_char_offset: usize,
+    ) -> Vec<(usize, usize, u32)> {
+        let text_len = self.char_offsets.len();
+        if text_len == 0 {
+            return Vec::new();
+        }
+
+        let start = start_char_offset.min(text_len);
+        let end = end_char_offset.min(text_len);
+        if start >= end {
+            return Vec::new();
+        }
+
+        if self.char_shapes.is_empty() {
+            return vec![(start, end, 0)];
+        }
+
+        let mut ranges = Vec::new();
+        for (index, char_shape) in self.char_shapes.iter().enumerate() {
+            let segment_start = if index == 0 {
+                0
+            } else {
+                self.utf16_pos_to_char_idx(char_shape.start_pos)
+                    .min(text_len)
+            };
+            let segment_end = self
+                .char_shapes
+                .get(index + 1)
+                .map(|next| self.utf16_pos_to_char_idx(next.start_pos).min(text_len))
+                .unwrap_or(text_len);
+
+            if segment_start >= segment_end {
+                continue;
+            }
+
+            let overlap_start = start.max(segment_start);
+            let overlap_end = end.min(segment_end);
+            if overlap_start < overlap_end {
+                ranges.push((overlap_start, overlap_end, char_shape.char_shape_id));
+            }
+        }
+
+        ranges
+    }
+
+    /// [start_char_offset, end_char_offset) 범위에 new_char_shape_id를 적용한다.
+    ///
+    /// CharShapeRef 배열을 분할/교체하여 지정 범위만 새 ID로 변경한다.
+    /// 범위 경계에서 기존 CharShapeRef가 부분적으로 겹치면 분할한다.
+    /// 적용 후 연속 동일 ID는 병합한다.
+    pub fn apply_char_shape_range(
+        &mut self,
+        start_char_offset: usize,
+        end_char_offset: usize,
+        new_char_shape_id: u32,
+    ) {
+        if start_char_offset >= end_char_offset || self.char_offsets.is_empty() {
+            return;
+        }
+
+        if self.char_shapes.is_empty() {
+            self.char_shapes.push(CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            });
+        }
+
+        // char offset → UTF-16 위치 변환
+        let utf16_start = if start_char_offset < self.char_offsets.len() {
+            self.char_offsets[start_char_offset]
+        } else {
+            return;
+        };
+        let utf16_end = if end_char_offset < self.char_offsets.len() {
+            self.char_offsets[end_char_offset]
+        } else if !self.char_offsets.is_empty() {
+            let last = *self.char_offsets.last().unwrap();
+            let last_char = self.text.chars().nth(self.char_offsets.len() - 1);
+            last + last_char
+                .map(|c| if (c as u32) > 0xFFFF { 2 } else { 1 })
+                .unwrap_or(1)
+        } else {
+            return;
+        };
+
+        if utf16_start >= utf16_end {
+            return;
+        }
+
+        // 문단 내 텍스트가 차지하는 UTF-16 영역의 끝 위치 (복원 범위 제한용)
+        // 컨트롤이 있으면 char_offsets가 0이 아닌 위치에서 시작하므로
+        // 단순 텍스트 길이가 아닌 마지막 문자의 UTF-16 끝 위치를 사용해야 한다.
+        let text_utf16_end: u32 = if !self.char_offsets.is_empty() {
+            let last_idx = self.char_offsets.len() - 1;
+            let last_char = self.text.chars().nth(last_idx);
+            self.char_offsets[last_idx]
+                + last_char
+                    .map(|c| if (c as u32) > 0xFFFF { 2 } else { 1 })
+                    .unwrap_or(1)
+        } else {
+            self.text
+                .chars()
+                .map(|c| if (c as u32) > 0xFFFF { 2u32 } else { 1u32 })
+                .sum()
+        };
+
+        // 새 CharShapeRef 배열을 구축
+        let mut new_refs: Vec<CharShapeRef> = Vec::new();
+
+        for (i, csr) in self.char_shapes.iter().enumerate() {
+            let seg_start = csr.start_pos;
+            // 다음 CharShapeRef의 start_pos 또는 문단 끝
+            let seg_end = if i + 1 < self.char_shapes.len() {
+                self.char_shapes[i + 1].start_pos
+            } else {
+                u32::MAX
+            };
+
+            if seg_end <= utf16_start || seg_start >= utf16_end {
+                // 범위와 겹치지 않음 — 그대로 유지
+                new_refs.push(csr.clone());
+            } else {
+                // 겹침 발생
+                // 범위 앞부분 (seg_start < utf16_start)
+                if seg_start < utf16_start {
+                    new_refs.push(CharShapeRef {
+                        start_pos: seg_start,
+                        char_shape_id: csr.char_shape_id,
+                    });
+                }
+
+                // 새 ID 삽입 (범위 시작점)
+                let insert_start = utf16_start.max(seg_start);
+                // 이미 같은 위치에 new_char_shape_id가 있는지 확인
+                let already_inserted = new_refs
+                    .last()
+                    .map(|r| r.start_pos == insert_start && r.char_shape_id == new_char_shape_id)
+                    .unwrap_or(false);
+                if !already_inserted {
+                    // 이전 ref가 같은 start_pos인데 다른 ID이면 교체
+                    if let Some(last) = new_refs.last_mut() {
+                        if last.start_pos == insert_start {
+                            last.char_shape_id = new_char_shape_id;
+                        } else {
+                            new_refs.push(CharShapeRef {
+                                start_pos: insert_start,
+                                char_shape_id: new_char_shape_id,
+                            });
+                        }
+                    } else {
+                        new_refs.push(CharShapeRef {
+                            start_pos: insert_start,
+                            char_shape_id: new_char_shape_id,
+                        });
+                    }
+                }
+
+                // 범위 뒷부분 복원 (utf16_end < seg_end, 텍스트 범위 내일 때만)
+                if utf16_end < seg_end && utf16_end < text_utf16_end {
+                    new_refs.push(CharShapeRef {
+                        start_pos: utf16_end,
+                        char_shape_id: csr.char_shape_id,
+                    });
+                }
+            }
+        }
+
+        // 연속 동일 ID 병합
+        let mut merged: Vec<CharShapeRef> = Vec::new();
+        for r in new_refs {
+            if let Some(last) = merged.last() {
+                if last.char_shape_id == r.char_shape_id {
+                    continue; // 동일 ID 연속 → 뒤의 것 제거
+                }
+            }
+            merged.push(r);
+        }
+
+        self.char_shapes = merged;
+    }
+}
+
+#[cfg(test)]
+mod tests;

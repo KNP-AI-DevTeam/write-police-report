@@ -4,8 +4,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
-assets/runtime/output/
+native/target/
+plugins/write-police-report/skills/write-police-report/assets/runtime/output/
 *.db
 *.hwpx
-!assets/runtime/templates/**/*.hwpx
-!assets/runtime/src/hwp_fit_mcp/assets/**/*.hwpx
+!plugins/write-police-report/skills/write-police-report/assets/runtime/templates/**/*.hwpx
+!plugins/write-police-report/skills/write-police-report/assets/runtime/src/hwp_fit_mcp/assets/**/*.hwpx

@@ -1,0 +1,11 @@
+[package]
+name = "rhwp_layout_cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+rhwp = { path = "../../third_party/rhwp-layout/rhwp" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unhwp = { version = "=0.3.2", default-features = false, features = ["hwp5", "hwpx"] }

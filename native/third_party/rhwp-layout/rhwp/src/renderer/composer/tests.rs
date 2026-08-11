@@ -1,0 +1,1154 @@
+use super::*;
+use crate::model::paragraph::{CharShapeRef, LineSeg, Paragraph};
+
+/// 단일 줄, 단일 스타일 문단
+#[test]
+fn test_compose_single_line_single_style() {
+    let para = Paragraph {
+        text: "안녕하세요".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4],
+        char_count: 6, // 5 chars + 1 (paragraph end)
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 3,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            line_height: 800,
+            baseline_distance: 640,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.lines.len(), 1);
+    assert_eq!(composed.lines[0].runs.len(), 1);
+    assert_eq!(composed.lines[0].runs[0].text, "안녕하세요");
+    assert_eq!(composed.lines[0].runs[0].char_style_id, 3);
+}
+
+/// 단일 줄, 다중 스타일
+#[test]
+fn test_compose_single_line_multi_style() {
+    let para = Paragraph {
+        text: "ABCDE".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4],
+        char_count: 6,
+        char_shapes: vec![
+            CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 1,
+            },
+            CharShapeRef {
+                start_pos: 3,
+                char_shape_id: 2,
+            },
+        ],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            line_height: 400,
+            baseline_distance: 320,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.lines.len(), 1);
+    assert_eq!(composed.lines[0].runs.len(), 2);
+    assert_eq!(composed.lines[0].runs[0].text, "ABC");
+    assert_eq!(composed.lines[0].runs[0].char_style_id, 1);
+    assert_eq!(composed.lines[0].runs[1].text, "DE");
+    assert_eq!(composed.lines[0].runs[1].char_style_id, 2);
+}
+
+/// 다중 줄 문단
+#[test]
+fn test_compose_multi_line() {
+    let para = Paragraph {
+        text: "첫줄텍스트두번째줄".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5, 6, 7, 8],
+        char_count: 10,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 5,
+        }],
+        line_segs: vec![
+            LineSeg {
+                text_start: 0,
+                line_height: 400,
+                baseline_distance: 320,
+                ..Default::default()
+            },
+            LineSeg {
+                text_start: 5,
+                line_height: 400,
+                baseline_distance: 320,
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.lines.len(), 2);
+    assert_eq!(composed.lines[0].runs[0].text, "첫줄텍스트");
+    assert_eq!(composed.lines[1].runs[0].text, "두번째줄");
+}
+
+/// 다중 줄 + 다중 스타일 (줄 경계에서 스타일 변경)
+#[test]
+fn test_compose_multi_line_multi_style() {
+    let para = Paragraph {
+        text: "AAABBBCCCC".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        char_count: 11,
+        char_shapes: vec![
+            CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 1,
+            },
+            CharShapeRef {
+                start_pos: 3,
+                char_shape_id: 2,
+            },
+            CharShapeRef {
+                start_pos: 6,
+                char_shape_id: 3,
+            },
+        ],
+        line_segs: vec![
+            LineSeg {
+                text_start: 0,
+                line_height: 400,
+                baseline_distance: 320,
+                ..Default::default()
+            },
+            LineSeg {
+                text_start: 6,
+                line_height: 400,
+                baseline_distance: 320,
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.lines.len(), 2);
+
+    // 첫 줄: "AAA" (style 1) + "BBB" (style 2)
+    assert_eq!(composed.lines[0].runs.len(), 2);
+    assert_eq!(composed.lines[0].runs[0].text, "AAA");
+    assert_eq!(composed.lines[0].runs[0].char_style_id, 1);
+    assert_eq!(composed.lines[0].runs[1].text, "BBB");
+    assert_eq!(composed.lines[0].runs[1].char_style_id, 2);
+
+    // 두번째 줄: "CCCC" (style 3)
+    assert_eq!(composed.lines[1].runs.len(), 1);
+    assert_eq!(composed.lines[1].runs[0].text, "CCCC");
+    assert_eq!(composed.lines[1].runs[0].char_style_id, 3);
+}
+
+/// 빈 문단
+#[test]
+fn test_compose_empty_paragraph() {
+    let para = Paragraph::default();
+    let composed = compose_paragraph(&para);
+    assert!(composed.lines.is_empty());
+    assert!(composed.inline_controls.is_empty());
+}
+
+/// LineSeg 없는 텍스트 문단
+#[test]
+fn test_compose_no_line_segs() {
+    let para = Paragraph {
+        text: "텍스트만 있음".to_string(),
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 7,
+        }],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.lines.len(), 1);
+    assert_eq!(composed.lines[0].runs[0].text, "텍스트만 있음");
+    assert_eq!(composed.lines[0].runs[0].char_style_id, 7);
+}
+
+/// 확장 컨트롤 문자로 인한 위치 격차
+#[test]
+fn test_compose_with_ctrl_char_gap() {
+    // 원본 UTF-16: [ctrl 8units][A][B][C]
+    // text = "ABC"
+    // char_offsets = [8, 9, 10]
+    // LineSeg.text_start = 0 (첫 줄은 처음부터)
+    let para = Paragraph {
+        text: "ABC".to_string(),
+        char_offsets: vec![8, 9, 10],
+        char_count: 12,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 1,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            line_height: 400,
+            baseline_distance: 320,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.lines.len(), 1);
+    assert_eq!(composed.lines[0].runs[0].text, "ABC");
+    assert_eq!(composed.lines[0].runs[0].char_style_id, 1);
+}
+
+/// 인라인 컨트롤 식별
+#[test]
+fn test_identify_inline_controls_table() {
+    use crate::model::table::Table;
+
+    let para = Paragraph {
+        text: "표 앞 텍스트".to_string(),
+        controls: vec![Control::Table(Box::new(Table::default()))],
+        ..Default::default()
+    };
+
+    let composed = compose_paragraph(&para);
+    assert_eq!(composed.inline_controls.len(), 1);
+    assert_eq!(
+        composed.inline_controls[0].control_type,
+        InlineControlType::Table
+    );
+    assert_eq!(composed.inline_controls[0].control_index, 0);
+}
+
+/// UTF-16 위치 → 텍스트 인덱스 변환
+#[test]
+fn test_utf16_range_to_text_range() {
+    let offsets = vec![0u32, 1, 2, 8, 9, 10]; // 위치 3~7은 확장 컨트롤
+
+    let (s, e) = utf16_range_to_text_range(&offsets, 0, 3, 6);
+    assert_eq!(s, 0);
+    assert_eq!(e, 3); // offsets[3]=8 >= 3 이므로 인덱스 3
+
+    let (s, e) = utf16_range_to_text_range(&offsets, 8, 11, 6);
+    assert_eq!(s, 3);
+    assert_eq!(e, 6);
+}
+
+/// 오프셋 없는 경우 1:1 매핑
+#[test]
+fn test_utf16_range_no_offsets() {
+    let (s, e) = utf16_range_to_text_range(&[], 0, 5, 10);
+    assert_eq!(s, 0);
+    assert_eq!(e, 5);
+}
+
+/// find_active_char_shape 테스트
+#[test]
+fn test_find_active_char_shape() {
+    let shapes = vec![
+        CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 1,
+        },
+        CharShapeRef {
+            start_pos: 10,
+            char_shape_id: 2,
+        },
+        CharShapeRef {
+            start_pos: 20,
+            char_shape_id: 3,
+        },
+    ];
+
+    assert_eq!(find_active_char_shape(&shapes, 0), 1);
+    assert_eq!(find_active_char_shape(&shapes, 5), 1);
+    assert_eq!(find_active_char_shape(&shapes, 10), 2);
+    assert_eq!(find_active_char_shape(&shapes, 15), 2);
+    assert_eq!(find_active_char_shape(&shapes, 25), 3);
+}
+
+// === reflow_line_segs 테스트 ===
+
+fn make_styles_with_font_size(font_size: f64) -> ResolvedStyleSet {
+    use crate::renderer::style_resolver::{ResolvedCharStyle, ResolvedParaStyle, ResolvedStyleSet};
+    ResolvedStyleSet {
+        char_styles: vec![ResolvedCharStyle {
+            font_size,
+            ratio: 1.0,
+            ..Default::default()
+        }],
+        para_styles: vec![ResolvedParaStyle::default()],
+        ..Default::default()
+    }
+}
+
+fn make_styles_with_font_size_and_korean_break_unit(
+    font_size: f64,
+    korean_break_unit: u8,
+) -> ResolvedStyleSet {
+    let mut styles = make_styles_with_font_size(font_size);
+    styles.para_styles[0].korean_break_unit = korean_break_unit;
+    styles
+}
+
+fn make_squeeze_styles(font_size: f64) -> ResolvedStyleSet {
+    use crate::renderer::style_resolver::LineWrapPolicy;
+    let mut styles = make_styles_with_font_size(font_size);
+    styles.para_styles[0].line_wrap_policy = LineWrapPolicy::Squeeze;
+    styles
+}
+
+/// 짧은 텍스트 → 1줄
+#[test]
+fn test_reflow_short_text_single_line() {
+    let styles = make_styles_with_font_size(16.0);
+    let mut para = Paragraph {
+        text: "안녕".to_string(),
+        char_offsets: vec![0, 1],
+        char_count: 3,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    // 컬럼 너비 500px → "안녕" (16*2=32px) 충분히 들어감
+    reflow_line_segs(&mut para, 500.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 1);
+    assert_eq!(para.line_segs[0].text_start, 0);
+}
+
+/// 긴 텍스트 → 2줄 이상
+#[test]
+fn test_reflow_long_text_multi_line() {
+    let styles = make_styles_with_font_size(16.0);
+    // CJK 10글자: 각 16px → 총 160px
+    let mut para = Paragraph {
+        text: "가나다라마바사아자차".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        char_count: 11,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    // 컬럼 너비 80px → 16px * 5글자 = 80px → 5글자씩 2줄
+    reflow_line_segs(&mut para, 80.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 2);
+    assert_eq!(para.line_segs[0].text_start, 0);
+    assert_eq!(para.line_segs[1].text_start, 5); // 6번째 글자부터 2번째 줄
+}
+
+/// 빈 텍스트 → 기본 LineSeg 1개
+#[test]
+fn test_reflow_empty_text() {
+    let styles = make_styles_with_font_size(16.0);
+    let mut para = Paragraph::default();
+
+    reflow_line_segs(&mut para, 500.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 1);
+    assert_eq!(para.line_segs[0].text_start, 0);
+}
+
+/// 라틴 문자 리플로우 (0.5 * font_size)
+#[test]
+fn test_reflow_latin_text() {
+    let styles = make_styles_with_font_size(16.0);
+    // 라틴 10글자: 각 8px → 총 80px
+    let mut para = Paragraph {
+        text: "ABCDEFGHIJ".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        char_count: 11,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    // 컬럼 너비 40px → 8px * 5글자 = 40px → 5글자씩 2줄
+    reflow_line_segs(&mut para, 40.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 2);
+    assert_eq!(para.line_segs[0].text_start, 0);
+    assert_eq!(para.line_segs[1].text_start, 5);
+}
+
+/// line_height가 올바르게 설정되는지 검증
+#[test]
+fn test_reflow_line_height() {
+    let styles = make_styles_with_font_size(16.0);
+    let mut para = Paragraph {
+        text: "가".to_string(),
+        char_offsets: vec![0],
+        char_count: 2,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    reflow_line_segs(&mut para, 500.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 1);
+    // line_height = px_to_hwpunit(16.0, 96) = (16.0 * 7200 / 96) = 1200
+    // HWP LineSeg.line_height = 폰트 크기 (실증: 10pt→1000, 12pt→1200)
+    assert_eq!(para.line_segs[0].line_height, 1200);
+}
+
+// ===== split_runs_by_lang 테스트 =====
+
+/// 한영 혼합 텍스트가 언어별로 분할되는지 검증
+#[test]
+fn test_split_runs_by_lang_korean_english() {
+    let runs = vec![ComposedTextRun {
+        text: "안녕Hello세계".to_string(),
+        char_style_id: 0,
+        lang_index: 0,
+        char_overlap: None,
+        footnote_marker: None,
+    }];
+    let result = split_runs_by_lang(runs);
+    assert_eq!(result.len(), 3);
+    assert_eq!(result[0].text, "안녕");
+    assert_eq!(result[0].lang_index, 0); // 한국어
+    assert_eq!(result[1].text, "Hello");
+    assert_eq!(result[1].lang_index, 1); // 영어
+    assert_eq!(result[2].text, "세계");
+    assert_eq!(result[2].lang_index, 0); // 한국어
+}
+
+/// 단일 언어 텍스트는 분할 없음
+#[test]
+fn test_split_runs_by_lang_no_split() {
+    let runs = vec![ComposedTextRun {
+        text: "안녕하세요".to_string(),
+        char_style_id: 0,
+        lang_index: 0,
+        char_overlap: None,
+        footnote_marker: None,
+    }];
+    let result = split_runs_by_lang(runs);
+    assert_eq!(result.len(), 1);
+    assert_eq!(result[0].text, "안녕하세요");
+    assert_eq!(result[0].lang_index, 0);
+}
+
+/// 공백은 이전 문자의 언어를 따름 (불필요한 분할 방지)
+#[test]
+fn test_split_runs_by_lang_space_follows_prev() {
+    let runs = vec![ComposedTextRun {
+        text: "안녕 Hello 세계".to_string(),
+        char_style_id: 0,
+        lang_index: 0,
+        char_overlap: None,
+        footnote_marker: None,
+    }];
+    let result = split_runs_by_lang(runs);
+    assert_eq!(result.len(), 3);
+    assert_eq!(result[0].text, "안녕 ");
+    assert_eq!(result[0].lang_index, 0); // 한국어 + 공백
+    assert_eq!(result[1].text, "Hello ");
+    assert_eq!(result[1].lang_index, 1); // 영어 + 공백
+    assert_eq!(result[2].text, "세계");
+    assert_eq!(result[2].lang_index, 0); // 한국어
+}
+
+/// 빈 텍스트 run은 그대로 유지
+#[test]
+fn test_split_runs_by_lang_empty() {
+    let runs = vec![ComposedTextRun {
+        text: "".to_string(),
+        char_style_id: 0,
+        lang_index: 0,
+        char_overlap: None,
+        footnote_marker: None,
+    }];
+    let result = split_runs_by_lang(runs);
+    assert_eq!(result.len(), 1);
+    assert_eq!(result[0].text, "");
+}
+
+/// 영어만 있는 텍스트
+#[test]
+fn test_split_runs_by_lang_english_only() {
+    let runs = vec![ComposedTextRun {
+        text: "Hello World".to_string(),
+        char_style_id: 0,
+        lang_index: 0,
+        char_overlap: None,
+        footnote_marker: None,
+    }];
+    let result = split_runs_by_lang(runs);
+    assert_eq!(result.len(), 1);
+    assert_eq!(result[0].text, "Hello World");
+    assert_eq!(result[0].lang_index, 1); // 영어
+}
+
+/// is_lang_neutral 검증
+#[test]
+fn test_is_lang_neutral() {
+    assert!(is_lang_neutral(' '));
+    assert!(is_lang_neutral('.'));
+    assert!(is_lang_neutral(','));
+    assert!(is_lang_neutral('!'));
+    assert!(is_lang_neutral('('));
+    assert!(!is_lang_neutral('A'));
+    assert!(!is_lang_neutral('가'));
+    assert!(!is_lang_neutral('漢'));
+}
+
+/// 언어 인식 리플로우: 한국어+영어 혼합 문단
+#[test]
+fn test_reflow_lang_aware_mixed() {
+    use crate::renderer::style_resolver::{ResolvedCharStyle, ResolvedParaStyle, ResolvedStyleSet};
+
+    let styles = ResolvedStyleSet {
+        char_styles: vec![ResolvedCharStyle {
+            font_family: "함초롬돋움".to_string(),
+            font_families: vec![
+                "함초롬돋움".to_string(), // 한국어
+                "Arial".to_string(),      // 영어
+                "".to_string(),
+                "".to_string(),
+                "".to_string(),
+                "".to_string(),
+                "".to_string(),
+            ],
+            font_size: 16.0,
+            ratio: 1.0,
+            ratios: vec![1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+            letter_spacing: 0.0,
+            letter_spacings: vec![0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            ..Default::default()
+        }],
+        para_styles: vec![ResolvedParaStyle::default()],
+        ..Default::default()
+    };
+
+    // 한영 혼합 텍스트 (충분히 좁은 너비 → 여러 줄)
+    let mut para = Paragraph {
+        text: "가나다ABC".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5],
+        char_count: 7,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    // 너비 충분 → 1줄
+    reflow_line_segs(&mut para, 500.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 1);
+
+    // 너비 부족 → 여러 줄 (언어별 폰트 적용 확인)
+    reflow_line_segs(&mut para, 30.0, &styles, 96.0).unwrap();
+    assert!(
+        para.line_segs.len() > 1,
+        "좁은 너비에서 줄 바꿈이 발생해야 함"
+    );
+}
+
+/// estimate_composed_line_width 기본 테스트
+#[test]
+fn test_estimate_composed_line_width() {
+    let styles = make_styles_with_font_size(16.0);
+
+    let line = ComposedLine {
+        runs: vec![ComposedTextRun {
+            text: "가나다".to_string(),
+            char_style_id: 0,
+            lang_index: 0,
+            char_overlap: None,
+            footnote_marker: None,
+        }],
+        line_height: 400,
+        baseline_distance: 320,
+        segment_width: 0,
+        column_start: 0,
+        line_spacing: 0,
+        has_line_break: false,
+        char_start: 0,
+        ..Default::default()
+    };
+
+    let width = estimate_composed_line_width(&line, &styles);
+    assert!(width > 0.0, "폭이 0보다 커야 함");
+}
+
+// === 줄 나눔 엔진 테스트 ===
+
+/// 한국어 어절 줄 바꿈: 공백에서 줄 바꿈
+#[test]
+fn test_reflow_korean_eojeol_wrap() {
+    let styles = make_styles_with_font_size_and_korean_break_unit(16.0, 0);
+    // "안녕하세요 반갑습니다" — 5글자 + 공백 + 5글자
+    // 각 16px, 공백 8px → 총 5*16 + 8 + 5*16 = 168px
+    let mut para = Paragraph {
+        text: "안녕하세요 반갑습니다".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        char_count: 12,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    // 너비 100px → "안녕하세요" (80px) + " " (8px) = 88px 들어감
+    // "반갑습니다" (80px) → 2번째 줄
+    reflow_line_segs(&mut para, 100.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 2, "어절 경계에서 줄 바꿈");
+    assert_eq!(para.line_segs[0].text_start, 0);
+    // 두 번째 줄은 공백 다음 글자부터 (char_offset 6)
+    assert_eq!(para.line_segs[1].text_start, 6);
+}
+
+/// 한국어 줄 바꿈 기본값: 문단 스타일에 명시가 없으면 글자 단위
+#[test]
+fn test_reflow_korean_default_character_wrap() {
+    let styles = make_styles_with_font_size(16.0);
+    let mut para = Paragraph {
+        text: "가나다라마".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4],
+        char_count: 6,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    reflow_line_segs(&mut para, 50.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 2, "기본값은 한글 글자 단위 줄 바꿈");
+    assert_eq!(para.line_segs[1].text_start, 3);
+}
+
+/// 영어 단어 줄 바꿈: 공백에서 줄 바꿈
+#[test]
+fn test_reflow_english_word_wrap() {
+    let styles = make_styles_with_font_size(16.0);
+    // "Hello World" — 각 8px (Latin=0.5*16), 공백 8px
+    // "Hello" (40px) + " " (8px) + "World" (40px) = 88px
+    let mut para = Paragraph {
+        text: "Hello World".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        char_count: 12,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    // 너비 60px → "Hello" (40px) + " " (8px) = 48px 들어감
+    // "World" (40px) → 2번째 줄
+    reflow_line_segs(&mut para, 60.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 2, "단어 경계에서 줄 바꿈");
+    assert_eq!(para.line_segs[0].text_start, 0);
+    assert_eq!(para.line_segs[1].text_start, 6); // "World" 시작
+}
+
+/// 강제 줄 바꿈: \n에서 즉시 줄 바꿈
+#[test]
+fn test_reflow_forced_line_break() {
+    let styles = make_styles_with_font_size(16.0);
+    let mut para = Paragraph {
+        text: "가나\n다라".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4],
+        char_count: 6,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    reflow_line_segs(&mut para, 500.0, &styles, 96.0).unwrap();
+    assert_eq!(para.line_segs.len(), 2, "\\n에서 강제 줄 바꿈");
+    assert_eq!(para.line_segs[0].text_start, 0);
+    assert_eq!(para.line_segs[1].text_start, 3); // \n 다음
+}
+
+/// 금칙 처리: 줄 머리/꼬리 금칙 검증
+#[test]
+fn test_geumchik_functions() {
+    // 줄 머리 금칙: 줄 시작에 올 수 없는 문자
+    assert!(is_line_start_forbidden(')'));
+    assert!(is_line_start_forbidden('.'));
+    assert!(is_line_start_forbidden(','));
+    assert!(is_line_start_forbidden('!'));
+    assert!(is_line_start_forbidden('%'));
+    assert!(!is_line_start_forbidden('가'));
+    assert!(!is_line_start_forbidden('A'));
+
+    // 줄 꼬리 금칙: 줄 끝에 올 수 없는 문자
+    assert!(is_line_end_forbidden('('));
+    assert!(is_line_end_forbidden('['));
+    assert!(is_line_end_forbidden('$'));
+    assert!(is_line_end_forbidden('\u{20A9}')); // ₩
+    assert!(!is_line_end_forbidden('가'));
+    assert!(!is_line_end_forbidden('A'));
+}
+
+/// 줄 머리 금칙: 문장부호만 다음 줄로 넘기지 않고 앞 글자와 함께 이동
+#[test]
+fn test_reflow_keeps_narrow_punctuation_with_preceding_character() {
+    let styles = make_styles_with_font_size(16.0);
+
+    for punctuation in ['.', ','] {
+        let mut para = Paragraph {
+            text: format!("가나다{punctuation}"),
+            char_offsets: vec![0, 1, 2, 3],
+            char_count: 5,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg {
+                text_start: 0,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+
+        // 한글 세 글자가 정확히 들어가는 폭에서 문장부호만 초과하는 경계 조건.
+        reflow_line_segs(&mut para, 48.0, &styles, 96.0).unwrap();
+
+        assert_eq!(para.line_segs.len(), 2);
+        assert_eq!(
+            para.line_segs[1].text_start, 2,
+            "{punctuation} 앞 글자부터 다음 줄로 이동해야 함"
+        );
+    }
+}
+
+/// 긴 영문 폴백에서도 문장부호만 다음 줄로 넘기지 않음
+#[test]
+fn test_reflow_long_latin_keeps_narrow_punctuation_with_preceding_character() {
+    let styles = make_styles_with_font_size(16.0);
+
+    for punctuation in ['.', ','] {
+        let mut para = Paragraph {
+            text: format!("ABCDE{punctuation}"),
+            char_offsets: vec![0, 1, 2, 3, 4, 5],
+            char_count: 7,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg {
+                text_start: 0,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+
+        // 라틴 다섯 글자가 정확히 들어가는 폭에서 긴 단어 글자 분할 경로를 검증.
+        reflow_line_segs(&mut para, 40.0, &styles, 96.0).unwrap();
+
+        assert_eq!(para.line_segs.len(), 2);
+        assert_eq!(
+            para.line_segs[1].text_start, 4,
+            "긴 영문에서도 {punctuation} 앞 글자부터 다음 줄로 이동해야 함"
+        );
+    }
+}
+
+/// 문장 부호 끌어 맞춤: 문장부호 묶음을 직전 줄에 포함하고 HWPUNIT 보정을 기록
+#[test]
+fn test_reflow_squeeze_keeps_punctuation_cluster_on_previous_line() {
+    let styles = make_squeeze_styles(16.0);
+
+    for text in [
+        "가나다.",
+        "가나다,",
+        "가나다!?",
+        "가나다...",
+        "가나다.”",
+        "가나다。",
+        "가나다)]",
+    ] {
+        let chars: Vec<char> = text.chars().collect();
+        let mut para = Paragraph {
+            text: text.to_string(),
+            char_offsets: (0..chars.len() as u32).collect(),
+            char_count: chars.len() as u32 + 1,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg {
+                text_start: 0,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+
+        reflow_line_segs(&mut para, 48.0, &styles, 96.0).unwrap();
+
+        assert_eq!(para.line_segs.len(), 1, "{text}는 한 줄에 끌어 맞춰야 함");
+        let seg = &para.line_segs[0];
+        assert!(seg.squeeze_start_utf16.is_some(), "{text}");
+        assert_eq!(seg.squeeze_end_utf16, Some(chars.len() as u32), "{text}");
+        assert!(seg
+            .squeeze_natural_width_hwpunit
+            .is_some_and(|value| value > 0));
+        assert!(seg
+            .squeeze_adjustment_hwpunit
+            .is_some_and(|value| value > 0));
+    }
+}
+
+/// 긴 라틴 토큰의 글자 단위 폴백에서도 SQUEEZE는 문장부호만 새 줄로 보내지 않는다.
+#[test]
+fn test_reflow_squeeze_long_latin_includes_punctuation() {
+    let styles = make_squeeze_styles(16.0);
+    let mut para = Paragraph {
+        text: "ABCDE.".to_string(),
+        char_offsets: vec![0, 1, 2, 3, 4, 5],
+        char_count: 7,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg {
+            text_start: 0,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+
+    reflow_line_segs(&mut para, 40.0, &styles, 96.0).unwrap();
+
+    assert_eq!(para.line_segs.len(), 1);
+    assert_eq!(para.line_segs[0].squeeze_start_utf16, Some(5));
+    assert_eq!(para.line_segs[0].squeeze_end_utf16, Some(6));
+}
+
+#[test]
+fn test_reflow_squeeze_is_deterministic() {
+    let styles = make_squeeze_styles(16.0);
+    let mut snapshots = Vec::new();
+    for _ in 0..20 {
+        let mut para = Paragraph {
+            text: "서울(Seoul).".to_string(),
+            char_offsets: (0..10).collect(),
+            char_count: 11,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg {
+                text_start: 0,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        reflow_line_segs(&mut para, 78.0, &styles, 96.0).unwrap();
+        snapshots.push(
+            para.line_segs
+                .iter()
+                .map(|seg| {
+                    (
+                        seg.text_start,
+                        seg.squeeze_start_utf16,
+                        seg.squeeze_end_utf16,
+                        seg.squeeze_adjustment_hwpunit,
+                    )
+                })
+                .collect::<Vec<_>>(),
+        );
+    }
+    assert!(snapshots.windows(2).all(|pair| pair[0] == pair[1]));
+}
+
+#[test]
+fn test_reflow_squeeze_mixed_scripts_never_start_with_forbidden_punctuation() {
+    let styles = make_squeeze_styles(16.0);
+    for text in ["ABC,", "서울(Seoul).", "65,063.", "100%"] {
+        let chars: Vec<char> = text.chars().collect();
+        let mut para = Paragraph {
+            text: text.to_string(),
+            char_offsets: (0..chars.len() as u32).collect(),
+            char_count: chars.len() as u32 + 1,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg::default()],
+            ..Default::default()
+        };
+
+        reflow_line_segs(&mut para, 40.0, &styles, 96.0).unwrap();
+
+        for seg in para.line_segs.iter().skip(1) {
+            let char_index = seg.text_start as usize;
+            assert!(
+                chars
+                    .get(char_index)
+                    .is_none_or(|ch| !is_line_start_forbidden(*ch)),
+                "{text}: forbidden punctuation started a line at {char_index}"
+            );
+        }
+    }
+}
+
+#[test]
+fn test_reflow_squeeze_does_not_cross_space_or_hard_break() {
+    let styles = make_squeeze_styles(16.0);
+    for text in ["가나다 .", "가나다\t.", "가나다\n."] {
+        let chars: Vec<char> = text.chars().collect();
+        let mut para = Paragraph {
+            text: text.to_string(),
+            char_offsets: (0..chars.len() as u32).collect(),
+            char_count: chars.len() as u32 + 1,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg::default()],
+            ..Default::default()
+        };
+
+        reflow_line_segs(&mut para, 48.0, &styles, 96.0).unwrap();
+
+        assert!(para.line_segs.len() >= 2, "{text}");
+        assert!(
+            para.line_segs
+                .iter()
+                .all(|seg| seg.squeeze_adjustment_hwpunit.is_none()),
+            "{text}: punctuation must not be pulled across a boundary"
+        );
+    }
+}
+
+#[test]
+fn test_reflow_squeeze_preserves_text_with_first_line_and_hanging_indent() {
+    for indent in [16.0, -16.0] {
+        let mut styles = make_squeeze_styles(16.0);
+        styles.para_styles[0].indent = indent;
+        let text = "가나다라마바사.";
+        let chars: Vec<char> = text.chars().collect();
+        let mut para = Paragraph {
+            text: text.to_string(),
+            char_offsets: (0..chars.len() as u32).collect(),
+            char_count: chars.len() as u32 + 1,
+            char_shapes: vec![CharShapeRef {
+                start_pos: 0,
+                char_shape_id: 0,
+            }],
+            line_segs: vec![LineSeg::default()],
+            ..Default::default()
+        };
+
+        reflow_line_segs(&mut para, 64.0, &styles, 96.0).unwrap();
+        let composed = compose_paragraph(&para);
+        let rendered = composed
+            .lines
+            .iter()
+            .flat_map(|line| line.runs.iter())
+            .map(|run| run.text.as_str())
+            .collect::<String>();
+
+        assert_eq!(rendered, text, "indent={indent}");
+        for seg in para.line_segs.iter().skip(1) {
+            assert!(
+                chars
+                    .get(seg.text_start as usize)
+                    .is_none_or(|ch| !is_line_start_forbidden(*ch)),
+                "indent={indent}, text_start={}",
+                seg.text_start
+            );
+        }
+    }
+}
+
+#[test]
+fn test_reflow_squeeze_extremely_narrow_width_keeps_all_characters() {
+    let styles = make_squeeze_styles(16.0);
+    let mut para = Paragraph {
+        text: "가.".to_string(),
+        char_offsets: vec![0, 1],
+        char_count: 3,
+        char_shapes: vec![CharShapeRef {
+            start_pos: 0,
+            char_shape_id: 0,
+        }],
+        line_segs: vec![LineSeg::default()],
+        ..Default::default()
+    };
+
+    reflow_line_segs(&mut para, 1.0, &styles, 96.0).unwrap();
+    let composed = compose_paragraph(&para);
+    let rendered_text = composed
+        .lines
+        .iter()
+        .flat_map(|line| line.runs.iter())
+        .map(|run| run.text.as_str())
+        .collect::<String>();
+
+    assert_eq!(rendered_text, "가.");
+    assert!(para.line_segs.len() <= 2);
+}
+
+#[test]
+fn test_reflow_rejects_unknown_line_wrap_before_mutating_linesegs() {
+    use crate::renderer::style_resolver::LineWrapPolicy;
+    let mut styles = make_styles_with_font_size(16.0);
+    styles.para_styles[0].line_wrap_policy = LineWrapPolicy::Unsupported("CUSTOM_WRAP".to_string());
+    let original_seg = LineSeg {
+        text_start: 7,
+        line_height: 999,
+        ..Default::default()
+    };
+    let mut para = Paragraph {
+        text: "가나다.".to_string(),
+        char_offsets: vec![0, 1, 2, 3],
+        char_count: 5,
+        line_segs: vec![original_seg.clone()],
+        line_segs_from_source: true,
+        ..Default::default()
+    };
+
+    let error = reflow_line_segs(&mut para, 48.0, &styles, 96.0).unwrap_err();
+
+    assert!(matches!(
+        error,
+        ReflowError::UnsupportedLineWrap {
+            para_shape_id: 0,
+            ref value
+        } if value == "CUSTOM_WRAP"
+    ));
+    assert_eq!(para.line_segs, vec![original_seg]);
+    assert!(para.line_segs_from_source);
+}
+
+/// 토크나이저: 한국어 어절 토큰화
+#[test]
+fn test_tokenize_korean_eojeol() {
+    let styles = make_styles_with_font_size(16.0);
+    let text: Vec<char> = "가나 다라".chars().collect();
+    let offsets: Vec<u32> = (0..text.len() as u32).collect();
+    let shapes = vec![CharShapeRef {
+        start_pos: 0,
+        char_shape_id: 0,
+    }];
+
+    let tokens = tokenize_paragraph(&text, &offsets, &shapes, &styles, 0, 0);
+    // "가나" (Text) + " " (Space) + "다라" (Text) = 3 tokens
+    assert_eq!(tokens.len(), 3);
+    assert!(matches!(
+        tokens[0],
+        BreakToken::Text {
+            start_idx: 0,
+            end_idx: 2,
+            ..
+        }
+    ));
+    assert!(matches!(tokens[1], BreakToken::Space { idx: 2, .. }));
+    assert!(matches!(
+        tokens[2],
+        BreakToken::Text {
+            start_idx: 3,
+            end_idx: 5,
+            ..
+        }
+    ));
+}
+
+/// 토크나이저: 영어 단어 토큰화
+#[test]
+fn test_tokenize_english_words() {
+    let styles = make_styles_with_font_size(16.0);
+    let text: Vec<char> = "AB CD".chars().collect();
+    let offsets: Vec<u32> = (0..text.len() as u32).collect();
+    let shapes = vec![CharShapeRef {
+        start_pos: 0,
+        char_shape_id: 0,
+    }];
+
+    let tokens = tokenize_paragraph(&text, &offsets, &shapes, &styles, 0, 0);
+    // "AB" (Text) + " " (Space) + "CD" (Text) = 3 tokens
+    assert_eq!(tokens.len(), 3);
+    assert!(matches!(
+        tokens[0],
+        BreakToken::Text {
+            start_idx: 0,
+            end_idx: 2,
+            ..
+        }
+    ));
+    assert!(matches!(tokens[1], BreakToken::Space { idx: 2, .. }));
+    assert!(matches!(
+        tokens[2],
+        BreakToken::Text {
+            start_idx: 3,
+            end_idx: 5,
+            ..
+        }
+    ));
+}
+
+/// 토크나이저: 줄 바꿈 토큰
+#[test]
+fn test_tokenize_line_break() {
+    let styles = make_styles_with_font_size(16.0);
+    let text: Vec<char> = "가\n나".chars().collect();
+    let offsets: Vec<u32> = (0..text.len() as u32).collect();
+    let shapes = vec![CharShapeRef {
+        start_pos: 0,
+        char_shape_id: 0,
+    }];
+
+    let tokens = tokenize_paragraph(&text, &offsets, &shapes, &styles, 0, 0);
+    assert_eq!(tokens.len(), 3);
+    assert!(matches!(tokens[1], BreakToken::LineBreak { idx: 1 }));
+}
