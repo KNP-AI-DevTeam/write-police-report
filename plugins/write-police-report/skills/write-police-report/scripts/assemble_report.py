@@ -29,6 +29,13 @@ SUPPORTED_RUNTIME_TAGS = (
 )
 
 
+def configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Assemble Markdown with the bundled police general-report template."
@@ -250,6 +257,8 @@ def assemble(args: argparse.Namespace) -> dict[str, object]:
             "HWP_PRETEXT_SESSION_ROOT": str(writable_runtime_root / "sessions"),
             "PYTHONPATH": python_path,
             "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONIOENCODING": "utf-8",
+            "PYTHONUTF8": "1",
         }
     )
 
@@ -308,6 +317,7 @@ def validate_hwpx(path: Path) -> None:
 
 
 def main() -> int:
+    configure_utf8_stdio()
     args = build_parser().parse_args()
     try:
         if args.show_context:

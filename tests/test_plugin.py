@@ -85,6 +85,7 @@ class HwpxSmokeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="write-police-report-test-") as temp_dir:
             output_path = Path(temp_dir) / "smoke.hwpx"
             environment = os.environ.copy()
+            environment["PYTHONIOENCODING"] = "cp1252"
             environment["WRITE_POLICE_REPORT_PYTHON"] = sys.executable
             completed = subprocess.run(
                 [

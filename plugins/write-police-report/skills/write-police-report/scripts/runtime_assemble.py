@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from hwp_fit_mcp.cli._runtime import filter_user_visible_warnings
@@ -12,6 +13,13 @@ from hwp_fit_mcp.template_engine import (
     assemble_template,
     parse_general_report_markdown_payload,
 )
+
+
+def configure_utf8_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -27,6 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    configure_utf8_stdio()
     args = build_parser().parse_args()
     payload, parser_warnings = parse_general_report_markdown_payload(
         args.markdown_file.read_text(encoding="utf-8-sig"),
