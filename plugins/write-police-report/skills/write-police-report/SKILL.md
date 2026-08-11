@@ -30,10 +30,11 @@ Turn the answer Codex would otherwise give into a grounded Korean general report
 
 4. Assemble the HWPX with the bundled template and code.
    - Choose a stable absolute output path ending in `.hwpx` inside the current writable workspace.
-   - Run:
+   - Reuse the working interpreter from step 2. In the command below, replace `<python>` with `python3` on macOS/Linux or `python` on Windows.
+   - Run the command as one line when the active shell does not support backslash continuation:
 
 ```bash
-python3 scripts/assemble_report.py \
+<python> scripts/assemble_report.py \
   --markdown-file /absolute/path/report.md \
   --title "보고서 제목" \
   --department "부서명" \

@@ -10,7 +10,7 @@ Codex의 답변을 경찰·공공기관 일반보고 형식으로 정리하고, 
 | --- | --- |
 | macOS | Apple Silicon(arm64), Intel(x86_64) |
 | Windows | arm64, x86_64 |
-| Linux | arm64, x86_64 |
+| Linux(glibc) | arm64, x86_64 |
 
 Python 3.12와 `lxml`, `Pillow`, `pydantic`이 필요합니다. Codex Desktop의 번들 Python을 우선 탐색하며, 별도 환경을 사용할 때는 `WRITE_POLICE_REPORT_PYTHON`에 실행 파일 경로를 지정할 수 있습니다.
 

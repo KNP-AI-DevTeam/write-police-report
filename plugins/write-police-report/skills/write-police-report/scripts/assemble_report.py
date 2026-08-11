@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from zipfile import ZipFile, is_zipfile
 
@@ -233,7 +233,7 @@ def assemble(args: argparse.Namespace) -> dict[str, object]:
 
     markdown_path = validate_markdown(args.markdown_file)
     output_path = validate_output_path(args.output_path)
-    written_date = args.written_date or format_local_date(date.today())
+    written_date = args.written_date or format_local_date(datetime.now().astimezone().date())
     environment = os.environ.copy()
     writable_runtime_root = Path(tempfile.gettempdir()) / "write-police-report-runtime"
     python_path = str(RUNTIME_ROOT / "src")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -10,7 +11,6 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_ROOT = (
     REPO_ROOT
@@ -20,6 +20,7 @@ SKILL_ROOT = (
     / "write-police-report"
 )
 ASSEMBLER_PATH = SKILL_ROOT / "scripts" / "assemble_report.py"
+SIDECAR_ROOT = SKILL_ROOT / "assets" / "runtime" / "bin"
 
 
 def load_assembler():
@@ -60,6 +61,23 @@ class PlatformSelectionTests(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertIn("rhwp_layout_cli", completed.stdout)
+
+
+class BundledSidecarIntegrityTests(unittest.TestCase):
+    def test_every_supported_sidecar_matches_checksum(self) -> None:
+        expected_paths = {
+            f"{tag}/{'rhwp_layout_cli.exe' if tag.startswith('windows-') else 'rhwp_layout_cli'}"
+            for tag in load_assembler().SUPPORTED_RUNTIME_TAGS
+        }
+        manifest_paths: set[str] = set()
+        for line in (SIDECAR_ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+            expected_digest, relative_path = line.split(maxsplit=1)
+            manifest_paths.add(relative_path)
+            binary_path = SIDECAR_ROOT / relative_path
+            self.assertTrue(binary_path.is_file(), relative_path)
+            actual_digest = hashlib.sha256(binary_path.read_bytes()).hexdigest()
+            self.assertEqual(actual_digest, expected_digest, relative_path)
+        self.assertEqual(manifest_paths, expected_paths)
 
 
 class HwpxSmokeTests(unittest.TestCase):
