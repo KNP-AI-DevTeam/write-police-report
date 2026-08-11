@@ -170,7 +170,7 @@ def python_has_runtime_dependencies(candidate: Path) -> bool:
         [
             str(candidate),
             "-c",
-            "import lxml, PIL, pydantic",
+            "import lxml, PIL, pydantic, tzdata",
         ],
         text=True,
         capture_output=True,
@@ -217,7 +217,7 @@ def resolve_runtime_python() -> Path:
         ):
             return candidate
     raise RuntimeError(
-        "No Python runtime with lxml, Pillow, and pydantic is available. "
+        "No Python runtime with lxml, Pillow, pydantic, and tzdata is available. "
         "Set WRITE_POLICE_REPORT_PYTHON to a compatible Python 3.12 executable."
     )
 
